@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import subprocess
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import Response
@@ -22,8 +23,12 @@ def _service_error(exc: Exception, node_id: str) -> HTTPException:
     return HTTPException(status_code=500, detail="internal error")
 
 
-def create_app(database_url: str = DEFAULT_DATABASE_URL) -> FastAPI:
+def create_app(
+    database_url: str = DEFAULT_DATABASE_URL,
+    compose_cwd: str | Path = ".",
+) -> FastAPI:
     app = FastAPI(title="Surfshark Proxy Studio")
+    app.state.compose_cwd = compose_cwd
 
     @app.get("/health")
     def health() -> dict[str, str]:
@@ -76,14 +81,14 @@ def create_app(database_url: str = DEFAULT_DATABASE_URL) -> FastAPI:
     @app.post("/nodes/{node_id}/restart")
     def restart(node_id: str) -> dict[str, str]:
         try:
-            return restart_node(database_url, node_id)
+            return restart_node(database_url, node_id, compose_cwd=compose_cwd)
         except (ValueError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
             raise _service_error(exc, node_id) from exc
 
     @app.post("/nodes/{node_id}/rotate")
     def rotate(node_id: str) -> dict[str, str]:
         try:
-            return rotate_node(database_url, node_id)
+            return rotate_node(database_url, node_id, compose_cwd=compose_cwd)
         except (ValueError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
             raise _service_error(exc, node_id) from exc
 

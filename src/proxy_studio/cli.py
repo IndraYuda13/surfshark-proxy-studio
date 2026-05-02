@@ -21,6 +21,13 @@ def _load(path: Path):
     return load_config(path)
 
 
+def _compose_cwd_for_config(path: Path) -> Path:
+    resolved = path.resolve()
+    if resolved.parent.name == "configs":
+        return resolved.parent.parent
+    return resolved.parent
+
+
 @app.callback(invoke_without_command=True)
 def main() -> None:
     """Surfshark Proxy Studio manager."""
@@ -77,20 +84,35 @@ def export_cmd(
 @app.command()
 def restart(node_id: str, config: Path = Path("configs/nodes.yaml")) -> None:
     cfg = _load(config)
-    typer.echo(restart_node(cfg.manager.database_url, node_id))
+    typer.echo(
+        restart_node(
+            cfg.manager.database_url,
+            node_id,
+            compose_cwd=_compose_cwd_for_config(config),
+        )
+    )
 
 
 @app.command()
 def rotate(node_id: str, config: Path = Path("configs/nodes.yaml")) -> None:
     cfg = _load(config)
-    typer.echo(rotate_node(cfg.manager.database_url, node_id))
+    typer.echo(
+        rotate_node(
+            cfg.manager.database_url,
+            node_id,
+            compose_cwd=_compose_cwd_for_config(config),
+        )
+    )
 
 
 @app.command()
 def serve(config: Path = Path("configs/nodes.yaml")) -> None:
     cfg = _load(config)
     uvicorn.run(
-        create_app(cfg.manager.database_url),
+        create_app(
+            cfg.manager.database_url,
+            compose_cwd=_compose_cwd_for_config(config),
+        ),
         host=cfg.manager.bind_host,
         port=cfg.manager.bind_port,
     )

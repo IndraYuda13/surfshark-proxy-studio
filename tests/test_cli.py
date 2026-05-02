@@ -60,6 +60,7 @@ nodes: []
 
     def fake_run(asgi_app, **kwargs):
         seen["text"] = TestClient(asgi_app).get("/export.txt").text
+        seen["compose_cwd"] = asgi_app.state.compose_cwd
         seen["kwargs"] = kwargs
 
     monkeypatch.setattr("proxy_studio.cli.uvicorn.run", fake_run)
@@ -68,8 +69,77 @@ nodes: []
 
     assert result.exit_code == 0, result.output
     assert seen["text"] == "http://127.0.0.1:31999\n"
+    assert seen["compose_cwd"] == tmp_path
     assert seen["kwargs"]["host"] == "127.0.0.1"
     assert seen["kwargs"]["port"] == 8808
+
+
+def test_cli_restart_uses_config_project_root_for_compose_cwd(tmp_path, monkeypatch):
+    project_root = tmp_path / "project"
+    config_dir = project_root / "configs"
+    config_dir.mkdir(parents=True)
+    config_path = config_dir / "nodes.yaml"
+    config_path.write_text(
+        """
+manager:
+  bind_host: 127.0.0.1
+  bind_port: 8808
+  database_url: sqlite:///data/proxy-studio.sqlite
+  scan_timeout_seconds: 30
+  recaptcha_sitekey: test-sitekey
+  recaptcha_page_url: https://example.test
+nodes: []
+""".strip()
+    )
+    calls = []
+
+    def fake_restart(database_url, node_id, compose_cwd="."):
+        calls.append((database_url, node_id, compose_cwd))
+        return {"node_id": node_id, "status": "restart_requested"}
+
+    monkeypatch.setattr("proxy_studio.cli.restart_node", fake_restart)
+    other_cwd = tmp_path / "other-cwd"
+    other_cwd.mkdir()
+    monkeypatch.chdir(other_cwd)
+
+    result = CliRunner().invoke(app, ["restart", "n1", "--config", str(config_path)])
+
+    assert result.exit_code == 0, result.output
+    assert calls == [("sqlite:///data/proxy-studio.sqlite", "n1", project_root)]
+
+
+def test_cli_rotate_uses_config_project_root_for_compose_cwd(tmp_path, monkeypatch):
+    project_root = tmp_path / "project"
+    config_dir = project_root / "configs"
+    config_dir.mkdir(parents=True)
+    config_path = config_dir / "nodes.yaml"
+    config_path.write_text(
+        """
+manager:
+  bind_host: 127.0.0.1
+  bind_port: 8808
+  database_url: sqlite:///data/proxy-studio.sqlite
+  scan_timeout_seconds: 30
+  recaptcha_sitekey: test-sitekey
+  recaptcha_page_url: https://example.test
+nodes: []
+""".strip()
+    )
+    calls = []
+
+    def fake_rotate(database_url, node_id, compose_cwd="."):
+        calls.append((database_url, node_id, compose_cwd))
+        return {"node_id": node_id, "status": "restart_requested"}
+
+    monkeypatch.setattr("proxy_studio.cli.rotate_node", fake_rotate)
+    other_cwd = tmp_path / "other-cwd"
+    other_cwd.mkdir()
+    monkeypatch.chdir(other_cwd)
+
+    result = CliRunner().invoke(app, ["rotate", "n1", "--config", str(config_path)])
+
+    assert result.exit_code == 0, result.output
+    assert calls == [("sqlite:///data/proxy-studio.sqlite", "n1", project_root)]
 
 
 def test_proxy_studio_help_imports_cleanly():

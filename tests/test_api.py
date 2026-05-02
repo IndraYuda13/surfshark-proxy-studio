@@ -107,3 +107,23 @@ def test_restart_docker_failure_returns_503(tmp_path, monkeypatch):
 
     assert response.status_code == 503
     assert response.json() == {"detail": "docker compose restart failed for n1"}
+
+
+def test_restart_uses_app_compose_cwd(tmp_path, monkeypatch):
+    database_url = f"sqlite:///{tmp_path / 'proxy_studio.db'}"
+    compose_cwd = tmp_path / "project-root"
+    compose_cwd.mkdir()
+    seed_node(database_url)
+    calls = []
+
+    def fake_restart(*args, **kwargs):
+        calls.append((args, kwargs))
+        return subprocess.CompletedProcess(args[0], 0)
+
+    monkeypatch.setattr(subprocess, "run", fake_restart)
+    client = TestClient(create_app(database_url, compose_cwd=compose_cwd))
+
+    response = client.post("/nodes/n1/restart")
+
+    assert response.status_code == 200
+    assert calls[0][1]["cwd"] == compose_cwd
