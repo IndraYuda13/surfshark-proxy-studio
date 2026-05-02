@@ -7,12 +7,14 @@ RUN apt-get update \
         iptables \
         curl \
         ca-certificates \
-        3proxy \
+        tinyproxy \
+        dante-server \
         gettext-base \
     && rm -rf /var/lib/apt/lists/*
 
 COPY entrypoint.sh /entrypoint.sh
-COPY 3proxy.cfg.template /3proxy.cfg.template
+COPY tinyproxy.conf.template /tinyproxy.conf.template
+COPY sockd.conf.template /sockd.conf.template
 
 RUN chmod +x /entrypoint.sh
 

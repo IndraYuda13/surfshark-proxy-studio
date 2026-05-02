@@ -1,0 +1,19 @@
+logoutput: stdout
+internal: 0.0.0.0 port = ${SOCKS_PORT}
+external: ${VPN_IFACE}
+socksmethod: none
+clientmethod: none
+user.privileged: root
+user.unprivileged: nobody
+user.notprivileged: nobody
+
+client pass {
+  from: 0.0.0.0/0 to: 0.0.0.0/0
+  log: error connect disconnect
+}
+
+socks pass {
+  from: 0.0.0.0/0 to: 0.0.0.0/0
+  command: bind connect udpassociate
+  log: error connect disconnect
+}

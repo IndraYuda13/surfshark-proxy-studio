@@ -6,9 +6,15 @@ SURFSHARK_AUTH_FILE="${SURFSHARK_AUTH_FILE:-/run/secrets/surfshark_auth}"
 HTTP_PORT="${HTTP_PORT:-8080}"
 SOCKS_PORT="${SOCKS_PORT:-1080}"
 VPN_IFACE="${VPN_IFACE:-tun0}"
-OPENVPN_PID_FILE="/tmp/openvpn.pid"
+VPN_DNS_PRIMARY="${VPN_DNS_PRIMARY:-1.1.1.1}"
+VPN_DNS_SECONDARY="${VPN_DNS_SECONDARY:-9.9.9.9}"
 OPENVPN_LOG_FILE="/tmp/openvpn.log"
-THREEPROXY_CONFIG="/tmp/3proxy.cfg"
+TINYPROXY_CONFIG="/tmp/tinyproxy.conf"
+SOCKD_CONFIG="/tmp/sockd.conf"
+OPENVPN_PID=""
+TINYPROXY_PID=""
+SOCKD_PID=""
+WATCHDOG_PID=""
 
 if [[ ! -e /dev/net/tun ]]; then
   echo "ERROR: /dev/net/tun is missing. Run the container with --device /dev/net/tun:/dev/net/tun." >&2
@@ -71,23 +77,28 @@ if [[ -z "${OPENVPN_ENDPOINTS}" ]]; then
   exit 1
 fi
 
+cleanup() {
+  set +e
+  [[ -n "${WATCHDOG_PID}" ]] && kill "${WATCHDOG_PID}" 2>/dev/null || true
+  [[ -n "${TINYPROXY_PID}" ]] && kill "${TINYPROXY_PID}" 2>/dev/null || true
+  [[ -n "${SOCKD_PID}" ]] && kill "${SOCKD_PID}" 2>/dev/null || true
+  [[ -n "${OPENVPN_PID}" ]] && kill "${OPENVPN_PID}" 2>/dev/null || true
+}
+trap cleanup EXIT INT TERM
+
 openvpn \
   --config "${OVPN_PROFILE}" \
   --auth-user-pass "${SURFSHARK_AUTH_FILE}" \
-  --daemon \
-  --writepid "${OPENVPN_PID_FILE}" \
-  --log "${OPENVPN_LOG_FILE}"
-
-cleanup() {
-  if [[ -f "${OPENVPN_PID_FILE}" ]]; then
-    kill "$(cat "${OPENVPN_PID_FILE}")" 2>/dev/null || true
-  fi
-}
-trap cleanup EXIT
+  --log "${OPENVPN_LOG_FILE}" &
+OPENVPN_PID="$!"
 
 for _ in $(seq 1 60); do
   if ip link show "${VPN_IFACE}" >/dev/null 2>&1; then
     break
+  fi
+  if ! kill -0 "${OPENVPN_PID}" 2>/dev/null; then
+    cat "${OPENVPN_LOG_FILE}" >&2 || true
+    exit 1
   fi
   if [[ -f "${OPENVPN_LOG_FILE}" ]] && grep -Eiq 'auth_failed|exiting|fatal|error' "${OPENVPN_LOG_FILE}"; then
     cat "${OPENVPN_LOG_FILE}" >&2
@@ -108,29 +119,78 @@ if [[ -z "${VPN_IFACE_IP}" ]]; then
   exit 1
 fi
 
+rewrite_resolv_conf_for_vpn_dns() {
+  cp /etc/resolv.conf /tmp/resolv.conf.before-vpn 2>/dev/null || true
+  cat > /etc/resolv.conf <<EOF_RESOLV
+nameserver ${VPN_DNS_PRIMARY}
+nameserver ${VPN_DNS_SECONDARY}
+options timeout:2 attempts:2
+EOF_RESOLV
+}
+
 iptables_add() {
   iptables -C OUTPUT "$@" 2>/dev/null || iptables -A OUTPUT "$@"
 }
 
-iptables -P OUTPUT ACCEPT
-iptables_add -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
-iptables_add -o lo -j ACCEPT
-iptables_add -o "${VPN_IFACE}" -j ACCEPT
-iptables_add -o "${VPN_IFACE}" -p udp --dport 53 -j ACCEPT
-iptables_add -o "${VPN_IFACE}" -p tcp --dport 53 -j ACCEPT
-
-while read -r remote_ip remote_port remote_proto; do
-  [[ -n "${remote_ip:-}" ]] || continue
-  if [[ -n "${ORIGINAL_DEFAULT_IFACE}" ]]; then
-    iptables_add -o "${ORIGINAL_DEFAULT_IFACE}" -p "${remote_proto}" -d "${remote_ip}" --dport "${remote_port}" -j ACCEPT
-  else
-    iptables_add -p "${remote_proto}" -d "${remote_ip}" --dport "${remote_port}" -j ACCEPT
+ip6tables_drop_all_output() {
+  if command -v ip6tables >/dev/null 2>&1; then
+    ip6tables -F OUTPUT 2>/dev/null || true
+    ip6tables -P OUTPUT DROP 2>/dev/null || true
   fi
-done <<< "${OPENVPN_ENDPOINTS}"
-iptables -P OUTPUT DROP
+}
 
-export VPN_IFACE_IP HTTP_PORT SOCKS_PORT
-envsubst '${VPN_IFACE_IP} ${HTTP_PORT} ${SOCKS_PORT}' < /3proxy.cfg.template > "${THREEPROXY_CONFIG}"
+install_ipv4_kill_switch() {
+  iptables -P OUTPUT ACCEPT
+  iptables -F OUTPUT
+  iptables_add -p udp -d 127.0.0.11 --dport 53 -j REJECT
+  iptables_add -p tcp -d 127.0.0.11 --dport 53 -j REJECT
+  iptables_add -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+  iptables_add -o lo -j ACCEPT
 
-trap - EXIT
-exec 3proxy "${THREEPROXY_CONFIG}"
+  while read -r remote_ip remote_port remote_proto; do
+    [[ -n "${remote_ip:-}" ]] || continue
+    if [[ -n "${ORIGINAL_DEFAULT_IFACE}" ]]; then
+      iptables_add -o "${ORIGINAL_DEFAULT_IFACE}" -p "${remote_proto}" -d "${remote_ip}" --dport "${remote_port}" -j ACCEPT
+    else
+      iptables_add -p "${remote_proto}" -d "${remote_ip}" --dport "${remote_port}" -j ACCEPT
+    fi
+  done <<< "${OPENVPN_ENDPOINTS}"
+
+  iptables_add -o "${VPN_IFACE}" -p udp --dport 53 -j ACCEPT
+  iptables_add -o "${VPN_IFACE}" -p tcp --dport 53 -j ACCEPT
+  iptables_add -o "${VPN_IFACE}" -j ACCEPT
+  iptables -P OUTPUT DROP
+}
+
+rewrite_resolv_conf_for_vpn_dns
+install_ipv4_kill_switch
+ip6tables_drop_all_output
+
+export VPN_IFACE VPN_IFACE_IP HTTP_PORT SOCKS_PORT
+envsubst '${VPN_IFACE_IP} ${HTTP_PORT}' < /tinyproxy.conf.template > "${TINYPROXY_CONFIG}"
+envsubst '${VPN_IFACE} ${SOCKS_PORT}' < /sockd.conf.template > "${SOCKD_CONFIG}"
+
+tinyproxy -d -c "${TINYPROXY_CONFIG}" &
+TINYPROXY_PID="$!"
+/usr/sbin/danted -f "${SOCKD_CONFIG}" &
+SOCKD_PID="$!"
+
+watchdog() {
+  while true; do
+    if ! kill -0 "${OPENVPN_PID}" 2>/dev/null; then
+      echo "ERROR: OpenVPN process exited; stopping container for restart policy." >&2
+      exit 1
+    fi
+    if ! ip link show "${VPN_IFACE}" >/dev/null 2>&1; then
+      echo "ERROR: ${VPN_IFACE} disappeared; stopping container for restart policy." >&2
+      exit 1
+    fi
+    sleep 5
+  done
+}
+watchdog &
+WATCHDOG_PID="$!"
+
+wait -n "${OPENVPN_PID}" "${TINYPROXY_PID}" "${SOCKD_PID}" "${WATCHDOG_PID}"
+exit_code="$?"
+exit "${exit_code}"

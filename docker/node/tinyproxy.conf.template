@@ -1,0 +1,15 @@
+User nobody
+Group nogroup
+Port ${HTTP_PORT}
+Listen 0.0.0.0
+Timeout 600
+DefaultErrorFile "/usr/share/tinyproxy/default.html"
+StatFile "/usr/share/tinyproxy/stats.html"
+LogFile "/dev/stdout"
+LogLevel Info
+PidFile "/tmp/tinyproxy.pid"
+MaxClients 100
+Allow 0.0.0.0/0
+ViaProxyName "proxy-studio"
+DisableViaHeader Yes
+Bind ${VPN_IFACE_IP}
