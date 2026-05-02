@@ -12,3 +12,4 @@
 - Replaced unavailable `3proxy` packaging with Debian `tinyproxy` HTTP plus `dante-server` SOCKS, rewrote node DNS to VPN-bound resolvers after tunnel-up, blocked Docker embedded DNS, added OpenVPN/tunnel supervision, and disabled/dropped IPv6 egress for node containers.
 - Added operator README coverage for secret setup, Docker Compose v1/v2 usage, node startup, proxy smoke checks, CLI/API usage, rotation boundaries, and a live setup checklist.
 - Added `CHANGE_NOTES.md` as the project-facing implementation change note required by the plan, while keeping this `CHANGELOG.md` as the detailed engineering log.
+- Added a built-in web studio at `/studio` plus `/catalog` metadata so the pool can be viewed as a provider-style dashboard with fixed-node, location-filter, and rotate/restart controls.

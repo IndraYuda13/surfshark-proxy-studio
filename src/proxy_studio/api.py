@@ -4,7 +4,7 @@ import subprocess
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import Response
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
 from proxy_studio.services.nodes import restart_node, rotate_node, set_node_enabled
 from proxy_studio.services.query import export_txt, list_proxies
@@ -30,6 +30,14 @@ def create_app(
     app = FastAPI(title="Surfshark Proxy Studio")
     app.state.compose_cwd = compose_cwd
 
+    @app.get("/", include_in_schema=False)
+    def root() -> RedirectResponse:
+        return RedirectResponse(url="/studio")
+
+    @app.get("/studio", response_class=HTMLResponse, include_in_schema=False)
+    def studio() -> HTMLResponse:
+        return HTMLResponse(STUDIO_HTML)
+
     @app.get("/health")
     def health() -> dict[str, str]:
         return {"status": "ok"}
@@ -50,6 +58,37 @@ def create_app(
             hosting=hosting,
             proxy=proxy,
         )
+
+    @app.get("/catalog")
+    def catalog() -> dict:
+        rows = list_proxies(database_url)
+        locations: dict[str, dict] = {}
+        for row in rows:
+            key = row.get("country_code") or row.get("country") or "unknown"
+            bucket = locations.setdefault(
+                key,
+                {
+                    "country": row.get("country"),
+                    "country_code": row.get("country_code"),
+                    "count": 0,
+                    "best_score": None,
+                    "best_proxy": None,
+                },
+            )
+            bucket["count"] += 1
+            if bucket["best_score"] is None or row["overall_score"] > bucket["best_score"]:
+                bucket["best_score"] = row["overall_score"]
+                bucket["best_proxy"] = row["proxy"]
+        return {
+            "modes": {
+                "fixed": "Use a node proxy URL directly, e.g. http://127.0.0.1:31001.",
+                "location": "Filter /proxies or /export.txt by country/country_code.",
+                "rotate": "POST /nodes/{node_id}/rotate to restart/switch the node lane.",
+            },
+            "total_nodes": len(rows),
+            "locations": sorted(locations.values(), key=lambda item: str(item["country_code"])),
+            "best": rows[0] if rows else None,
+        }
 
     @app.get("/proxies/best")
     def best_proxy() -> dict:
@@ -110,3 +149,173 @@ def create_app(
 
 
 app = create_app()
+
+
+STUDIO_HTML = """
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Surfshark Proxy Studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b0a;
+      --panel: rgba(14, 20, 18, .82);
+      --panel-2: rgba(21, 30, 27, .92);
+      --line: rgba(148, 255, 196, .16);
+      --text: #edf8ef;
+      --muted: #95a89b;
+      --green: #64ff9a;
+      --amber: #ffcc66;
+      --red: #ff6b6b;
+      --cyan: #7de8ff;
+      --shadow: 0 24px 90px rgba(0, 0, 0, .45);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(100,255,154,.18), transparent 28rem),
+        radial-gradient(circle at 88% 5%, rgba(125,232,255,.14), transparent 25rem),
+        linear-gradient(135deg, #07100c 0%, #050706 45%, #11150f 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 56px; }
+    header { display: grid; grid-template-columns: 1.25fr .75fr; gap: 18px; align-items: stretch; margin-bottom: 18px; }
+    .hero, .card { border: 1px solid var(--line); border-radius: 26px; background: var(--panel); box-shadow: var(--shadow); backdrop-filter: blur(18px); }
+    .hero { padding: 28px; position: relative; overflow: hidden; }
+    .hero::after { content: "VPN POOL"; position: absolute; right: -18px; top: 16px; color: rgba(100,255,154,.055); font-size: 86px; font-weight: 900; letter-spacing: -8px; }
+    h1 { margin: 0 0 12px; font-size: clamp(34px, 6vw, 72px); line-height: .88; letter-spacing: -5px; }
+    .tag { color: var(--green); text-transform: uppercase; letter-spacing: .28em; font-size: 12px; margin-bottom: 18px; }
+    .sub { color: var(--muted); max-width: 720px; line-height: 1.55; }
+    .status { padding: 22px; display: grid; gap: 12px; }
+    .signal { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; background: rgba(255,255,255,.04); color: var(--muted); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 18px var(--green); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0; }
+    .metric { padding: 18px; }
+    .metric b { display: block; font-size: 34px; letter-spacing: -2px; }
+    .metric span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .16em; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+    button, select, input { border: 1px solid var(--line); border-radius: 14px; background: rgba(8,12,10,.78); color: var(--text); padding: 11px 13px; font: inherit; }
+    button { cursor: pointer; transition: transform .15s ease, border-color .15s ease, background .15s ease; }
+    button:hover { transform: translateY(-1px); border-color: rgba(100,255,154,.55); background: rgba(100,255,154,.08); }
+    .nodes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .node { padding: 18px; position: relative; overflow: hidden; }
+    .node::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--green), var(--cyan)); opacity: .75; }
+    .node h3 { margin: 8px 0 8px; letter-spacing: -1px; }
+    .kv { display: grid; grid-template-columns: 92px 1fr; gap: 7px; color: var(--muted); font-size: 13px; margin: 12px 0; }
+    .kv strong { color: var(--text); font-weight: 600; word-break: break-all; }
+    .grade { font-size: 13px; color: var(--amber); }
+    .bad { color: var(--red); }
+    .good { color: var(--green); }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .copy { color: var(--cyan); }
+    pre { white-space: pre-wrap; word-break: break-word; max-height: 240px; overflow: auto; }
+    .footer { margin-top: 16px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 820px) { header, .grid { grid-template-columns: 1fr; } h1 { letter-spacing: -3px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <section class="hero">
+        <div class="tag">Surfshark Proxy Studio</div>
+        <h1>Proxy pool control room.</h1>
+        <div class="sub">Fixed nodes, location export, and rotate/restart controls for the five-node Surfshark OpenVPN pool. Public view, local proxies stay bound to Rawon.</div>
+      </section>
+      <section class="card status">
+        <div class="signal"><span class="pill"><i class="dot"></i><span id="health">checking</span></span><button onclick="refreshAll()">Refresh</button></div>
+        <div class="pill">Best lane: <span id="best">-</span></div>
+        <div class="pill">Updated: <span id="updated">-</span></div>
+      </section>
+    </header>
+    <section class="grid">
+      <div class="card metric"><b id="count">0</b><span>active nodes</span></div>
+      <div class="card metric"><b id="locations">0</b><span>locations</span></div>
+      <div class="card metric"><b id="topscore">0</b><span>top score</span></div>
+    </section>
+    <section class="card" style="padding:18px; margin-bottom:16px;">
+      <div class="toolbar">
+        <select id="country"><option value="">all locations</option></select>
+        <select id="risk"><option value="">any risk</option><option value="20">risk ≤ 20</option><option value="40">risk ≤ 40</option><option value="70">risk ≤ 70</option></select>
+        <button onclick="loadNodes()">Apply filter</button>
+        <button onclick="copyExport()">Copy export</button>
+      </div>
+      <pre id="exportBox">loading export...</pre>
+    </section>
+    <section class="nodes" id="nodes"></section>
+    <div class="footer">Mode: fixed proxy = use one node URL. Location proxy = filter by country. Rotation = restart/rotate node. Scores are generic IP/captcha quality, not target-specific.</div>
+  </div>
+  <script>
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    async function j(url, opts) { const r = await fetch(url, opts); if (!r.ok) throw new Error(await r.text()); return r.json(); }
+    function gradeClass(g) { return String(g || '').includes('✅') ? 'good' : String(g || '').includes('⛔') ? 'bad' : 'grade'; }
+    async function refreshAll() { await Promise.all([loadCatalog(), loadNodes()]); }
+    async function loadCatalog() {
+      try {
+        const health = await j('/health');
+        $('health').textContent = health.status;
+        const catalog = await j('/catalog');
+        $('count').textContent = catalog.total_nodes;
+        $('locations').textContent = catalog.locations.length;
+        $('topscore').textContent = catalog.best ? catalog.best.overall_score : 0;
+        $('best').textContent = catalog.best ? `${catalog.best.node_id} ${catalog.best.country_code || ''}` : '-';
+        const current = $('country').value;
+        $('country').innerHTML = '<option value="">all locations</option>' + catalog.locations.map(l => `<option value="${esc(l.country_code || l.country)}">${esc(l.country || 'Unknown')} (${esc(l.country_code || '?')})</option>`).join('');
+        $('country').value = current;
+      } catch (e) { $('health').textContent = 'error'; }
+      $('updated').textContent = new Date().toLocaleTimeString();
+    }
+    async function loadNodes() {
+      const qs = new URLSearchParams();
+      if ($('country').value) qs.set('country', $('country').value);
+      if ($('risk').value) qs.set('risk_max', $('risk').value);
+      const rows = await j('/proxies?' + qs.toString());
+      $('nodes').innerHTML = rows.map(row => `
+        <article class="card node">
+          <h3>${esc(row.node_id)}</h3>
+          <div class="${gradeClass(row.grade)}">${esc(row.grade)} · score ${esc(row.overall_score)} · risk ${esc(row.risk)}</div>
+          <div class="kv">
+            <span>proxy</span><strong>${esc(row.proxy)}</strong>
+            <span>ip</span><strong>${esc(row.ip)}</strong>
+            <span>location</span><strong>${esc(row.country)} ${esc(row.country_code)}</strong>
+            <span>network</span><strong>${esc(row.isp)}</strong>
+            <span>flags</span><strong>proxy=${esc(row.proxy_flag)} hosting=${esc(row.hosting)} mobile=${esc(row.mobile)}</strong>
+          </div>
+          <div class="actions">
+            <button class="copy" onclick="navigator.clipboard.writeText('${esc(row.proxy)}')">Copy proxy</button>
+            <button onclick="nodeAction('${esc(row.node_id)}','restart')">Restart</button>
+            <button onclick="nodeAction('${esc(row.node_id)}','rotate')">Rotate</button>
+          </div>
+        </article>`).join('') || '<div class="card node">No proxies match this filter.</div>';
+      const exportText = await fetch('/export.txt?' + qs.toString()).then(r => r.text());
+      $('exportBox').textContent = exportText || 'empty';
+    }
+    async function nodeAction(id, action) {
+      if (!confirm(`${action} ${id}?`)) return;
+      await j(`/nodes/${id}/${action}`, { method: 'POST' });
+      setTimeout(refreshAll, 5500);
+    }
+    async function copyExport() { await navigator.clipboard.writeText($('exportBox').textContent.trim()); }
+    refreshAll();
+    setInterval(refreshAll, 30000);
+  </script>
+</body>
+</html>
+"""

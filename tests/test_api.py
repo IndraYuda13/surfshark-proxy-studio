@@ -16,6 +16,16 @@ def test_health():
     assert response.json()["status"] == "ok"
 
 
+def test_studio_page_loads():
+    client = TestClient(create_app("sqlite:///:memory:"))
+
+    response = client.get("/studio")
+
+    assert response.status_code == 200
+    assert "Surfshark Proxy Studio" in response.text
+    assert "Proxy pool control room" in response.text
+
+
 def seed_node(database_url: str, node_id: str = "n1") -> None:
     init_db(database_url)
     with session_scope(database_url) as session:
@@ -44,7 +54,7 @@ def test_export_txt(tmp_path):
                 Observation(
                     node_id="n1",
                     ip="1.1.1.1",
-                    country="ID",
+                    country="Indonesia",
                     country_code="ID",
                     proxy_flag=False,
                     hosting_flag=False,
@@ -69,6 +79,12 @@ def test_export_txt(tmp_path):
 
     assert response.status_code == 200
     assert response.text == "http://127.0.0.1:31001\n"
+
+    catalog = client.get("/catalog")
+    assert catalog.status_code == 200
+    assert catalog.json()["total_nodes"] == 1
+    assert catalog.json()["locations"][0]["country_code"] == "ID"
+    assert catalog.json()["best"]["node_id"] == "n1"
 
 
 def test_enable_unknown_node_returns_404(tmp_path):

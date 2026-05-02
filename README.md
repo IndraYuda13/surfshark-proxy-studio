@@ -119,7 +119,7 @@ proxy-studio export --config configs/nodes.yaml --grade '✅ usable'
 proxy-studio export --config configs/nodes.yaml --risk-max 20
 ```
 
-## Manager API
+## Manager API and web studio
 
 Start the API locally:
 
@@ -127,10 +127,17 @@ Start the API locally:
 proxy-studio serve --config configs/nodes.yaml
 ```
 
+Open the built-in studio:
+
+```text
+http://127.0.0.1:8808/studio
+```
+
 Useful endpoints:
 
 ```bash
 curl http://127.0.0.1:8808/health
+curl http://127.0.0.1:8808/catalog
 curl http://127.0.0.1:8808/proxies
 curl http://127.0.0.1:8808/proxies/best
 curl http://127.0.0.1:8808/export.txt
