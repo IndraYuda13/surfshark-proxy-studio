@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.sqlite
+*.db
+data/*.sqlite
+data/*.db
+configs/nodes.yaml
+configs/surfshark/*.ovpn
+secrets/*
+!secrets/.gitkeep
+logs/
+.env
