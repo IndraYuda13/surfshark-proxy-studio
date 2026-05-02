@@ -1,0 +1,53 @@
+manager:
+  bind_host: 127.0.0.1
+  bind_port: 8808
+  database_url: sqlite:///data/proxy-studio.sqlite
+  scan_timeout_seconds: 30
+  recaptcha_sitekey: 6LdnVw4qAAAAAFPMxvegAK9JcBflI-0tb8YKMxZU
+  recaptcha_page_url: https://claimcoin.in/faucet
+nodes:
+  - id: surfshark-node-01
+    provider: surfshark
+    http_proxy_port: 31001
+    socks_proxy_port: 32001
+    ovpn_profile: configs/surfshark/node-01.ovpn
+    rotation_mode: reconnect_profile
+    rotation_range: country
+    rotation_interval_seconds: 300
+    enabled: true
+  - id: surfshark-node-02
+    provider: surfshark
+    http_proxy_port: 31002
+    socks_proxy_port: 32002
+    ovpn_profile: configs/surfshark/node-02.ovpn
+    rotation_mode: reconnect_profile
+    rotation_range: country
+    rotation_interval_seconds: 300
+    enabled: true
+  - id: surfshark-node-03
+    provider: surfshark
+    http_proxy_port: 31003
+    socks_proxy_port: 32003
+    ovpn_profile: configs/surfshark/node-03.ovpn
+    rotation_mode: reconnect_profile
+    rotation_range: country
+    rotation_interval_seconds: 300
+    enabled: true
+  - id: surfshark-node-04
+    provider: surfshark
+    http_proxy_port: 31004
+    socks_proxy_port: 32004
+    ovpn_profile: configs/surfshark/node-04.ovpn
+    rotation_mode: reconnect_profile
+    rotation_range: country
+    rotation_interval_seconds: 300
+    enabled: true
+  - id: surfshark-node-05
+    provider: surfshark
+    http_proxy_port: 31005
+    socks_proxy_port: 32005
+    ovpn_profile: configs/surfshark/node-05.ovpn
+    rotation_mode: reconnect_profile
+    rotation_range: country
+    rotation_interval_seconds: 300
+    enabled: true

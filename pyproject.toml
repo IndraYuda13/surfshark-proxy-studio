@@ -1,0 +1,31 @@
+[project]
+name = "surfshark-proxy-studio"
+version = "0.1.0"
+description = "Surfshark proxy studio manager"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "typer",
+    "pydantic",
+    "pyyaml",
+    "sqlalchemy",
+    "requests",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "httpx",
+]
+
+[project.scripts]
+proxy-studio = "proxy_studio.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
