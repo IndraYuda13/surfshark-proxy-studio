@@ -15,29 +15,57 @@ class ProxycheckResult:
     organisation: str | None
     asn: str | None
     latency_ms: float | None = None
+    failure_reason: str | None = None
 
 
-def _risk_to_int(value: object) -> int | None:
+def _unknown(failure_reason: str) -> ProxycheckResult:
+    return ProxycheckResult(
+        proxy=None,
+        proxy_type=None,
+        risk=None,
+        provider=None,
+        organisation=None,
+        asn=None,
+        failure_reason=failure_reason,
+    )
+
+
+def _risk_to_int(value: object) -> tuple[int | None, str | None]:
     if value in (None, ""):
-        return None
-    return int(value)
+        return None, None
+    try:
+        return int(value), None
+    except (TypeError, ValueError):
+        return None, f"invalid risk value: {value}"
 
 
 def parse_proxycheck(ip: str, data: dict) -> ProxycheckResult:
-    item = data[ip]
+    status = data.get("status")
+    if status is not None and status != "ok":
+        message = data.get("message")
+        if message:
+            return _unknown(f"{status}: {message}")
+        return _unknown(str(status))
+
+    item = data.get(ip)
+    if not isinstance(item, dict):
+        return _unknown(f"missing proxycheck row for {ip}")
+
     proxy_value = item.get("proxy")
     if isinstance(proxy_value, str):
         proxy = proxy_value.strip().lower() == "yes"
     else:
         proxy = proxy_value
 
+    risk, failure_reason = _risk_to_int(item.get("risk"))
     return ProxycheckResult(
         proxy=proxy,
         proxy_type=item.get("type"),
-        risk=_risk_to_int(item.get("risk")),
+        risk=risk,
         provider=item.get("provider"),
         organisation=item.get("organisation"),
         asn=item.get("asn"),
+        failure_reason=failure_reason,
     )
 
 
@@ -56,4 +84,5 @@ def probe_proxycheck(ip: str, timeout: int = 30) -> ProxycheckResult:
         organisation=result.organisation,
         asn=result.asn,
         latency_ms=latency_ms,
+        failure_reason=result.failure_reason,
     )

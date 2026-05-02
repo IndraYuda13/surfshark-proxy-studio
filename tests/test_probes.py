@@ -48,6 +48,34 @@ def test_parse_proxycheck():
     assert result.asn == "AS212238"
 
 
+def test_parse_proxycheck_denied_response_is_structured_failure():
+    result = parse_proxycheck("138.199.60.173", {"status": "denied", "message": "rate limited"})
+
+    assert result.proxy is None
+    assert result.proxy_type is None
+    assert result.risk is None
+    assert result.failure_reason == "denied: rate limited"
+
+
+def test_parse_proxycheck_missing_ip_row_is_structured_failure():
+    result = parse_proxycheck("138.199.60.173", {"status": "ok"})
+
+    assert result.proxy is None
+    assert result.risk is None
+    assert result.failure_reason == "missing proxycheck row for 138.199.60.173"
+
+
+def test_parse_proxycheck_invalid_risk_is_structured_failure():
+    ip = "138.199.60.173"
+    data = {"status": "ok", ip: {"proxy": "no", "risk": "not-a-number"}}
+
+    result = parse_proxycheck(ip, data)
+
+    assert result.proxy is False
+    assert result.risk is None
+    assert result.failure_reason == "invalid risk value: not-a-number"
+
+
 def test_parse_recaptcha_anchor_detects_clean_anchor():
     html = '<title>reCAPTCHA</title><input type="hidden" id="recaptcha-token" value="abc">'
 
@@ -64,4 +92,5 @@ def test_parse_recaptcha_anchor_detects_sorry():
     result = parse_recaptcha_anchor(html)
 
     assert result.sorry_block is True
+    assert result.anchor_ok is False
     assert result.token_field is False

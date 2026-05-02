@@ -32,7 +32,7 @@ def parse_recaptcha_anchor(text: str) -> RecaptchaReadinessResult:
     sorry_block = "/sorry/" in lowered or "/sorry/index" in lowered
     unusual_traffic = "unusual traffic" in lowered
     token_field = "recaptcha-token" in lowered
-    anchor_ok = "recaptcha" in lowered
+    anchor_ok = "recaptcha" in lowered and not sorry_block
     return RecaptchaReadinessResult(
         api_js_ok=False,
         anchor_ok=anchor_ok,
