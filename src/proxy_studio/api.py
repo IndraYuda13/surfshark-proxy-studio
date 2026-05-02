@@ -108,6 +108,11 @@ def create_app(
                     "url": proxy.url,
                     "static_line": static_proxy_line(proxy),
                     "curl_test": curl_test(proxy),
+                    "curl_proxy": proxy.url,
+                    "host_port": f"{proxy.public_host}:{proxy.listen_port}",
+                    "auth_pair": f"{proxy.username}:{proxy.password}",
+                    "env_http_proxy": f"export HTTP_PROXY='{proxy.url}' HTTPS_PROXY='{proxy.url}'",
+                    "python_requests": f"proxies = {{'http': '{proxy.url}', 'https': '{proxy.url}'}}",
                     "listen_port": proxy.listen_port,
                     "public_host": proxy.public_host,
                     "username": proxy.username,
@@ -303,8 +308,11 @@ STUDIO_HTML = """
     </section>
     <section class="card" style="padding:18px; margin-bottom:16px;">
       <div class="toolbar">
-        <button onclick="copyPublicAll()">Copy all public proxy URLs</button>
-        <button onclick="copyCurlAll()">Copy all curl tests</button>
+        <button onclick="copyProviderAll()">Copy provider list</button>
+        <button onclick="copyUrlAll()">Copy proxy URLs</button>
+        <button onclick="copyCurlAll()">Copy curl tests</button>
+        <button onclick="copyEnvAll()">Copy env format</button>
+        <button onclick="copyRotating()">Copy rotating</button>
       </div>
       <pre id="publicBox">loading public proxy URLs...</pre>
     </section>
