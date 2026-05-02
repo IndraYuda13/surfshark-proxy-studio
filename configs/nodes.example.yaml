@@ -1,3 +1,5 @@
+# Copy this file to configs/nodes.yaml, then point each node at real Surfshark .ovpn profiles.
+# Keep configs/nodes.yaml, configs/surfshark/*.ovpn, and secrets/surfshark.auth untracked.
 manager:
   bind_host: 127.0.0.1
   bind_port: 8808
