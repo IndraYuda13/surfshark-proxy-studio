@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import floor
 
 
 @dataclass(frozen=True)
@@ -34,7 +35,7 @@ class ScoreResult:
 
 
 def clamp(value: int | float, low: int = 0, high: int = 100) -> int:
-    return max(low, min(high, round(value)))
+    return max(low, min(high, floor(value + 0.5)))
 
 
 def score_ip_quality(ip: IpProbeResult) -> tuple[int, list[str]]:
@@ -83,8 +84,9 @@ def score_ip_quality(ip: IpProbeResult) -> tuple[int, list[str]]:
         reasons.append(f"risk={ip.risk}>60")
 
     if ip.proxy_type is not None:
-        reasons.append(f"proxy_type={ip.proxy_type}")
-        if ip.proxy_type.upper() == "VPN":
+        proxy_type = ip.proxy_type.strip().lower()
+        reasons.append(f"proxy_type={proxy_type}")
+        if proxy_type == "vpn":
             score -= 25
 
     if ip.latency_ms is not None:
@@ -107,6 +109,12 @@ def score_captcha_ready(captcha: CaptchaProbeResult) -> tuple[int, list[str]]:
 
     if captcha.unusual_traffic:
         reasons.append("unusual_traffic=true")
+        if captcha.failure_reason:
+            reasons.append(f"captcha_failure={captcha.failure_reason}")
+        return 0, reasons
+
+    if not captcha.anchor_ok:
+        reasons.append("anchor_ok=false")
         if captcha.failure_reason:
             reasons.append(f"captcha_failure={captcha.failure_reason}")
         return 0, reasons
