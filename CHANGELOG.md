@@ -13,3 +13,5 @@
 - Added operator README coverage for secret setup, Docker Compose v1/v2 usage, node startup, proxy smoke checks, CLI/API usage, rotation boundaries, and a live setup checklist.
 - Added `CHANGE_NOTES.md` as the project-facing implementation change note required by the plan, while keeping this `CHANGELOG.md` as the detailed engineering log.
 - Added a built-in web studio at `/studio` plus `/catalog` metadata so the pool can be viewed as a provider-style dashboard with fixed-node, location-filter, and rotate/restart controls.
+- Fixed restart/rotate controls to use the installed `docker-compose` binary when Docker Compose v2 is unavailable, then rescan the node so dashboard IPs update after reconnect.
+- Added an authenticated public proxy relay command that can expose each local node as provider-style HTTP proxy URLs such as `http://user:pass@host:33101`.
