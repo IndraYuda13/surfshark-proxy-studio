@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import subprocess
 import time
 from pathlib import Path
@@ -14,6 +15,14 @@ from proxy_studio.services.query import export_txt, list_proxies
 from proxy_studio.services.scanner import scan_node
 
 DEFAULT_DATABASE_URL = "sqlite:///data/proxy-studio.sqlite"
+LOCATION_CATALOG_PATH = Path("configs/surfshark-locations.json")
+
+
+def _load_location_catalog(compose_cwd: str | Path = ".") -> dict:
+    path = Path(compose_cwd) / LOCATION_CATALOG_PATH
+    if not path.exists():
+        return {"profile_count": 0, "country_count": 0, "countries": [], "profiles": []}
+    return json.loads(path.read_text())
 
 
 def _service_error(exc: Exception, node_id: str) -> HTTPException:
@@ -122,6 +131,7 @@ def create_app(
                 for proxy in load_public_proxies()
             ],
             "locations": sorted(locations.values(), key=lambda item: str(item["country_code"])),
+            "available_locations": _load_location_catalog(compose_cwd),
             "best": rows[0] if rows else None,
         }
 
@@ -284,7 +294,7 @@ STUDIO_HTML = """
       <section class="hero">
         <div class="tag">Surfshark Proxy Studio</div>
         <h1>Proxy pool control room.</h1>
-        <div class="sub">Fixed nodes, location export, public authenticated proxy URLs, and rotate/restart controls for the five-node Surfshark OpenVPN pool.</div>
+        <div class="sub">Private Surfshark proxy control room for future automation work. Indonesia rotating is live by default; every Surfshark location is cataloged but off until promoted into an active node.</div>
       </section>
       <section class="card status">
         <div class="signal"><span class="pill"><i class="dot"></i><span id="health">checking</span></span><button onclick="refreshAll()">Refresh</button></div>
@@ -294,8 +304,8 @@ STUDIO_HTML = """
     </header>
     <section class="grid">
       <div class="card metric"><b id="count">0</b><span>active nodes</span></div>
-      <div class="card metric"><b id="locations">0</b><span>locations</span></div>
-      <div class="card metric"><b id="topscore">0</b><span>top score</span></div>
+      <div class="card metric"><b id="locations">0</b><span>live locations</span></div>
+      <div class="card metric"><b id="availableCount">0</b><span>available locations</span></div>
     </section>
     <section class="card" style="padding:18px; margin-bottom:16px;">
       <div class="toolbar">
@@ -316,8 +326,14 @@ STUDIO_HTML = """
       </div>
       <pre id="publicBox">loading public proxy URLs...</pre>
     </section>
+    <section class="card" style="padding:18px; margin-bottom:16px;">
+      <div class="toolbar">
+        <button onclick="copyAvailableLocations()">Copy available locations</button>
+      </div>
+      <pre id="locationBox">loading Surfshark location catalog...</pre>
+    </section>
     <section class="nodes" id="nodes"></section>
-    <div class="footer">Mode: fixed proxy = use one public node URL. Location proxy = filter by country. Rotation = restart/reconnect plus fresh scan. Scores are generic IP/captcha quality, not target-specific.</div>
+    <div class="footer">Public mode = rotating only. Static node proxies stay private/local for future captcha and automation work. Cloudflared hosts the dashboard; raw proxy TCP still needs Azure NSG ports opened.</div>
   </div>
   <script>
     const $ = id => document.getElementById(id);
@@ -332,7 +348,7 @@ STUDIO_HTML = """
         const catalog = await j('/catalog');
         $('count').textContent = catalog.total_nodes;
         $('locations').textContent = catalog.locations.length;
-        $('topscore').textContent = catalog.best ? catalog.best.overall_score : 0;
+        $('availableCount').textContent = catalog.available_locations ? catalog.available_locations.country_count : 0;
         $('best').textContent = catalog.best ? `${catalog.best.node_id} ${catalog.best.country_code || ''}` : '-';
         window.publicProxies = catalog.public_proxies || [];
         const staticLines = window.publicProxies.filter(p => !p.rotating).map(p => p.static_line);
