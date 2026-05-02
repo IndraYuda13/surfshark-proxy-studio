@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import os
+import random
 from dataclasses import dataclass
 
 
@@ -16,6 +17,7 @@ class PublicProxy:
     username: str
     password: str
     public_host: str
+    rotating: bool = False
 
     @property
     def url(self) -> str:
@@ -34,7 +36,19 @@ def load_public_proxies() -> list[PublicProxy]:
     if not password:
         return []
 
-    proxies: list[PublicProxy] = []
+    proxies: list[PublicProxy] = [
+        PublicProxy(
+            node_id="rotating",
+            listen_host=listen_host,
+            listen_port=33100,
+            upstream_host="127.0.0.1",
+            upstream_port=0,
+            username=f"{username_prefix}-rotate",
+            password=password,
+            public_host=public_host,
+            rotating=True,
+        )
+    ]
     for index in range(1, 6):
         node_id = f"surfshark-node-{index:02d}"
         username = f"{username_prefix}-node{index:02d}"
@@ -51,6 +65,14 @@ def load_public_proxies() -> list[PublicProxy]:
             )
         )
     return proxies
+
+
+def static_proxy_line(proxy: PublicProxy) -> str:
+    return f"{proxy.public_host}:{proxy.listen_port}:{proxy.username}:{proxy.password}"
+
+
+def curl_test(proxy: PublicProxy) -> str:
+    return f"curl --proxy 'http://{proxy.username}:{proxy.password}@{proxy.public_host}:{proxy.listen_port}' https://api.ipify.org"
 
 
 def _auth_header(username: str, password: str) -> bytes:
@@ -113,9 +135,13 @@ async def handle_proxy_client(
         await client_writer.wait_closed()
         return
 
+    upstream_port = proxy.upstream_port
+    if proxy.rotating:
+        upstream_port = random.choice([31001, 31002, 31003, 31004, 31005])
+
     upstream_reader, upstream_writer = await asyncio.open_connection(
         proxy.upstream_host,
-        proxy.upstream_port,
+        upstream_port,
     )
     upstream_writer.write(_strip_proxy_auth(initial))
     await upstream_writer.drain()

@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
 from proxy_studio.config import load_config
-from proxy_studio.public_proxy import load_public_proxies
+from proxy_studio.public_proxy import curl_test, load_public_proxies, static_proxy_line
 from proxy_studio.services.nodes import restart_node, rotate_node, set_node_enabled
 from proxy_studio.services.query import export_txt, list_proxies
 from proxy_studio.services.scanner import scan_node
@@ -106,8 +106,13 @@ def create_app(
                 {
                     "node_id": proxy.node_id,
                     "url": proxy.url,
-                    "curl_test": f"curl --proxy '{proxy.url}' https://api.ipify.org",
+                    "static_line": static_proxy_line(proxy),
+                    "curl_test": curl_test(proxy),
                     "listen_port": proxy.listen_port,
+                    "public_host": proxy.public_host,
+                    "username": proxy.username,
+                    "password": proxy.password,
+                    "rotating": proxy.rotating,
                 }
                 for proxy in load_public_proxies()
             ],
@@ -322,8 +327,10 @@ STUDIO_HTML = """
         $('topscore').textContent = catalog.best ? catalog.best.overall_score : 0;
         $('best').textContent = catalog.best ? `${catalog.best.node_id} ${catalog.best.country_code || ''}` : '-';
         window.publicProxies = catalog.public_proxies || [];
+        const staticLines = window.publicProxies.filter(p => !p.rotating).map(p => p.static_line);
+        const rotating = window.publicProxies.find(p => p.rotating);
         $('publicBox').textContent = window.publicProxies.length
-          ? window.publicProxies.map(p => `${p.node_id}\\n${p.url}\\n${p.curl_test}`).join('\\n\\n')
+          ? `STATIC FORMAT host:port:user:pass\\n${staticLines.join('\\n')}\\n\\nROTATING FORMAT\\n${rotating ? `${rotating.public_host || '20.192.4.173'}:${rotating.listen_port}\\n${rotating.url.replace('http://','').split('@')[0]}` : 'not configured'}\\n\\nONE LINER TEST\\n${window.publicProxies.map(p => p.curl_test).join('\\n')}`
           : 'public proxy relay is not configured';
         const current = $('country').value;
         $('country').innerHTML = '<option value="">all locations</option>' + catalog.locations.map(l => `<option value="${esc(l.country_code || l.country)}">${esc(l.country || 'Unknown')} (${esc(l.country_code || '?')})</option>`).join('');
@@ -369,9 +376,9 @@ STUDIO_HTML = """
       }
     }
     function publicFor(id) { return (window.publicProxies || []).find(p => p.node_id === id); }
-    async function copyPublicFor(id) { const p = publicFor(id); if (p) await navigator.clipboard.writeText(p.url); }
+    async function copyPublicFor(id) { const p = publicFor(id); if (p) await navigator.clipboard.writeText(p.static_line || p.url); }
     async function copyCurlFor(id) { const p = publicFor(id); if (p) await navigator.clipboard.writeText(p.curl_test); }
-    async function copyPublicAll() { await navigator.clipboard.writeText((window.publicProxies || []).map(p => p.url).join('\\n')); }
+    async function copyPublicAll() { await navigator.clipboard.writeText((window.publicProxies || []).filter(p => !p.rotating).map(p => p.static_line || p.url).join('\\n')); }
     async function copyCurlAll() { await navigator.clipboard.writeText((window.publicProxies || []).map(p => p.curl_test).join('\\n')); }
     async function copyExport() { await navigator.clipboard.writeText($('exportBox').textContent.trim()); }
     refreshAll();
