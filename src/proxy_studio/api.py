@@ -323,7 +323,7 @@ STUDIO_HTML = """
         $('best').textContent = catalog.best ? `${catalog.best.node_id} ${catalog.best.country_code || ''}` : '-';
         window.publicProxies = catalog.public_proxies || [];
         $('publicBox').textContent = window.publicProxies.length
-          ? window.publicProxies.map(p => `${p.node_id}\n${p.url}\n${p.curl_test}`).join('\n\n')
+          ? window.publicProxies.map(p => `${p.node_id}\\n${p.url}\\n${p.curl_test}`).join('\\n\\n')
           : 'public proxy relay is not configured';
         const current = $('country').value;
         $('country').innerHTML = '<option value="">all locations</option>' + catalog.locations.map(l => `<option value="${esc(l.country_code || l.country)}">${esc(l.country || 'Unknown')} (${esc(l.country_code || '?')})</option>`).join('');
@@ -371,8 +371,8 @@ STUDIO_HTML = """
     function publicFor(id) { return (window.publicProxies || []).find(p => p.node_id === id); }
     async function copyPublicFor(id) { const p = publicFor(id); if (p) await navigator.clipboard.writeText(p.url); }
     async function copyCurlFor(id) { const p = publicFor(id); if (p) await navigator.clipboard.writeText(p.curl_test); }
-    async function copyPublicAll() { await navigator.clipboard.writeText((window.publicProxies || []).map(p => p.url).join('\n')); }
-    async function copyCurlAll() { await navigator.clipboard.writeText((window.publicProxies || []).map(p => p.curl_test).join('\n')); }
+    async function copyPublicAll() { await navigator.clipboard.writeText((window.publicProxies || []).map(p => p.url).join('\\n')); }
+    async function copyCurlAll() { await navigator.clipboard.writeText((window.publicProxies || []).map(p => p.curl_test).join('\\n')); }
     async function copyExport() { await navigator.clipboard.writeText($('exportBox').textContent.trim()); }
     refreshAll();
     setInterval(refreshAll, 30000);
