@@ -1,0 +1,7 @@
+# Change Log
+
+## 2026-05-03
+
+- Added SQLAlchemy 2 ORM database models in `src/proxy_studio/models.py` for nodes, observations, captcha checks, scores, and events.
+- Added SQLite-aware database helpers in `src/proxy_studio/db.py` for engine creation, schema initialization, and scoped sessions.
+- Added DB persistence tests in `tests/test_db.py` covering node defaults plus observation and score persistence.
