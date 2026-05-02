@@ -6,3 +6,4 @@
 - Added SQLite-aware database helpers in `src/proxy_studio/db.py` for engine creation, schema initialization, and scoped sessions.
 - Added DB persistence tests in `tests/test_db.py` covering node defaults plus observation and score persistence.
 - Fixed SQLite parent-directory creation for nested relative URLs such as `sqlite:///data/proxy-studio.sqlite`, while preserving absolute URL and `:memory:` handling.
+- Added generic IP/captcha scoring engine in `src/proxy_studio/scoring.py`, with tests covering clean low-risk, VPN/high-risk, and reCAPTCHA sorry-block outcomes.
