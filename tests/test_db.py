@@ -1,4 +1,6 @@
-from proxy_studio.db import init_db, session_scope
+from pathlib import Path
+
+from proxy_studio.db import _sqlite_path_from_url, init_db, session_scope
 from proxy_studio.models import Node, Observation, Score
 
 
@@ -21,7 +23,26 @@ def test_init_db_creates_and_persists_node(tmp_path):
         assert node.status == "unknown"
 
 
-def test_observation_and_score_relationship(tmp_path):
+def test_init_db_creates_nested_relative_sqlite_parent(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    database_url = "sqlite:///nested/proxy_studio.db"
+
+    init_db(database_url)
+
+    assert (tmp_path / "nested" / "proxy_studio.db").exists()
+
+
+def test_sqlite_path_mapping_handles_relative_absolute_and_memory_urls():
+    assert _sqlite_path_from_url("sqlite:///data/proxy-studio.sqlite") == Path(
+        "data/proxy-studio.sqlite"
+    )
+    assert _sqlite_path_from_url("sqlite:////tmp/proxy-studio.sqlite") == Path(
+        "/tmp/proxy-studio.sqlite"
+    )
+    assert _sqlite_path_from_url("sqlite:///:memory:") is None
+
+
+def test_observation_and_score_persistence(tmp_path):
     database_url = f"sqlite:///{tmp_path / 'proxy_studio.db'}"
 
     init_db(database_url)

@@ -15,13 +15,20 @@ def _sqlite_path_from_url(database_url: str) -> Path | None:
     if parsed.scheme != "sqlite":
         return None
 
-    if parsed.path == "/:memory:" or parsed.path == ":memory:":
+    path = unquote(parsed.path)
+    if database_url == "sqlite://" or path in ("", ":memory:", "/:memory:"):
         return None
 
     if parsed.netloc:
-        return Path(f"//{parsed.netloc}{unquote(parsed.path)}")
+        return Path(f"//{parsed.netloc}{path}")
 
-    return Path(unquote(parsed.path))
+    if database_url.startswith("sqlite:////"):
+        return Path(path[1:])
+
+    if database_url.startswith("sqlite:///"):
+        return Path(path.lstrip("/"))
+
+    return Path(path)
 
 
 def engine_for(database_url: str) -> Engine:
