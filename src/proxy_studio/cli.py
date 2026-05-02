@@ -112,6 +112,7 @@ def serve(config: Path = Path("configs/nodes.yaml")) -> None:
         create_app(
             cfg.manager.database_url,
             compose_cwd=_compose_cwd_for_config(config),
+            config_path=config,
         ),
         host=cfg.manager.bind_host,
         port=cfg.manager.bind_port,

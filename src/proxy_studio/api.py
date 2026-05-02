@@ -1,13 +1,17 @@
 from __future__ import annotations
 
 import subprocess
+import time
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
+from proxy_studio.config import load_config
+from proxy_studio.public_proxy import load_public_proxies
 from proxy_studio.services.nodes import restart_node, rotate_node, set_node_enabled
 from proxy_studio.services.query import export_txt, list_proxies
+from proxy_studio.services.scanner import scan_node
 
 DEFAULT_DATABASE_URL = "sqlite:///data/proxy-studio.sqlite"
 
@@ -26,9 +30,21 @@ def _service_error(exc: Exception, node_id: str) -> HTTPException:
 def create_app(
     database_url: str = DEFAULT_DATABASE_URL,
     compose_cwd: str | Path = ".",
+    config_path: str | Path | None = None,
 ) -> FastAPI:
     app = FastAPI(title="Surfshark Proxy Studio")
     app.state.compose_cwd = compose_cwd
+    app.state.config_path = Path(config_path) if config_path is not None else None
+
+    def _scan_after_restart(node_id: str) -> dict | None:
+        if app.state.config_path is None:
+            return None
+        cfg = load_config(app.state.config_path)
+        node_cfg = next((node for node in cfg.nodes if node.id == node_id), None)
+        if node_cfg is None:
+            return None
+        time.sleep(8)
+        return scan_node(cfg, node_cfg)
 
     @app.get("/", include_in_schema=False)
     def root() -> RedirectResponse:
@@ -86,6 +102,15 @@ def create_app(
                 "rotate": "POST /nodes/{node_id}/rotate to restart/switch the node lane.",
             },
             "total_nodes": len(rows),
+            "public_proxies": [
+                {
+                    "node_id": proxy.node_id,
+                    "url": proxy.url,
+                    "curl_test": f"curl --proxy '{proxy.url}' https://api.ipify.org",
+                    "listen_port": proxy.listen_port,
+                }
+                for proxy in load_public_proxies()
+            ],
             "locations": sorted(locations.values(), key=lambda item: str(item["country_code"])),
             "best": rows[0] if rows else None,
         }
@@ -118,18 +143,31 @@ def create_app(
         )
 
     @app.post("/nodes/{node_id}/restart")
-    def restart(node_id: str) -> dict[str, str]:
+    def restart(node_id: str, refresh: bool = True) -> dict:
         try:
-            return restart_node(database_url, node_id, compose_cwd=compose_cwd)
+            result = restart_node(database_url, node_id, compose_cwd=compose_cwd)
+            if refresh:
+                result["scan"] = _scan_after_restart(node_id)
+            return result
         except (ValueError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
             raise _service_error(exc, node_id) from exc
 
     @app.post("/nodes/{node_id}/rotate")
-    def rotate(node_id: str) -> dict[str, str]:
+    def rotate(node_id: str, refresh: bool = True) -> dict:
         try:
-            return rotate_node(database_url, node_id, compose_cwd=compose_cwd)
+            result = rotate_node(database_url, node_id, compose_cwd=compose_cwd)
+            if refresh:
+                result["scan"] = _scan_after_restart(node_id)
+            return result
         except (ValueError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
             raise _service_error(exc, node_id) from exc
+
+    @app.post("/nodes/{node_id}/scan")
+    def scan_one(node_id: str) -> dict:
+        scanned = _scan_after_restart(node_id)
+        if scanned is None:
+            raise HTTPException(status_code=404, detail=f"unknown node or config unavailable: {node_id}")
+        return scanned
 
     @app.post("/nodes/{node_id}/enable")
     def enable(node_id: str) -> dict[str, str | bool]:
@@ -236,7 +274,7 @@ STUDIO_HTML = """
       <section class="hero">
         <div class="tag">Surfshark Proxy Studio</div>
         <h1>Proxy pool control room.</h1>
-        <div class="sub">Fixed nodes, location export, and rotate/restart controls for the five-node Surfshark OpenVPN pool. Public view, local proxies stay bound to Rawon.</div>
+        <div class="sub">Fixed nodes, location export, public authenticated proxy URLs, and rotate/restart controls for the five-node Surfshark OpenVPN pool.</div>
       </section>
       <section class="card status">
         <div class="signal"><span class="pill"><i class="dot"></i><span id="health">checking</span></span><button onclick="refreshAll()">Refresh</button></div>
@@ -258,8 +296,15 @@ STUDIO_HTML = """
       </div>
       <pre id="exportBox">loading export...</pre>
     </section>
+    <section class="card" style="padding:18px; margin-bottom:16px;">
+      <div class="toolbar">
+        <button onclick="copyPublicAll()">Copy all public proxy URLs</button>
+        <button onclick="copyCurlAll()">Copy all curl tests</button>
+      </div>
+      <pre id="publicBox">loading public proxy URLs...</pre>
+    </section>
     <section class="nodes" id="nodes"></section>
-    <div class="footer">Mode: fixed proxy = use one node URL. Location proxy = filter by country. Rotation = restart/rotate node. Scores are generic IP/captcha quality, not target-specific.</div>
+    <div class="footer">Mode: fixed proxy = use one public node URL. Location proxy = filter by country. Rotation = restart/reconnect plus fresh scan. Scores are generic IP/captcha quality, not target-specific.</div>
   </div>
   <script>
     const $ = id => document.getElementById(id);
@@ -276,6 +321,10 @@ STUDIO_HTML = """
         $('locations').textContent = catalog.locations.length;
         $('topscore').textContent = catalog.best ? catalog.best.overall_score : 0;
         $('best').textContent = catalog.best ? `${catalog.best.node_id} ${catalog.best.country_code || ''}` : '-';
+        window.publicProxies = catalog.public_proxies || [];
+        $('publicBox').textContent = window.publicProxies.length
+          ? window.publicProxies.map(p => `${p.node_id}\n${p.url}\n${p.curl_test}`).join('\n\n')
+          : 'public proxy relay is not configured';
         const current = $('country').value;
         $('country').innerHTML = '<option value="">all locations</option>' + catalog.locations.map(l => `<option value="${esc(l.country_code || l.country)}">${esc(l.country || 'Unknown')} (${esc(l.country_code || '?')})</option>`).join('');
         $('country').value = current;
@@ -299,19 +348,31 @@ STUDIO_HTML = """
             <span>flags</span><strong>proxy=${esc(row.proxy_flag)} hosting=${esc(row.hosting)} mobile=${esc(row.mobile)}</strong>
           </div>
           <div class="actions">
-            <button class="copy" onclick="navigator.clipboard.writeText('${esc(row.proxy)}')">Copy proxy</button>
-            <button onclick="nodeAction('${esc(row.node_id)}','restart')">Restart</button>
-            <button onclick="nodeAction('${esc(row.node_id)}','rotate')">Rotate</button>
+            <button class="copy" onclick="copyPublicFor('${esc(row.node_id)}')">Copy public proxy</button>
+            <button class="copy" onclick="copyCurlFor('${esc(row.node_id)}')">Copy curl test</button>
+            <button onclick="nodeAction('${esc(row.node_id)}','restart')">Restart + rescan</button>
+            <button onclick="nodeAction('${esc(row.node_id)}','rotate')">Rotate + rescan</button>
           </div>
         </article>`).join('') || '<div class="card node">No proxies match this filter.</div>';
       const exportText = await fetch('/export.txt?' + qs.toString()).then(r => r.text());
       $('exportBox').textContent = exportText || 'empty';
     }
     async function nodeAction(id, action) {
-      if (!confirm(`${action} ${id}?`)) return;
-      await j(`/nodes/${id}/${action}`, { method: 'POST' });
-      setTimeout(refreshAll, 5500);
+      if (!confirm(`${action} ${id}? This can take around 15-30 seconds because it reconnects and rescans.`)) return;
+      $('health').textContent = `${action} running`;
+      try {
+        await j(`/nodes/${id}/${action}?refresh=true`, { method: 'POST' });
+        await refreshAll();
+      } catch (e) {
+        alert(`${action} failed: ${e.message}`);
+        await refreshAll();
+      }
     }
+    function publicFor(id) { return (window.publicProxies || []).find(p => p.node_id === id); }
+    async function copyPublicFor(id) { const p = publicFor(id); if (p) await navigator.clipboard.writeText(p.url); }
+    async function copyCurlFor(id) { const p = publicFor(id); if (p) await navigator.clipboard.writeText(p.curl_test); }
+    async function copyPublicAll() { await navigator.clipboard.writeText((window.publicProxies || []).map(p => p.url).join('\n')); }
+    async function copyCurlAll() { await navigator.clipboard.writeText((window.publicProxies || []).map(p => p.curl_test).join('\n')); }
     async function copyExport() { await navigator.clipboard.writeText($('exportBox').textContent.trim()); }
     refreshAll();
     setInterval(refreshAll, 30000);

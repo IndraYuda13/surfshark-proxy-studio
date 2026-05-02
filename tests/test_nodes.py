@@ -44,12 +44,14 @@ def test_restart_uses_explicit_cwd_and_timeout(tmp_path, monkeypatch):
 
     monkeypatch.setattr(subprocess, "run", fake_run)
 
+    monkeypatch.setattr("proxy_studio.services.nodes.shutil.which", lambda name: "/usr/bin/docker-compose" if name == "docker-compose" else None)
+
     result = restart_node(database_url, "n1", compose_cwd=tmp_path)
 
     assert result == {"node_id": "n1", "status": "restart_requested"}
     assert calls == [
         (
-            (["docker", "compose", "restart", "n1"],),
+            (["docker-compose", "restart", "n1"],),
             {"cwd": tmp_path, "timeout": 60, "check": True},
         )
     ]

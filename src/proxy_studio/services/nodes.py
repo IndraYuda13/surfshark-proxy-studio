@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import subprocess
+import shutil
 from pathlib import Path
 
 from sqlalchemy import select
@@ -11,6 +12,12 @@ from proxy_studio.models import Event, Node
 
 def _compose_service(node_id: str) -> str:
     return node_id
+
+
+def _compose_command() -> list[str]:
+    if shutil.which("docker-compose"):
+        return ["docker-compose"]
+    return ["docker", "compose"]
 
 
 def restart_node(
@@ -25,7 +32,7 @@ def restart_node(
 
     service = _compose_service(node_id)
     subprocess.run(
-        ["docker", "compose", "restart", service],
+        [*_compose_command(), "restart", service],
         cwd=compose_cwd,
         timeout=60,
         check=True,

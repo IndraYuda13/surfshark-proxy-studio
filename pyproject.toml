@@ -21,6 +21,7 @@ dev = [
 
 [project.scripts]
 proxy-studio = "proxy_studio.cli:app"
+proxy-studio-public-proxy = "proxy_studio.public_proxy:main"
 
 [build-system]
 requires = ["setuptools>=68"]
