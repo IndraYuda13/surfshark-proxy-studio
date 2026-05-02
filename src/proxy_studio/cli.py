@@ -3,6 +3,7 @@ from pathlib import Path
 import typer
 import uvicorn
 
+from proxy_studio.api import create_app
 from proxy_studio.config import load_config
 from proxy_studio.db import init_db
 from proxy_studio.services.nodes import restart_node, rotate_node
@@ -89,7 +90,7 @@ def rotate(node_id: str, config: Path = Path("configs/nodes.yaml")) -> None:
 def serve(config: Path = Path("configs/nodes.yaml")) -> None:
     cfg = _load(config)
     uvicorn.run(
-        "proxy_studio.api:app",
+        create_app(cfg.manager.database_url),
         host=cfg.manager.bind_host,
         port=cfg.manager.bind_port,
     )

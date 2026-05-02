@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import subprocess
+from pathlib import Path
 
 from sqlalchemy import select
 
@@ -12,9 +13,23 @@ def _compose_service(node_id: str) -> str:
     return node_id
 
 
-def restart_node(database_url: str, node_id: str) -> dict[str, str]:
+def restart_node(
+    database_url: str,
+    node_id: str,
+    compose_cwd: str | Path = ".",
+) -> dict[str, str]:
+    with session_scope(database_url) as session:
+        node = session.scalar(select(Node).where(Node.node_id == node_id))
+        if node is None:
+            raise ValueError(f"unknown node: {node_id}")
+
     service = _compose_service(node_id)
-    subprocess.run(["docker", "compose", "restart", service], check=True)
+    subprocess.run(
+        ["docker", "compose", "restart", service],
+        cwd=compose_cwd,
+        timeout=60,
+        check=True,
+    )
 
     with session_scope(database_url) as session:
         node = session.scalar(select(Node).where(Node.node_id == node_id))
@@ -31,8 +46,12 @@ def restart_node(database_url: str, node_id: str) -> dict[str, str]:
     return {"node_id": node_id, "status": "restart_requested"}
 
 
-def rotate_node(database_url: str, node_id: str) -> dict[str, str]:
-    result = restart_node(database_url, node_id)
+def rotate_node(
+    database_url: str,
+    node_id: str,
+    compose_cwd: str | Path = ".",
+) -> dict[str, str]:
+    result = restart_node(database_url, node_id, compose_cwd=compose_cwd)
     result["rotation_mode"] = "reconnect_profile"
     return result
 

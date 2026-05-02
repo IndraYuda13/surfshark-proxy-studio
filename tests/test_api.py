@@ -1,3 +1,5 @@
+import subprocess
+
 from fastapi.testclient import TestClient
 
 from proxy_studio.api import create_app
@@ -12,6 +14,19 @@ def test_health():
 
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
+
+
+def seed_node(database_url: str, node_id: str = "n1") -> None:
+    init_db(database_url)
+    with session_scope(database_url) as session:
+        session.add(
+            Node(
+                node_id=node_id,
+                provider="surfshark",
+                http_proxy="http://127.0.0.1:31001",
+                enabled=True,
+            )
+        )
 
 
 def test_export_txt(tmp_path):
@@ -54,3 +69,41 @@ def test_export_txt(tmp_path):
 
     assert response.status_code == 200
     assert response.text == "http://127.0.0.1:31001\n"
+
+
+def test_enable_unknown_node_returns_404(tmp_path):
+    database_url = f"sqlite:///{tmp_path / 'proxy_studio.db'}"
+    init_db(database_url)
+    client = TestClient(create_app(database_url))
+
+    response = client.post("/nodes/missing/enable")
+
+    assert response.status_code == 404
+    assert response.json() == {"detail": "unknown node: missing"}
+
+
+def test_disable_unknown_node_returns_404(tmp_path):
+    database_url = f"sqlite:///{tmp_path / 'proxy_studio.db'}"
+    init_db(database_url)
+    client = TestClient(create_app(database_url))
+
+    response = client.post("/nodes/missing/disable")
+
+    assert response.status_code == 404
+    assert response.json() == {"detail": "unknown node: missing"}
+
+
+def test_restart_docker_failure_returns_503(tmp_path, monkeypatch):
+    database_url = f"sqlite:///{tmp_path / 'proxy_studio.db'}"
+    seed_node(database_url)
+
+    def fake_restart(*args, **kwargs):
+        raise subprocess.CalledProcessError(1, ["docker", "compose", "restart", "n1"])
+
+    monkeypatch.setattr(subprocess, "run", fake_restart)
+    client = TestClient(create_app(database_url))
+
+    response = client.post("/nodes/n1/restart")
+
+    assert response.status_code == 503
+    assert response.json() == {"detail": "docker compose restart failed for n1"}

@@ -1,12 +1,25 @@
 from __future__ import annotations
 
-from fastapi import FastAPI
+import subprocess
+
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import Response
 
 from proxy_studio.services.nodes import restart_node, rotate_node, set_node_enabled
 from proxy_studio.services.query import export_txt, list_proxies
 
 DEFAULT_DATABASE_URL = "sqlite:///data/proxy-studio.sqlite"
+
+
+def _service_error(exc: Exception, node_id: str) -> HTTPException:
+    if isinstance(exc, ValueError):
+        return HTTPException(status_code=404, detail=str(exc))
+    if isinstance(exc, (subprocess.CalledProcessError, subprocess.TimeoutExpired)):
+        return HTTPException(
+            status_code=503,
+            detail=f"docker compose restart failed for {node_id}",
+        )
+    return HTTPException(status_code=500, detail="internal error")
 
 
 def create_app(database_url: str = DEFAULT_DATABASE_URL) -> FastAPI:
@@ -62,19 +75,31 @@ def create_app(database_url: str = DEFAULT_DATABASE_URL) -> FastAPI:
 
     @app.post("/nodes/{node_id}/restart")
     def restart(node_id: str) -> dict[str, str]:
-        return restart_node(database_url, node_id)
+        try:
+            return restart_node(database_url, node_id)
+        except (ValueError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            raise _service_error(exc, node_id) from exc
 
     @app.post("/nodes/{node_id}/rotate")
     def rotate(node_id: str) -> dict[str, str]:
-        return rotate_node(database_url, node_id)
+        try:
+            return rotate_node(database_url, node_id)
+        except (ValueError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            raise _service_error(exc, node_id) from exc
 
     @app.post("/nodes/{node_id}/enable")
     def enable(node_id: str) -> dict[str, str | bool]:
-        return set_node_enabled(database_url, node_id, True)
+        try:
+            return set_node_enabled(database_url, node_id, True)
+        except ValueError as exc:
+            raise _service_error(exc, node_id) from exc
 
     @app.post("/nodes/{node_id}/disable")
     def disable(node_id: str) -> dict[str, str | bool]:
-        return set_node_enabled(database_url, node_id, False)
+        try:
+            return set_node_enabled(database_url, node_id, False)
+        except ValueError as exc:
+            raise _service_error(exc, node_id) from exc
 
     return app
 
