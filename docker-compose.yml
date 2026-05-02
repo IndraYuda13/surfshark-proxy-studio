@@ -1,0 +1,103 @@
+services:
+  manager:
+    profiles:
+      - manager
+    build:
+      context: .
+      dockerfile: Dockerfile.manager
+    volumes:
+      - ./configs:/app/configs:ro
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:8808:8808"
+    command: proxy-studio serve --config configs/nodes.yaml
+
+  surfshark-node-01:
+    build: ./docker/node
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      OVPN_PROFILE: /vpn/node-01.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31001:8080"
+      - "127.0.0.1:32001:1080"
+    restart: unless-stopped
+
+  surfshark-node-02:
+    build: ./docker/node
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      OVPN_PROFILE: /vpn/node-02.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31002:8080"
+      - "127.0.0.1:32002:1080"
+    restart: unless-stopped
+
+  surfshark-node-03:
+    build: ./docker/node
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      OVPN_PROFILE: /vpn/node-03.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31003:8080"
+      - "127.0.0.1:32003:1080"
+    restart: unless-stopped
+
+  surfshark-node-04:
+    build: ./docker/node
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      OVPN_PROFILE: /vpn/node-04.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31004:8080"
+      - "127.0.0.1:32004:1080"
+    restart: unless-stopped
+
+  surfshark-node-05:
+    build: ./docker/node
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      OVPN_PROFILE: /vpn/node-05.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31005:8080"
+      - "127.0.0.1:32005:1080"
+    restart: unless-stopped
