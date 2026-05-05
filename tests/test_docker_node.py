@@ -36,3 +36,18 @@ def test_entrypoint_drops_ipv6_and_compose_disables_ipv6():
     assert "ip6tables -P OUTPUT DROP" in ENTRYPOINT
     assert "net.ipv6.conf.all.disable_ipv6" in COMPOSE
     assert "net.ipv6.conf.default.disable_ipv6" in COMPOSE
+
+
+def test_entrypoint_self_heals_proxy_connectivity():
+    assert 'AUTO_RECONNECT="${AUTO_RECONNECT:-1}"' in ENTRYPOINT
+    assert 'HEALTHCHECK_URL="${HEALTHCHECK_URL:-https://api.ipify.org}"' in ENTRYPOINT
+    assert 'proxy_healthcheck()' in ENTRYPOINT
+    assert '--proxy "http://127.0.0.1:${HTTP_PORT}"' in ENTRYPOINT
+    assert 'proxy healthcheck failed ${proxy_failures} consecutive times' in ENTRYPOINT
+
+
+def test_compose_enables_node_self_heal_defaults():
+    assert 'x-node-self-heal-env: &node-self-heal-env' in COMPOSE
+    assert 'AUTO_RECONNECT: "1"' in COMPOSE
+    assert 'HEALTHCHECK_URL: "https://api.ipify.org"' in COMPOSE
+    assert COMPOSE.count('<<: *node-self-heal-env') >= 16

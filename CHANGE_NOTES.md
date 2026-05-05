@@ -20,3 +20,4 @@
 - Last known local test suite before docs task: `42 passed`.
 - Last known Docker checks before docs task: node image build passed, `bash -n docker/node/entrypoint.sh` passed, and `docker-compose config` passed.
 - This host has `docker-compose` v1. `docker compose` may fail unless the Compose v2 plugin is installed.
+- 2026-05-05: Added per-node self-heal watchdog for Surfshark containers. Each node can now run `AUTO_RECONNECT=1` and periodically curl `HEALTHCHECK_URL` through its own local HTTP proxy; after `HEALTHCHECK_FAILS` consecutive failures it exits so Docker `restart: unless-stopped` reconnects the node. Compose now applies defaults to all 16 static nodes.

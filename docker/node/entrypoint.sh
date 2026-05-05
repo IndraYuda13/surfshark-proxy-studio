@@ -8,6 +8,11 @@ SOCKS_PORT="${SOCKS_PORT:-1080}"
 VPN_IFACE="${VPN_IFACE:-tun0}"
 VPN_DNS_PRIMARY="${VPN_DNS_PRIMARY:-1.1.1.1}"
 VPN_DNS_SECONDARY="${VPN_DNS_SECONDARY:-9.9.9.9}"
+AUTO_RECONNECT="${AUTO_RECONNECT:-1}"
+HEALTHCHECK_URL="${HEALTHCHECK_URL:-https://api.ipify.org}"
+HEALTHCHECK_INTERVAL="${HEALTHCHECK_INTERVAL:-30}"
+HEALTHCHECK_FAILS="${HEALTHCHECK_FAILS:-3}"
+HEALTHCHECK_TIMEOUT="${HEALTHCHECK_TIMEOUT:-10}"
 OPENVPN_LOG_FILE="/tmp/openvpn.log"
 TINYPROXY_CONFIG="/tmp/tinyproxy.conf"
 SOCKD_CONFIG="/tmp/sockd.conf"
@@ -175,7 +180,13 @@ TINYPROXY_PID="$!"
 /usr/sbin/danted -f "${SOCKD_CONFIG}" &
 SOCKD_PID="$!"
 
+proxy_healthcheck() {
+  curl     --silent     --show-error     --fail     --max-time "${HEALTHCHECK_TIMEOUT}"     --proxy "http://127.0.0.1:${HTTP_PORT}"     "${HEALTHCHECK_URL}" >/dev/null
+}
+
 watchdog() {
+  local proxy_failures=0
+  local tick=0
   while true; do
     if ! kill -0 "${OPENVPN_PID}" 2>/dev/null; then
       echo "ERROR: OpenVPN process exited; stopping container for restart policy." >&2
@@ -184,6 +195,25 @@ watchdog() {
     if ! ip link show "${VPN_IFACE}" >/dev/null 2>&1; then
       echo "ERROR: ${VPN_IFACE} disappeared; stopping container for restart policy." >&2
       exit 1
+    fi
+    if [[ "${AUTO_RECONNECT}" == "1" ]]; then
+      tick=$((tick + 5))
+      if (( tick >= HEALTHCHECK_INTERVAL )); then
+        tick=0
+        if proxy_healthcheck; then
+          if (( proxy_failures > 0 )); then
+            echo "INFO: proxy healthcheck recovered after ${proxy_failures} failure(s)." >&2
+          fi
+          proxy_failures=0
+        else
+          proxy_failures=$((proxy_failures + 1))
+          echo "WARN: proxy healthcheck failed ${proxy_failures}/${HEALTHCHECK_FAILS}; url=${HEALTHCHECK_URL}; proxy=http://127.0.0.1:${HTTP_PORT}" >&2
+          if (( proxy_failures >= HEALTHCHECK_FAILS )); then
+            echo "ERROR: proxy healthcheck failed ${proxy_failures} consecutive times; stopping container for Docker restart policy." >&2
+            exit 1
+          fi
+        fi
+      fi
     fi
     sleep 5
   done

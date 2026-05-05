@@ -1,3 +1,10 @@
+x-node-self-heal-env: &node-self-heal-env
+  AUTO_RECONNECT: "1"
+  HEALTHCHECK_URL: "https://api.ipify.org"
+  HEALTHCHECK_INTERVAL: "30"
+  HEALTHCHECK_FAILS: "3"
+  HEALTHCHECK_TIMEOUT: "10"
+
 services:
   manager:
     profiles:
@@ -25,6 +32,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-01.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
@@ -46,6 +54,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-02.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
@@ -67,6 +76,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-03.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
@@ -88,6 +98,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-04.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
@@ -109,6 +120,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-05.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
@@ -131,6 +143,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-06.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
@@ -153,6 +166,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-07.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
@@ -175,6 +189,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-08.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
@@ -197,6 +212,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-09.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
@@ -219,6 +235,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-10.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
@@ -241,6 +258,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-11.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
@@ -263,6 +281,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-12.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
@@ -285,6 +304,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-13.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
@@ -307,6 +327,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-14.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
@@ -329,6 +350,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-15.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
@@ -351,6 +373,7 @@ services:
       - ./configs/surfshark:/vpn:ro
       - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
     environment:
+      <<: *node-self-heal-env
       OVPN_PROFILE: /vpn/node-16.ovpn
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
