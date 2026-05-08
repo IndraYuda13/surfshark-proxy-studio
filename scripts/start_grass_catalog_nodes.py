@@ -34,6 +34,9 @@ def curl_ip(port: int, timeout: int = 12) -> str | None:
 
 def log_event(**event) -> None:
     LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if LOG_PATH.exists() and LOG_PATH.stat().st_size > 5_000_000:
+        lines = LOG_PATH.read_text(encoding="utf-8", errors="ignore").splitlines()[-2000:]
+        LOG_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
     event["ts"] = time.strftime("%Y-%m-%d %H:%M:%S")
     line = json.dumps(event, ensure_ascii=False)
     print(line, flush=True)

@@ -27,6 +27,11 @@ services:
     ports:
       - "127.0.0.1:31018:8080"
       - "127.0.0.1:32018:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-019:
@@ -49,6 +54,11 @@ services:
     ports:
       - "127.0.0.1:31019:8080"
       - "127.0.0.1:32019:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-020:
@@ -71,6 +81,11 @@ services:
     ports:
       - "127.0.0.1:31020:8080"
       - "127.0.0.1:32020:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-021:
@@ -93,6 +108,11 @@ services:
     ports:
       - "127.0.0.1:31021:8080"
       - "127.0.0.1:32021:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-022:
@@ -115,6 +135,11 @@ services:
     ports:
       - "127.0.0.1:31022:8080"
       - "127.0.0.1:32022:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-023:
@@ -137,6 +162,11 @@ services:
     ports:
       - "127.0.0.1:31023:8080"
       - "127.0.0.1:32023:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-024:
@@ -159,6 +189,11 @@ services:
     ports:
       - "127.0.0.1:31024:8080"
       - "127.0.0.1:32024:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-025:
@@ -181,6 +216,11 @@ services:
     ports:
       - "127.0.0.1:31025:8080"
       - "127.0.0.1:32025:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-026:
@@ -203,6 +243,11 @@ services:
     ports:
       - "127.0.0.1:31026:8080"
       - "127.0.0.1:32026:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-027:
@@ -225,6 +270,11 @@ services:
     ports:
       - "127.0.0.1:31027:8080"
       - "127.0.0.1:32027:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-028:
@@ -247,6 +297,11 @@ services:
     ports:
       - "127.0.0.1:31028:8080"
       - "127.0.0.1:32028:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-029:
@@ -269,6 +324,11 @@ services:
     ports:
       - "127.0.0.1:31029:8080"
       - "127.0.0.1:32029:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-030:
@@ -291,6 +351,11 @@ services:
     ports:
       - "127.0.0.1:31030:8080"
       - "127.0.0.1:32030:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-031:
@@ -313,6 +378,11 @@ services:
     ports:
       - "127.0.0.1:31031:8080"
       - "127.0.0.1:32031:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-032:
@@ -335,6 +405,11 @@ services:
     ports:
       - "127.0.0.1:31032:8080"
       - "127.0.0.1:32032:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-033:
@@ -357,6 +432,11 @@ services:
     ports:
       - "127.0.0.1:31033:8080"
       - "127.0.0.1:32033:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-034:
@@ -379,6 +459,11 @@ services:
     ports:
       - "127.0.0.1:31034:8080"
       - "127.0.0.1:32034:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-035:
@@ -401,6 +486,11 @@ services:
     ports:
       - "127.0.0.1:31035:8080"
       - "127.0.0.1:32035:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-036:
@@ -423,6 +513,11 @@ services:
     ports:
       - "127.0.0.1:31036:8080"
       - "127.0.0.1:32036:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-037:
@@ -445,6 +540,11 @@ services:
     ports:
       - "127.0.0.1:31037:8080"
       - "127.0.0.1:32037:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-038:
@@ -467,6 +567,11 @@ services:
     ports:
       - "127.0.0.1:31038:8080"
       - "127.0.0.1:32038:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-039:
@@ -489,6 +594,11 @@ services:
     ports:
       - "127.0.0.1:31039:8080"
       - "127.0.0.1:32039:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-040:
@@ -511,6 +621,11 @@ services:
     ports:
       - "127.0.0.1:31040:8080"
       - "127.0.0.1:32040:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-041:
@@ -533,6 +648,11 @@ services:
     ports:
       - "127.0.0.1:31041:8080"
       - "127.0.0.1:32041:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-042:
@@ -555,6 +675,11 @@ services:
     ports:
       - "127.0.0.1:31042:8080"
       - "127.0.0.1:32042:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-043:
@@ -577,6 +702,11 @@ services:
     ports:
       - "127.0.0.1:31043:8080"
       - "127.0.0.1:32043:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-044:
@@ -599,6 +729,11 @@ services:
     ports:
       - "127.0.0.1:31044:8080"
       - "127.0.0.1:32044:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-045:
@@ -621,6 +756,11 @@ services:
     ports:
       - "127.0.0.1:31045:8080"
       - "127.0.0.1:32045:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-046:
@@ -643,6 +783,11 @@ services:
     ports:
       - "127.0.0.1:31046:8080"
       - "127.0.0.1:32046:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-047:
@@ -665,6 +810,11 @@ services:
     ports:
       - "127.0.0.1:31047:8080"
       - "127.0.0.1:32047:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-048:
@@ -687,6 +837,11 @@ services:
     ports:
       - "127.0.0.1:31048:8080"
       - "127.0.0.1:32048:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-049:
@@ -709,6 +864,11 @@ services:
     ports:
       - "127.0.0.1:31049:8080"
       - "127.0.0.1:32049:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-050:
@@ -731,6 +891,11 @@ services:
     ports:
       - "127.0.0.1:31050:8080"
       - "127.0.0.1:32050:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-051:
@@ -753,6 +918,11 @@ services:
     ports:
       - "127.0.0.1:31051:8080"
       - "127.0.0.1:32051:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-052:
@@ -775,6 +945,11 @@ services:
     ports:
       - "127.0.0.1:31052:8080"
       - "127.0.0.1:32052:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-053:
@@ -797,6 +972,11 @@ services:
     ports:
       - "127.0.0.1:31053:8080"
       - "127.0.0.1:32053:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-054:
@@ -819,6 +999,11 @@ services:
     ports:
       - "127.0.0.1:31054:8080"
       - "127.0.0.1:32054:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-055:
@@ -841,6 +1026,11 @@ services:
     ports:
       - "127.0.0.1:31055:8080"
       - "127.0.0.1:32055:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-056:
@@ -863,6 +1053,11 @@ services:
     ports:
       - "127.0.0.1:31056:8080"
       - "127.0.0.1:32056:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-057:
@@ -885,6 +1080,11 @@ services:
     ports:
       - "127.0.0.1:31057:8080"
       - "127.0.0.1:32057:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-058:
@@ -907,6 +1107,11 @@ services:
     ports:
       - "127.0.0.1:31058:8080"
       - "127.0.0.1:32058:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-059:
@@ -929,6 +1134,11 @@ services:
     ports:
       - "127.0.0.1:31059:8080"
       - "127.0.0.1:32059:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-060:
@@ -951,6 +1161,11 @@ services:
     ports:
       - "127.0.0.1:31060:8080"
       - "127.0.0.1:32060:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-061:
@@ -973,6 +1188,11 @@ services:
     ports:
       - "127.0.0.1:31061:8080"
       - "127.0.0.1:32061:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-062:
@@ -995,6 +1215,11 @@ services:
     ports:
       - "127.0.0.1:31062:8080"
       - "127.0.0.1:32062:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-063:
@@ -1017,6 +1242,11 @@ services:
     ports:
       - "127.0.0.1:31063:8080"
       - "127.0.0.1:32063:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-064:
@@ -1039,6 +1269,11 @@ services:
     ports:
       - "127.0.0.1:31064:8080"
       - "127.0.0.1:32064:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-065:
@@ -1061,6 +1296,11 @@ services:
     ports:
       - "127.0.0.1:31065:8080"
       - "127.0.0.1:32065:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-066:
@@ -1083,6 +1323,11 @@ services:
     ports:
       - "127.0.0.1:31066:8080"
       - "127.0.0.1:32066:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-067:
@@ -1105,6 +1350,11 @@ services:
     ports:
       - "127.0.0.1:31067:8080"
       - "127.0.0.1:32067:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-068:
@@ -1127,6 +1377,11 @@ services:
     ports:
       - "127.0.0.1:31068:8080"
       - "127.0.0.1:32068:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-069:
@@ -1149,6 +1404,11 @@ services:
     ports:
       - "127.0.0.1:31069:8080"
       - "127.0.0.1:32069:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-070:
@@ -1171,6 +1431,11 @@ services:
     ports:
       - "127.0.0.1:31070:8080"
       - "127.0.0.1:32070:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-071:
@@ -1193,6 +1458,11 @@ services:
     ports:
       - "127.0.0.1:31071:8080"
       - "127.0.0.1:32071:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-072:
@@ -1215,6 +1485,11 @@ services:
     ports:
       - "127.0.0.1:31072:8080"
       - "127.0.0.1:32072:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-073:
@@ -1237,6 +1512,11 @@ services:
     ports:
       - "127.0.0.1:31073:8080"
       - "127.0.0.1:32073:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-074:
@@ -1259,6 +1539,11 @@ services:
     ports:
       - "127.0.0.1:31074:8080"
       - "127.0.0.1:32074:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-075:
@@ -1281,6 +1566,11 @@ services:
     ports:
       - "127.0.0.1:31075:8080"
       - "127.0.0.1:32075:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-076:
@@ -1303,6 +1593,11 @@ services:
     ports:
       - "127.0.0.1:31076:8080"
       - "127.0.0.1:32076:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-077:
@@ -1325,6 +1620,11 @@ services:
     ports:
       - "127.0.0.1:31077:8080"
       - "127.0.0.1:32077:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-078:
@@ -1347,6 +1647,11 @@ services:
     ports:
       - "127.0.0.1:31078:8080"
       - "127.0.0.1:32078:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-079:
@@ -1369,6 +1674,11 @@ services:
     ports:
       - "127.0.0.1:31079:8080"
       - "127.0.0.1:32079:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-080:
@@ -1391,6 +1701,11 @@ services:
     ports:
       - "127.0.0.1:31080:8080"
       - "127.0.0.1:32080:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-081:
@@ -1413,6 +1728,11 @@ services:
     ports:
       - "127.0.0.1:31081:8080"
       - "127.0.0.1:32081:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-082:
@@ -1435,6 +1755,11 @@ services:
     ports:
       - "127.0.0.1:31082:8080"
       - "127.0.0.1:32082:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-083:
@@ -1457,6 +1782,11 @@ services:
     ports:
       - "127.0.0.1:31083:8080"
       - "127.0.0.1:32083:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-084:
@@ -1479,6 +1809,11 @@ services:
     ports:
       - "127.0.0.1:31084:8080"
       - "127.0.0.1:32084:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-085:
@@ -1501,6 +1836,11 @@ services:
     ports:
       - "127.0.0.1:31085:8080"
       - "127.0.0.1:32085:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-086:
@@ -1523,6 +1863,11 @@ services:
     ports:
       - "127.0.0.1:31086:8080"
       - "127.0.0.1:32086:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-087:
@@ -1545,6 +1890,11 @@ services:
     ports:
       - "127.0.0.1:31087:8080"
       - "127.0.0.1:32087:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-088:
@@ -1567,6 +1917,11 @@ services:
     ports:
       - "127.0.0.1:31088:8080"
       - "127.0.0.1:32088:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-089:
@@ -1589,6 +1944,11 @@ services:
     ports:
       - "127.0.0.1:31089:8080"
       - "127.0.0.1:32089:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-090:
@@ -1611,6 +1971,11 @@ services:
     ports:
       - "127.0.0.1:31090:8080"
       - "127.0.0.1:32090:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-091:
@@ -1633,6 +1998,11 @@ services:
     ports:
       - "127.0.0.1:31091:8080"
       - "127.0.0.1:32091:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-092:
@@ -1655,6 +2025,11 @@ services:
     ports:
       - "127.0.0.1:31092:8080"
       - "127.0.0.1:32092:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-093:
@@ -1677,6 +2052,11 @@ services:
     ports:
       - "127.0.0.1:31093:8080"
       - "127.0.0.1:32093:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-094:
@@ -1699,6 +2079,11 @@ services:
     ports:
       - "127.0.0.1:31094:8080"
       - "127.0.0.1:32094:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-095:
@@ -1721,6 +2106,11 @@ services:
     ports:
       - "127.0.0.1:31095:8080"
       - "127.0.0.1:32095:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-096:
@@ -1743,6 +2133,11 @@ services:
     ports:
       - "127.0.0.1:31096:8080"
       - "127.0.0.1:32096:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-097:
@@ -1765,6 +2160,11 @@ services:
     ports:
       - "127.0.0.1:31097:8080"
       - "127.0.0.1:32097:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-098:
@@ -1787,6 +2187,11 @@ services:
     ports:
       - "127.0.0.1:31098:8080"
       - "127.0.0.1:32098:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-099:
@@ -1809,6 +2214,11 @@ services:
     ports:
       - "127.0.0.1:31099:8080"
       - "127.0.0.1:32099:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-100:
@@ -1831,6 +2241,11 @@ services:
     ports:
       - "127.0.0.1:31100:8080"
       - "127.0.0.1:32100:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-101:
@@ -1853,6 +2268,11 @@ services:
     ports:
       - "127.0.0.1:31101:8080"
       - "127.0.0.1:32101:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-102:
@@ -1875,6 +2295,11 @@ services:
     ports:
       - "127.0.0.1:31102:8080"
       - "127.0.0.1:32102:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-103:
@@ -1897,6 +2322,11 @@ services:
     ports:
       - "127.0.0.1:31103:8080"
       - "127.0.0.1:32103:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-104:
@@ -1919,6 +2349,11 @@ services:
     ports:
       - "127.0.0.1:31104:8080"
       - "127.0.0.1:32104:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-105:
@@ -1941,6 +2376,11 @@ services:
     ports:
       - "127.0.0.1:31105:8080"
       - "127.0.0.1:32105:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-106:
@@ -1963,6 +2403,11 @@ services:
     ports:
       - "127.0.0.1:31106:8080"
       - "127.0.0.1:32106:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-107:
@@ -1985,6 +2430,11 @@ services:
     ports:
       - "127.0.0.1:31107:8080"
       - "127.0.0.1:32107:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-108:
@@ -2007,6 +2457,11 @@ services:
     ports:
       - "127.0.0.1:31108:8080"
       - "127.0.0.1:32108:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-109:
@@ -2029,6 +2484,11 @@ services:
     ports:
       - "127.0.0.1:31109:8080"
       - "127.0.0.1:32109:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-110:
@@ -2051,6 +2511,11 @@ services:
     ports:
       - "127.0.0.1:31110:8080"
       - "127.0.0.1:32110:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-111:
@@ -2073,6 +2538,11 @@ services:
     ports:
       - "127.0.0.1:31111:8080"
       - "127.0.0.1:32111:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-112:
@@ -2095,6 +2565,11 @@ services:
     ports:
       - "127.0.0.1:31112:8080"
       - "127.0.0.1:32112:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-113:
@@ -2117,6 +2592,11 @@ services:
     ports:
       - "127.0.0.1:31113:8080"
       - "127.0.0.1:32113:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-114:
@@ -2139,6 +2619,11 @@ services:
     ports:
       - "127.0.0.1:31114:8080"
       - "127.0.0.1:32114:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-115:
@@ -2161,6 +2646,11 @@ services:
     ports:
       - "127.0.0.1:31115:8080"
       - "127.0.0.1:32115:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-116:
@@ -2183,6 +2673,11 @@ services:
     ports:
       - "127.0.0.1:31116:8080"
       - "127.0.0.1:32116:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-117:
@@ -2205,6 +2700,11 @@ services:
     ports:
       - "127.0.0.1:31117:8080"
       - "127.0.0.1:32117:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-118:
@@ -2227,6 +2727,11 @@ services:
     ports:
       - "127.0.0.1:31118:8080"
       - "127.0.0.1:32118:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-119:
@@ -2249,6 +2754,11 @@ services:
     ports:
       - "127.0.0.1:31119:8080"
       - "127.0.0.1:32119:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-120:
@@ -2271,6 +2781,11 @@ services:
     ports:
       - "127.0.0.1:31120:8080"
       - "127.0.0.1:32120:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-121:
@@ -2293,6 +2808,11 @@ services:
     ports:
       - "127.0.0.1:31121:8080"
       - "127.0.0.1:32121:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-122:
@@ -2315,6 +2835,11 @@ services:
     ports:
       - "127.0.0.1:31122:8080"
       - "127.0.0.1:32122:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-123:
@@ -2337,6 +2862,11 @@ services:
     ports:
       - "127.0.0.1:31123:8080"
       - "127.0.0.1:32123:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-124:
@@ -2359,6 +2889,11 @@ services:
     ports:
       - "127.0.0.1:31124:8080"
       - "127.0.0.1:32124:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-125:
@@ -2381,6 +2916,11 @@ services:
     ports:
       - "127.0.0.1:31125:8080"
       - "127.0.0.1:32125:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-126:
@@ -2403,6 +2943,11 @@ services:
     ports:
       - "127.0.0.1:31126:8080"
       - "127.0.0.1:32126:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-127:
@@ -2425,6 +2970,11 @@ services:
     ports:
       - "127.0.0.1:31127:8080"
       - "127.0.0.1:32127:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-128:
@@ -2447,6 +2997,11 @@ services:
     ports:
       - "127.0.0.1:31128:8080"
       - "127.0.0.1:32128:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-129:
@@ -2469,6 +3024,11 @@ services:
     ports:
       - "127.0.0.1:31129:8080"
       - "127.0.0.1:32129:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-130:
@@ -2491,6 +3051,11 @@ services:
     ports:
       - "127.0.0.1:31130:8080"
       - "127.0.0.1:32130:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-131:
@@ -2513,6 +3078,11 @@ services:
     ports:
       - "127.0.0.1:31131:8080"
       - "127.0.0.1:32131:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-132:
@@ -2535,6 +3105,11 @@ services:
     ports:
       - "127.0.0.1:31132:8080"
       - "127.0.0.1:32132:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-133:
@@ -2557,6 +3132,11 @@ services:
     ports:
       - "127.0.0.1:31133:8080"
       - "127.0.0.1:32133:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-134:
@@ -2579,6 +3159,11 @@ services:
     ports:
       - "127.0.0.1:31134:8080"
       - "127.0.0.1:32134:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-135:
@@ -2601,6 +3186,11 @@ services:
     ports:
       - "127.0.0.1:31135:8080"
       - "127.0.0.1:32135:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-136:
@@ -2623,6 +3213,11 @@ services:
     ports:
       - "127.0.0.1:31136:8080"
       - "127.0.0.1:32136:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-137:
@@ -2645,6 +3240,11 @@ services:
     ports:
       - "127.0.0.1:31137:8080"
       - "127.0.0.1:32137:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-138:
@@ -2667,6 +3267,11 @@ services:
     ports:
       - "127.0.0.1:31138:8080"
       - "127.0.0.1:32138:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-139:
@@ -2689,6 +3294,11 @@ services:
     ports:
       - "127.0.0.1:31139:8080"
       - "127.0.0.1:32139:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-140:
@@ -2711,6 +3321,11 @@ services:
     ports:
       - "127.0.0.1:31140:8080"
       - "127.0.0.1:32140:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-141:
@@ -2733,6 +3348,11 @@ services:
     ports:
       - "127.0.0.1:31141:8080"
       - "127.0.0.1:32141:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-142:
@@ -2755,6 +3375,11 @@ services:
     ports:
       - "127.0.0.1:31142:8080"
       - "127.0.0.1:32142:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-143:
@@ -2777,6 +3402,11 @@ services:
     ports:
       - "127.0.0.1:31143:8080"
       - "127.0.0.1:32143:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-144:
@@ -2799,6 +3429,11 @@ services:
     ports:
       - "127.0.0.1:31144:8080"
       - "127.0.0.1:32144:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-145:
@@ -2821,6 +3456,11 @@ services:
     ports:
       - "127.0.0.1:31145:8080"
       - "127.0.0.1:32145:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-146:
@@ -2843,6 +3483,11 @@ services:
     ports:
       - "127.0.0.1:31146:8080"
       - "127.0.0.1:32146:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-147:
@@ -2865,6 +3510,11 @@ services:
     ports:
       - "127.0.0.1:31147:8080"
       - "127.0.0.1:32147:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-148:
@@ -2887,6 +3537,11 @@ services:
     ports:
       - "127.0.0.1:31148:8080"
       - "127.0.0.1:32148:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-149:
@@ -2909,6 +3564,11 @@ services:
     ports:
       - "127.0.0.1:31149:8080"
       - "127.0.0.1:32149:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-150:
@@ -2931,6 +3591,11 @@ services:
     ports:
       - "127.0.0.1:31150:8080"
       - "127.0.0.1:32150:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-151:
@@ -2953,6 +3618,11 @@ services:
     ports:
       - "127.0.0.1:31151:8080"
       - "127.0.0.1:32151:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-152:
@@ -2975,6 +3645,11 @@ services:
     ports:
       - "127.0.0.1:31152:8080"
       - "127.0.0.1:32152:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-153:
@@ -2997,6 +3672,11 @@ services:
     ports:
       - "127.0.0.1:31153:8080"
       - "127.0.0.1:32153:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-154:
@@ -3019,6 +3699,11 @@ services:
     ports:
       - "127.0.0.1:31154:8080"
       - "127.0.0.1:32154:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-155:
@@ -3041,6 +3726,11 @@ services:
     ports:
       - "127.0.0.1:31155:8080"
       - "127.0.0.1:32155:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-156:
@@ -3063,6 +3753,11 @@ services:
     ports:
       - "127.0.0.1:31156:8080"
       - "127.0.0.1:32156:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-157:
@@ -3085,6 +3780,11 @@ services:
     ports:
       - "127.0.0.1:31157:8080"
       - "127.0.0.1:32157:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-158:
@@ -3107,6 +3807,11 @@ services:
     ports:
       - "127.0.0.1:31158:8080"
       - "127.0.0.1:32158:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 
   surfshark-node-159:
@@ -3129,4 +3834,9 @@ services:
     ports:
       - "127.0.0.1:31159:8080"
       - "127.0.0.1:32159:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped

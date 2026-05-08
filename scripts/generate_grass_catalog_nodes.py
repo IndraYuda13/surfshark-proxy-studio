@@ -71,6 +71,11 @@ def main() -> int:
     ports:
       - "127.0.0.1:{http_port}:8080"
       - "127.0.0.1:{socks_port}:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
 '''
         )
