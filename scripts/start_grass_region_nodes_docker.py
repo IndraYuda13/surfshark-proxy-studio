@@ -57,14 +57,14 @@ def start_node(node: dict, wait: int) -> bool:
     cmd = [
         "docker", "run", "-d",
         "--name", name,
-        "--restart", "unless-stopped",
+        "--restart", "no",
         "--cap-add", "NET_ADMIN",
         "--sysctl", "net.ipv6.conf.all.disable_ipv6=1",
         "--sysctl", "net.ipv6.conf.default.disable_ipv6=1",
         "--device", "/dev/net/tun:/dev/net/tun",
         "-v", f"{ROOT / 'configs' / 'surfshark'}:/vpn:ro",
         "-v", f"{ROOT / 'secrets' / 'surfshark.auth'}:/run/secrets/surfshark_auth:ro",
-        "-e", "AUTO_RECONNECT=1",
+        "-e", "AUTO_RECONNECT=0",
         "-e", "HEALTHCHECK_URL=https://api.ipify.org",
         "-e", "HEALTHCHECK_INTERVAL=30",
         "-e", "HEALTHCHECK_FAILS=3",
@@ -105,7 +105,7 @@ def main() -> int:
     parser.add_argument("--nodes", default="configs/nodes.grass-regions.yaml")
     parser.add_argument("--start", type=int, default=18)
     parser.add_argument("--end", type=int, default=57)
-    parser.add_argument("--delay", type=int, default=5)
+    parser.add_argument("--delay", type=int, default=15)
     parser.add_argument("--wait", type=int, default=70)
     args = parser.parse_args()
     cfg = yaml.safe_load((ROOT / args.nodes).read_text(encoding="utf-8"))
