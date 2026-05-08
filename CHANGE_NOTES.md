@@ -52,3 +52,8 @@
 - This caused misleading partial-connect state: OpenVPN `tun0` was UP and tinyproxy listened, but outbound proxy traffic failed with `500 Unable to connect` or timeout.
 - Fix: generated node helpers must include `--network surfshark-proxy-studio_default` and must be verified against a known-good legacy node such as node10.
 - New docs: `docs/operations/docker-node-pool-networking.md`.
+
+## 2026-05-08 Grass TW node expansion
+- Generated/probed Grass TW nodes `surfshark-node-023..042` without touching reserved OpenEarn nodes `1..17`.
+- Added `scripts/grass_tw_incremental_probe.py` to probe node starts in batches of 3, seed accepted IPs from existing Grass nodes, reject duplicate public IPs, and save results to `state/grass-tw-incremental-result.json`.
+- Probe found 14 locally unique proxy-IP candidates, but Grass API score/active-device oracle later filtered the usable live pool down to fewer good nodes. Keep proxy-IP uniqueness as a prerequisite, not the final success condition.
