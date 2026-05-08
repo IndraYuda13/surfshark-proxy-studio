@@ -381,3 +381,25 @@ services:
       - "127.0.0.1:31016:8080"
       - "127.0.0.1:32016:1080"
     restart: unless-stopped
+
+  surfshark-node-17:
+    build: ./docker/node
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/node-17.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31017:8080"
+      - "127.0.0.1:32017:1080"
+    restart: unless-stopped

@@ -15,3 +15,8 @@
 - Added a built-in web studio at `/studio` plus `/catalog` metadata so the pool can be viewed as a provider-style dashboard with fixed-node, location-filter, and rotate/restart controls.
 - Fixed restart/rotate controls to use the installed `docker-compose` binary when Docker Compose v2 is unavailable, then rescan the node so dashboard IPs update after reconnect.
 - Added an authenticated public proxy relay command that can expose each local node as provider-style HTTP proxy URLs such as `http://user:pass@host:33101`.
+
+## 2026-05-08
+
+- Added experimental duplicate Taiwan Surfshark node `surfshark-node-17` on local ports `31017`/`32017`, using the Taiwan OpenVPN profile lane for Grass score testing.
+- Runtime test: node-17 started successfully and returned Taiwan egresses different from node-10. Grass WSS connected, but Grass score stayed `None` across tested rotations, so it is not yet a usable Grass runner node.
