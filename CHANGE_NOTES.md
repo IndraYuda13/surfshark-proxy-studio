@@ -26,6 +26,19 @@
   - `scripts/start_grass_catalog_nodes.py` starts Grass catalog nodes sequentially and verifies each local HTTP proxy with `api.ipify.org` to avoid the OpenVPN `AUTH_FAILED` storm observed during parallel startup.
 - Live evidence: starting many new OpenVPN containers in one docker-compose burst caused repeated OpenVPN `AUTH_FAILED` exits on some new nodes. Starting a single new catalog node later succeeded and returned an IP through its local proxy, so the immediate issue is the parallel auth/startup burst, not missing OVPN generation.
 
+## 2026-05-08 focused Grass region reset
+
+- Per user result from 142-node Grass run, reset the Grass node range to focus only on four regions: AU, TW, JP, BR.
+- Removed generated 3-digit Grass containers and preserved `surfshark-node-01..17` for OpenEarn.
+- Replaced broad catalog range with 40 focused Grass nodes:
+  - `surfshark-node-018..027`: AU, `au-syd-udp`, 10 replicas
+  - `surfshark-node-028..037`: TW, `tw-tai-udp`, 10 replicas
+  - `surfshark-node-038..047`: JP, `jp-tok-udp`, 10 replicas
+  - `surfshark-node-048..057`: BR, `br-sao-udp`, 10 replicas
+- Updated `configs/nodes.yaml`, `configs/nodes.grass-regions.yaml`, and `configs/nodes.grass-catalog.yaml` to contain only node `1..17` plus the focused `18..57` Grass range.
+- Added `scripts/start_grass_region_nodes_docker.py` because Docker Compose v1 repeatedly hit `KeyError: ContainerConfig`; direct `docker run` with the same image, volumes, ports, restart policy, and log caps avoids that compose bug.
+- Log limits remain capped at 5 MB x 2 files for generated node containers and starter logs.
+
 ## Verification notes
 
 - Last known local test suite before docs task: `42 passed`.
