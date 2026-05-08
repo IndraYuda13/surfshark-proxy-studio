@@ -15,6 +15,17 @@
 - Hardened node containers by replacing unavailable `3proxy` with `tinyproxy` plus `dante-server`, blocking Docker embedded DNS, rewriting DNS after tunnel-up, supervising OpenVPN/tun0, and disabling/dropping IPv6 egress.
 - Added README operator guide and live setup checklist.
 
+## 2026-05-08
+
+- Reserved existing `surfshark-node-01..17` for OpenEarn and legacy workloads. They must not be deleted or changed for the Grass catalog experiment.
+- Generated a new Grass-only catalog range from `configs/surfshark-locations.json`: `surfshark-node-018..159`, HTTP ports `31018..31159`, SOCKS ports `32018..32159`.
+- Added `docker-compose.grass-catalog.yml` as an overlay that contains only the Grass catalog nodes, preserving the old compose file and existing node `1..17` containers.
+- Added `configs/nodes.grass-catalog.yaml` and updated runtime `configs/nodes.yaml` to include 159 total node entries while keeping `1..17` intact.
+- Added helper scripts:
+  - `scripts/generate_grass_catalog_nodes.py` regenerates OVPN files, compose overlay, and YAML node entries from the Surfshark catalog.
+  - `scripts/start_grass_catalog_nodes.py` starts Grass catalog nodes sequentially and verifies each local HTTP proxy with `api.ipify.org` to avoid the OpenVPN `AUTH_FAILED` storm observed during parallel startup.
+- Live evidence: starting many new OpenVPN containers in one docker-compose burst caused repeated OpenVPN `AUTH_FAILED` exits on some new nodes. Starting a single new catalog node later succeeded and returned an IP through its local proxy, so the immediate issue is the parallel auth/startup burst, not missing OVPN generation.
+
 ## Verification notes
 
 - Last known local test suite before docs task: `42 passed`.

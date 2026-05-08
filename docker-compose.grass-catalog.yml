@@ -1,0 +1,3132 @@
+x-node-self-heal-env: &node-self-heal-env
+  AUTO_RECONNECT: "1"
+  HEALTHCHECK_URL: "https://api.ipify.org"
+  HEALTHCHECK_INTERVAL: "30"
+  HEALTHCHECK_FAILS: "3"
+  HEALTHCHECK_TIMEOUT: "10"
+
+services:
+
+  surfshark-node-018:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-018-ad-leu-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31018:8080"
+      - "127.0.0.1:32018:1080"
+    restart: unless-stopped
+
+  surfshark-node-019:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-019-ae-dub-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31019:8080"
+      - "127.0.0.1:32019:1080"
+    restart: unless-stopped
+
+  surfshark-node-020:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-020-al-tia-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31020:8080"
+      - "127.0.0.1:32020:1080"
+    restart: unless-stopped
+
+  surfshark-node-021:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-021-am-evn-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31021:8080"
+      - "127.0.0.1:32021:1080"
+    restart: unless-stopped
+
+  surfshark-node-022:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-022-ar-bua-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31022:8080"
+      - "127.0.0.1:32022:1080"
+    restart: unless-stopped
+
+  surfshark-node-023:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-023-at-vie-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31023:8080"
+      - "127.0.0.1:32023:1080"
+    restart: unless-stopped
+
+  surfshark-node-024:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-024-au-adl-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31024:8080"
+      - "127.0.0.1:32024:1080"
+    restart: unless-stopped
+
+  surfshark-node-025:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-025-au-bne-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31025:8080"
+      - "127.0.0.1:32025:1080"
+    restart: unless-stopped
+
+  surfshark-node-026:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-026-au-mel-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31026:8080"
+      - "127.0.0.1:32026:1080"
+    restart: unless-stopped
+
+  surfshark-node-027:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-027-au-per-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31027:8080"
+      - "127.0.0.1:32027:1080"
+    restart: unless-stopped
+
+  surfshark-node-028:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-028-au-syd-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31028:8080"
+      - "127.0.0.1:32028:1080"
+    restart: unless-stopped
+
+  surfshark-node-029:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-029-az-bak-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31029:8080"
+      - "127.0.0.1:32029:1080"
+    restart: unless-stopped
+
+  surfshark-node-030:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-030-ba-sjj-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31030:8080"
+      - "127.0.0.1:32030:1080"
+    restart: unless-stopped
+
+  surfshark-node-031:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-031-bd-dac-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31031:8080"
+      - "127.0.0.1:32031:1080"
+    restart: unless-stopped
+
+  surfshark-node-032:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-032-be-anr-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31032:8080"
+      - "127.0.0.1:32032:1080"
+    restart: unless-stopped
+
+  surfshark-node-033:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-033-be-bru-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31033:8080"
+      - "127.0.0.1:32033:1080"
+    restart: unless-stopped
+
+  surfshark-node-034:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-034-bg-sof-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31034:8080"
+      - "127.0.0.1:32034:1080"
+    restart: unless-stopped
+
+  surfshark-node-035:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-035-bn-bwn-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31035:8080"
+      - "127.0.0.1:32035:1080"
+    restart: unless-stopped
+
+  surfshark-node-036:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-036-bo-sre-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31036:8080"
+      - "127.0.0.1:32036:1080"
+    restart: unless-stopped
+
+  surfshark-node-037:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-037-br-sao-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31037:8080"
+      - "127.0.0.1:32037:1080"
+    restart: unless-stopped
+
+  surfshark-node-038:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-038-bs-nas-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31038:8080"
+      - "127.0.0.1:32038:1080"
+    restart: unless-stopped
+
+  surfshark-node-039:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-039-bt-pbh-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31039:8080"
+      - "127.0.0.1:32039:1080"
+    restart: unless-stopped
+
+  surfshark-node-040:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-040-bz-blp-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31040:8080"
+      - "127.0.0.1:32040:1080"
+    restart: unless-stopped
+
+  surfshark-node-041:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-041-ca-mon-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31041:8080"
+      - "127.0.0.1:32041:1080"
+    restart: unless-stopped
+
+  surfshark-node-042:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-042-ca-tor-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31042:8080"
+      - "127.0.0.1:32042:1080"
+    restart: unless-stopped
+
+  surfshark-node-043:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-043-ca-van-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31043:8080"
+      - "127.0.0.1:32043:1080"
+    restart: unless-stopped
+
+  surfshark-node-044:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-044-ch-zur-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31044:8080"
+      - "127.0.0.1:32044:1080"
+    restart: unless-stopped
+
+  surfshark-node-045:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-045-cl-san-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31045:8080"
+      - "127.0.0.1:32045:1080"
+    restart: unless-stopped
+
+  surfshark-node-046:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-046-co-bog-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31046:8080"
+      - "127.0.0.1:32046:1080"
+    restart: unless-stopped
+
+  surfshark-node-047:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-047-cr-sjn-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31047:8080"
+      - "127.0.0.1:32047:1080"
+    restart: unless-stopped
+
+  surfshark-node-048:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-048-cy-nic-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31048:8080"
+      - "127.0.0.1:32048:1080"
+    restart: unless-stopped
+
+  surfshark-node-049:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-049-cz-prg-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31049:8080"
+      - "127.0.0.1:32049:1080"
+    restart: unless-stopped
+
+  surfshark-node-050:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-050-de-ber-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31050:8080"
+      - "127.0.0.1:32050:1080"
+    restart: unless-stopped
+
+  surfshark-node-051:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-051-de-fra-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31051:8080"
+      - "127.0.0.1:32051:1080"
+    restart: unless-stopped
+
+  surfshark-node-052:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-052-dk-cph-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31052:8080"
+      - "127.0.0.1:32052:1080"
+    restart: unless-stopped
+
+  surfshark-node-053:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-053-dz-alg-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31053:8080"
+      - "127.0.0.1:32053:1080"
+    restart: unless-stopped
+
+  surfshark-node-054:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-054-ec-uio-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31054:8080"
+      - "127.0.0.1:32054:1080"
+    restart: unless-stopped
+
+  surfshark-node-055:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-055-ee-tll-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31055:8080"
+      - "127.0.0.1:32055:1080"
+    restart: unless-stopped
+
+  surfshark-node-056:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-056-eg-cai-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31056:8080"
+      - "127.0.0.1:32056:1080"
+    restart: unless-stopped
+
+  surfshark-node-057:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-057-es-bcn-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31057:8080"
+      - "127.0.0.1:32057:1080"
+    restart: unless-stopped
+
+  surfshark-node-058:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-058-es-mad-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31058:8080"
+      - "127.0.0.1:32058:1080"
+    restart: unless-stopped
+
+  surfshark-node-059:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-059-es-vlc-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31059:8080"
+      - "127.0.0.1:32059:1080"
+    restart: unless-stopped
+
+  surfshark-node-060:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-060-fi-hel-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31060:8080"
+      - "127.0.0.1:32060:1080"
+    restart: unless-stopped
+
+  surfshark-node-061:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-061-fr-bod-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31061:8080"
+      - "127.0.0.1:32061:1080"
+    restart: unless-stopped
+
+  surfshark-node-062:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-062-fr-mrs-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31062:8080"
+      - "127.0.0.1:32062:1080"
+    restart: unless-stopped
+
+  surfshark-node-063:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-063-fr-par-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31063:8080"
+      - "127.0.0.1:32063:1080"
+    restart: unless-stopped
+
+  surfshark-node-064:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-064-ge-tbs-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31064:8080"
+      - "127.0.0.1:32064:1080"
+    restart: unless-stopped
+
+  surfshark-node-065:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-065-gh-acc-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31065:8080"
+      - "127.0.0.1:32065:1080"
+    restart: unless-stopped
+
+  surfshark-node-066:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-066-gl-goh-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31066:8080"
+      - "127.0.0.1:32066:1080"
+    restart: unless-stopped
+
+  surfshark-node-067:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-067-gr-ath-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31067:8080"
+      - "127.0.0.1:32067:1080"
+    restart: unless-stopped
+
+  surfshark-node-068:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-068-hk-hkg-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31068:8080"
+      - "127.0.0.1:32068:1080"
+    restart: unless-stopped
+
+  surfshark-node-069:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-069-hr-zag-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31069:8080"
+      - "127.0.0.1:32069:1080"
+    restart: unless-stopped
+
+  surfshark-node-070:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-070-hu-bud-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31070:8080"
+      - "127.0.0.1:32070:1080"
+    restart: unless-stopped
+
+  surfshark-node-071:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-071-id-jak-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31071:8080"
+      - "127.0.0.1:32071:1080"
+    restart: unless-stopped
+
+  surfshark-node-072:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-072-ie-dub-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31072:8080"
+      - "127.0.0.1:32072:1080"
+    restart: unless-stopped
+
+  surfshark-node-073:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-073-il-tlv-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31073:8080"
+      - "127.0.0.1:32073:1080"
+    restart: unless-stopped
+
+  surfshark-node-074:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-074-im-iom-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31074:8080"
+      - "127.0.0.1:32074:1080"
+    restart: unless-stopped
+
+  surfshark-node-075:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-075-in-del-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31075:8080"
+      - "127.0.0.1:32075:1080"
+    restart: unless-stopped
+
+  surfshark-node-076:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-076-in-mum-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31076:8080"
+      - "127.0.0.1:32076:1080"
+    restart: unless-stopped
+
+  surfshark-node-077:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-077-is-rkv-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31077:8080"
+      - "127.0.0.1:32077:1080"
+    restart: unless-stopped
+
+  surfshark-node-078:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-078-it-mil-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31078:8080"
+      - "127.0.0.1:32078:1080"
+    restart: unless-stopped
+
+  surfshark-node-079:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-079-it-rom-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31079:8080"
+      - "127.0.0.1:32079:1080"
+    restart: unless-stopped
+
+  surfshark-node-080:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-080-jp-tok-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31080:8080"
+      - "127.0.0.1:32080:1080"
+    restart: unless-stopped
+
+  surfshark-node-081:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-081-kh-pnh-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31081:8080"
+      - "127.0.0.1:32081:1080"
+    restart: unless-stopped
+
+  surfshark-node-082:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-082-kr-seo-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31082:8080"
+      - "127.0.0.1:32082:1080"
+    restart: unless-stopped
+
+  surfshark-node-083:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-083-kz-ura-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31083:8080"
+      - "127.0.0.1:32083:1080"
+    restart: unless-stopped
+
+  surfshark-node-084:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-084-la-vte-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31084:8080"
+      - "127.0.0.1:32084:1080"
+    restart: unless-stopped
+
+  surfshark-node-085:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-085-li-qvu-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31085:8080"
+      - "127.0.0.1:32085:1080"
+    restart: unless-stopped
+
+  surfshark-node-086:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-086-lk-cmb-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31086:8080"
+      - "127.0.0.1:32086:1080"
+    restart: unless-stopped
+
+  surfshark-node-087:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-087-lt-vno-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31087:8080"
+      - "127.0.0.1:32087:1080"
+    restart: unless-stopped
+
+  surfshark-node-088:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-088-lu-ste-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31088:8080"
+      - "127.0.0.1:32088:1080"
+    restart: unless-stopped
+
+  surfshark-node-089:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-089-lv-rig-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31089:8080"
+      - "127.0.0.1:32089:1080"
+    restart: unless-stopped
+
+  surfshark-node-090:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-090-ma-rab-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31090:8080"
+      - "127.0.0.1:32090:1080"
+    restart: unless-stopped
+
+  surfshark-node-091:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-091-mc-mcm-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31091:8080"
+      - "127.0.0.1:32091:1080"
+    restart: unless-stopped
+
+  surfshark-node-092:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-092-md-chi-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31092:8080"
+      - "127.0.0.1:32092:1080"
+    restart: unless-stopped
+
+  surfshark-node-093:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-093-me-tgd-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31093:8080"
+      - "127.0.0.1:32093:1080"
+    restart: unless-stopped
+
+  surfshark-node-094:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-094-mk-skp-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31094:8080"
+      - "127.0.0.1:32094:1080"
+    restart: unless-stopped
+
+  surfshark-node-095:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-095-mm-nyt-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31095:8080"
+      - "127.0.0.1:32095:1080"
+    restart: unless-stopped
+
+  surfshark-node-096:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-096-mn-uln-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31096:8080"
+      - "127.0.0.1:32096:1080"
+    restart: unless-stopped
+
+  surfshark-node-097:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-097-mo-mfm-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31097:8080"
+      - "127.0.0.1:32097:1080"
+    restart: unless-stopped
+
+  surfshark-node-098:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-098-mt-mla-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31098:8080"
+      - "127.0.0.1:32098:1080"
+    restart: unless-stopped
+
+  surfshark-node-099:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-099-mx-qro-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31099:8080"
+      - "127.0.0.1:32099:1080"
+    restart: unless-stopped
+
+  surfshark-node-100:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-100-my-kul-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31100:8080"
+      - "127.0.0.1:32100:1080"
+    restart: unless-stopped
+
+  surfshark-node-101:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-101-ng-lag-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31101:8080"
+      - "127.0.0.1:32101:1080"
+    restart: unless-stopped
+
+  surfshark-node-102:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-102-nl-ams-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31102:8080"
+      - "127.0.0.1:32102:1080"
+    restart: unless-stopped
+
+  surfshark-node-103:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-103-no-osl-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31103:8080"
+      - "127.0.0.1:32103:1080"
+    restart: unless-stopped
+
+  surfshark-node-104:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-104-np-ktm-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31104:8080"
+      - "127.0.0.1:32104:1080"
+    restart: unless-stopped
+
+  surfshark-node-105:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-105-nz-akl-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31105:8080"
+      - "127.0.0.1:32105:1080"
+    restart: unless-stopped
+
+  surfshark-node-106:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-106-pa-pac-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31106:8080"
+      - "127.0.0.1:32106:1080"
+    restart: unless-stopped
+
+  surfshark-node-107:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-107-pe-lim-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31107:8080"
+      - "127.0.0.1:32107:1080"
+    restart: unless-stopped
+
+  surfshark-node-108:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-108-ph-mnl-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31108:8080"
+      - "127.0.0.1:32108:1080"
+    restart: unless-stopped
+
+  surfshark-node-109:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-109-pk-khi-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31109:8080"
+      - "127.0.0.1:32109:1080"
+    restart: unless-stopped
+
+  surfshark-node-110:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-110-pl-gdn-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31110:8080"
+      - "127.0.0.1:32110:1080"
+    restart: unless-stopped
+
+  surfshark-node-111:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-111-pl-waw-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31111:8080"
+      - "127.0.0.1:32111:1080"
+    restart: unless-stopped
+
+  surfshark-node-112:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-112-pr-sju-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31112:8080"
+      - "127.0.0.1:32112:1080"
+    restart: unless-stopped
+
+  surfshark-node-113:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-113-pt-lis-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31113:8080"
+      - "127.0.0.1:32113:1080"
+    restart: unless-stopped
+
+  surfshark-node-114:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-114-pt-opo-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31114:8080"
+      - "127.0.0.1:32114:1080"
+    restart: unless-stopped
+
+  surfshark-node-115:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-115-py-asu-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31115:8080"
+      - "127.0.0.1:32115:1080"
+    restart: unless-stopped
+
+  surfshark-node-116:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-116-ro-buc-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31116:8080"
+      - "127.0.0.1:32116:1080"
+    restart: unless-stopped
+
+  surfshark-node-117:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-117-rs-beg-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31117:8080"
+      - "127.0.0.1:32117:1080"
+    restart: unless-stopped
+
+  surfshark-node-118:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-118-sa-ruh-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31118:8080"
+      - "127.0.0.1:32118:1080"
+    restart: unless-stopped
+
+  surfshark-node-119:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-119-se-sto-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31119:8080"
+      - "127.0.0.1:32119:1080"
+    restart: unless-stopped
+
+  surfshark-node-120:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-120-sg-sng-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31120:8080"
+      - "127.0.0.1:32120:1080"
+    restart: unless-stopped
+
+  surfshark-node-121:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-121-si-lju-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31121:8080"
+      - "127.0.0.1:32121:1080"
+    restart: unless-stopped
+
+  surfshark-node-122:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-122-sk-bts-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31122:8080"
+      - "127.0.0.1:32122:1080"
+    restart: unless-stopped
+
+  surfshark-node-123:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-123-th-bkk-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31123:8080"
+      - "127.0.0.1:32123:1080"
+    restart: unless-stopped
+
+  surfshark-node-124:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-124-tr-ist-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31124:8080"
+      - "127.0.0.1:32124:1080"
+    restart: unless-stopped
+
+  surfshark-node-125:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-125-tw-tai-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31125:8080"
+      - "127.0.0.1:32125:1080"
+    restart: unless-stopped
+
+  surfshark-node-126:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-126-ua-iev-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31126:8080"
+      - "127.0.0.1:32126:1080"
+    restart: unless-stopped
+
+  surfshark-node-127:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-127-uk-edi-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31127:8080"
+      - "127.0.0.1:32127:1080"
+    restart: unless-stopped
+
+  surfshark-node-128:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-128-uk-gla-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31128:8080"
+      - "127.0.0.1:32128:1080"
+    restart: unless-stopped
+
+  surfshark-node-129:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-129-uk-lon-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31129:8080"
+      - "127.0.0.1:32129:1080"
+    restart: unless-stopped
+
+  surfshark-node-130:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-130-uk-man-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31130:8080"
+      - "127.0.0.1:32130:1080"
+    restart: unless-stopped
+
+  surfshark-node-131:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-131-us-ash-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31131:8080"
+      - "127.0.0.1:32131:1080"
+    restart: unless-stopped
+
+  surfshark-node-132:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-132-us-atl-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31132:8080"
+      - "127.0.0.1:32132:1080"
+    restart: unless-stopped
+
+  surfshark-node-133:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-133-us-bdn-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31133:8080"
+      - "127.0.0.1:32133:1080"
+    restart: unless-stopped
+
+  surfshark-node-134:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-134-us-bna-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31134:8080"
+      - "127.0.0.1:32134:1080"
+    restart: unless-stopped
+
+  surfshark-node-135:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-135-us-bos-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31135:8080"
+      - "127.0.0.1:32135:1080"
+    restart: unless-stopped
+
+  surfshark-node-136:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-136-us-buf-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31136:8080"
+      - "127.0.0.1:32136:1080"
+    restart: unless-stopped
+
+  surfshark-node-137:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-137-us-chi-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31137:8080"
+      - "127.0.0.1:32137:1080"
+    restart: unless-stopped
+
+  surfshark-node-138:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-138-us-clt-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31138:8080"
+      - "127.0.0.1:32138:1080"
+    restart: unless-stopped
+
+  surfshark-node-139:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-139-us-dal-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31139:8080"
+      - "127.0.0.1:32139:1080"
+    restart: unless-stopped
+
+  surfshark-node-140:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-140-us-den-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31140:8080"
+      - "127.0.0.1:32140:1080"
+    restart: unless-stopped
+
+  surfshark-node-141:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-141-us-dtw-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31141:8080"
+      - "127.0.0.1:32141:1080"
+    restart: unless-stopped
+
+  surfshark-node-142:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-142-us-hou-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31142:8080"
+      - "127.0.0.1:32142:1080"
+    restart: unless-stopped
+
+  surfshark-node-143:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-143-us-kan-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31143:8080"
+      - "127.0.0.1:32143:1080"
+    restart: unless-stopped
+
+  surfshark-node-144:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-144-us-las-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31144:8080"
+      - "127.0.0.1:32144:1080"
+    restart: unless-stopped
+
+  surfshark-node-145:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-145-us-lax-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31145:8080"
+      - "127.0.0.1:32145:1080"
+    restart: unless-stopped
+
+  surfshark-node-146:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-146-us-ltm-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31146:8080"
+      - "127.0.0.1:32146:1080"
+    restart: unless-stopped
+
+  surfshark-node-147:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-147-us-mia-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31147:8080"
+      - "127.0.0.1:32147:1080"
+    restart: unless-stopped
+
+  surfshark-node-148:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-148-us-nyc-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31148:8080"
+      - "127.0.0.1:32148:1080"
+    restart: unless-stopped
+
+  surfshark-node-149:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-149-us-oma-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31149:8080"
+      - "127.0.0.1:32149:1080"
+    restart: unless-stopped
+
+  surfshark-node-150:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-150-us-phx-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31150:8080"
+      - "127.0.0.1:32150:1080"
+    restart: unless-stopped
+
+  surfshark-node-151:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-151-us-sea-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31151:8080"
+      - "127.0.0.1:32151:1080"
+    restart: unless-stopped
+
+  surfshark-node-152:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-152-us-sfo-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31152:8080"
+      - "127.0.0.1:32152:1080"
+    restart: unless-stopped
+
+  surfshark-node-153:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-153-us-sjc-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31153:8080"
+      - "127.0.0.1:32153:1080"
+    restart: unless-stopped
+
+  surfshark-node-154:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-154-us-slc-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31154:8080"
+      - "127.0.0.1:32154:1080"
+    restart: unless-stopped
+
+  surfshark-node-155:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-155-uy-mvd-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31155:8080"
+      - "127.0.0.1:32155:1080"
+    restart: unless-stopped
+
+  surfshark-node-156:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-156-uz-tas-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31156:8080"
+      - "127.0.0.1:32156:1080"
+    restart: unless-stopped
+
+  surfshark-node-157:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-157-ve-car-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31157:8080"
+      - "127.0.0.1:32157:1080"
+    restart: unless-stopped
+
+  surfshark-node-158:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-158-vn-hcm-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31158:8080"
+      - "127.0.0.1:32158:1080"
+    restart: unless-stopped
+
+  surfshark-node-159:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-159-za-jnb-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31159:8080"
+      - "127.0.0.1:32159:1080"
+    restart: unless-stopped
