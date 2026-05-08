@@ -58,6 +58,7 @@ def start_node(node: dict, wait: int) -> bool:
         "docker", "run", "-d",
         "--name", name,
         "--restart", "no",
+        "--network", "surfshark-proxy-studio_default",
         "--cap-add", "NET_ADMIN",
         "--sysctl", "net.ipv6.conf.all.disable_ipv6=1",
         "--sysctl", "net.ipv6.conf.default.disable_ipv6=1",

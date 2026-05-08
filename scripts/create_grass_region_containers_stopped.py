@@ -14,7 +14,7 @@ for n in cfg['nodes']:
     subprocess.run(['docker','rm','-f',name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     ovpn=Path(n['ovpn_profile']).name
     cmd=[
-        'docker','create','--name',name,'--restart','no','--cap-add','NET_ADMIN',
+        'docker','create','--name',name,'--restart','no','--network','surfshark-proxy-studio_default','--cap-add','NET_ADMIN',
         '--sysctl','net.ipv6.conf.all.disable_ipv6=1','--sysctl','net.ipv6.conf.default.disable_ipv6=1',
         '--device','/dev/net/tun:/dev/net/tun',
         '-v',f"{ROOT/'configs'/'surfshark'}:/vpn:ro",
