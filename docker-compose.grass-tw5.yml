@@ -1,0 +1,143 @@
+x-node-self-heal-env: &node-self-heal-env
+  AUTO_RECONNECT: "0"
+  HEALTHCHECK_URL: "https://api.ipify.org"
+  HEALTHCHECK_INTERVAL: "30"
+  HEALTHCHECK_FAILS: "3"
+  HEALTHCHECK_TIMEOUT: "10"
+
+services:
+
+  surfshark-node-018:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-018-tw-01-tw-tai-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31018:8080"
+      - "127.0.0.1:32018:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    restart: "no"
+
+  surfshark-node-019:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-019-tw-02-tw-tai-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31019:8080"
+      - "127.0.0.1:32019:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    restart: "no"
+
+  surfshark-node-020:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-020-tw-03-tw-tai-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31020:8080"
+      - "127.0.0.1:32020:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    restart: "no"
+
+  surfshark-node-021:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-021-tw-04-tw-tai-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31021:8080"
+      - "127.0.0.1:32021:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    restart: "no"
+
+  surfshark-node-022:
+    image: surfshark-proxy-studio_surfshark-node-17:latest
+    cap_add:
+      - NET_ADMIN
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: "1"
+      net.ipv6.conf.default.disable_ipv6: "1"
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./configs/surfshark:/vpn:ro
+      - ./secrets/surfshark.auth:/run/secrets/surfshark_auth:ro
+    environment:
+      <<: *node-self-heal-env
+      OVPN_PROFILE: /vpn/grass-node-022-tw-05-tw-tai-udp.ovpn
+      HTTP_PORT: 8080
+      SOCKS_PORT: 1080
+    ports:
+      - "127.0.0.1:31022:8080"
+      - "127.0.0.1:32022:1080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+    restart: "no"
