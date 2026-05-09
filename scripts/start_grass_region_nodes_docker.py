@@ -90,7 +90,7 @@ def start_node(node: dict, wait: int, min_start_gap: int) -> bool:
     cmd = [
         "docker", "run", "-d",
         "--name", name,
-        "--restart", "no",
+        "--restart", "unless-stopped",
         "--network", "surfshark-proxy-studio_default",
         "--cap-add", "NET_ADMIN",
         "--sysctl", "net.ipv6.conf.all.disable_ipv6=1",
@@ -98,7 +98,7 @@ def start_node(node: dict, wait: int, min_start_gap: int) -> bool:
         "--device", "/dev/net/tun:/dev/net/tun",
         "-v", f"{ROOT / 'configs' / 'surfshark'}:/vpn:ro",
         "-v", f"{ROOT / 'secrets' / 'surfshark.auth'}:/run/secrets/surfshark_auth:ro",
-        "-e", "AUTO_RECONNECT=0",
+        "-e", "AUTO_RECONNECT=1",
         "-e", "HEALTHCHECK_URL=https://api.ipify.org",
         "-e", "HEALTHCHECK_INTERVAL=30",
         "-e", "HEALTHCHECK_FAILS=3",

@@ -103,9 +103,19 @@ for _ in $(seq 1 60); do
   fi
   if ! kill -0 "${OPENVPN_PID}" 2>/dev/null; then
     cat "${OPENVPN_LOG_FILE}" >&2 || true
+    if [[ -f "${OPENVPN_LOG_FILE}" ]] && grep -Eiq 'auth_failed' "${OPENVPN_LOG_FILE}"; then
+      # AUTH_FAILED is a provider/account-side rejection, not a crash. Exit cleanly so
+      # Docker restart policy does not hammer Surfshark with immediate retries.
+      exit 0
+    fi
     exit 1
   fi
-  if [[ -f "${OPENVPN_LOG_FILE}" ]] && grep -Eiq 'auth_failed|exiting|fatal|error' "${OPENVPN_LOG_FILE}"; then
+  if [[ -f "${OPENVPN_LOG_FILE}" ]] && grep -Eiq 'auth_failed' "${OPENVPN_LOG_FILE}"; then
+    cat "${OPENVPN_LOG_FILE}" >&2
+    # Let the safe-start manager rotate/back off. Do not let Docker auto-restart this.
+    exit 0
+  fi
+  if [[ -f "${OPENVPN_LOG_FILE}" ]] && grep -Eiq 'fatal|error' "${OPENVPN_LOG_FILE}"; then
     cat "${OPENVPN_LOG_FILE}" >&2
     exit 1
   fi

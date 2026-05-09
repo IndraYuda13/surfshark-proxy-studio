@@ -175,6 +175,10 @@ def _inspect_state(container: str) -> dict[str, Any] | None:
     return json.loads(p.stdout)
 
 
+def _set_restart_policy(container: str, policy: str) -> None:
+    _run(["docker", "update", "--restart", policy, container], timeout=30)
+
+
 def _proxy_ip(node_num: int, timeout: int = 10) -> str | None:
     port = 31000 + node_num
     p = _run(["curl", "-fsS", "--max-time", str(timeout), "-x", f"http://127.0.0.1:{port}", "https://api.ipify.org"], timeout=timeout + 3)
@@ -182,22 +186,35 @@ def _proxy_ip(node_num: int, timeout: int = 10) -> str | None:
     return ip if p.returncode == 0 and ip else None
 
 
-def _tail_logs(container: str, lines: int = 120) -> str:
-    p = _run(["docker", "logs", "--tail", str(lines), container], timeout=20)
+def _tail_logs(container: str, lines: int = 120, since: str | None = None) -> str:
+    cmd = ["docker", "logs"]
+    if since:
+        cmd.extend(["--since", since])
+    cmd.extend(["--tail", str(lines), container])
+    p = _run(cmd, timeout=20)
     return (p.stdout + p.stderr)[-4000:]
+
+
+def _state_started_at(state: dict[str, Any]) -> str | None:
+    started_at = str(state.get("StartedAt") or "")
+    if not started_at or started_at.startswith("0001-"):
+        return None
+    return started_at
 
 
 def wait_connected(node_num: int, container: str, timeout_seconds: int = 180, poll_seconds: int = 5) -> tuple[str, str | None, str | None]:
     deadline = time.time() + timeout_seconds
     last_error: str | None = None
+    attempt_started_at: str | None = None
     while time.time() < deadline:
         state = _inspect_state(container)
         if not state:
             return "missing", None, "docker inspect failed"
+        attempt_started_at = attempt_started_at or _state_started_at(state)
         if state.get("Restarting"):
             last_error = "container restarting"
         elif not state.get("Running"):
-            logs = _tail_logs(container)
+            logs = _tail_logs(container, since=attempt_started_at)
             if AUTH_FAILED_RE.search(logs):
                 return "auth_failed", None, "AUTH_FAILED"
             last_error = f"container {state.get('Status')} exit={state.get('ExitCode')}"
@@ -207,7 +224,7 @@ def wait_connected(node_num: int, container: str, timeout_seconds: int = 180, po
             ip = _proxy_ip(node_num, timeout=min(10, max(3, poll_seconds)))
             if ip:
                 return "connected", ip, None
-            logs = _tail_logs(container, lines=60)
+            logs = _tail_logs(container, lines=60, since=attempt_started_at)
             if AUTH_FAILED_RE.search(logs):
                 return "auth_failed", None, "AUTH_FAILED"
             last_error = "proxy not ready"
@@ -255,6 +272,7 @@ def _start_one(
     if state and state.get("Running") and not state.get("Restarting"):
         existing_ip = _proxy_ip(node_num, timeout=5)
         if existing_ip:
+            _set_restart_policy(container, "unless-stopped")
             return NodeStartResult(node_num=node_num, container=container, status="already_connected", ip=existing_ip, elapsed_seconds=round(time.time() - started, 2))
 
     auth_failures = 0
@@ -278,6 +296,7 @@ def _start_one(
             last_country = country or last_country
             last_choice = choice or last_choice
         _respect_min_start_gap(min_start_gap_seconds)
+        _set_restart_policy(container, "no")
         log_event(event="node_start", node=node_num, container=container, attempt=attempt, profile=last_profile, country=last_country)
         p = _run(["docker", "start", container], timeout=60)
         _record_connect_start(node_num, container)
@@ -287,6 +306,7 @@ def _start_one(
         else:
             last_status, ip, err = wait_connected(node_num, container, wait_timeout_seconds, poll_seconds)
             if last_status == "connected":
+                _set_restart_policy(container, "unless-stopped")
                 if last_choice is not None:
                     save_success_pin(node_num, last_choice, ip=ip)
                 log_event(event="node_connected", node=node_num, container=container, ip=ip, attempt=attempt, profile=last_profile, country=last_country, pinned=last_choice is not None)

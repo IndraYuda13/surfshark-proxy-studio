@@ -33,3 +33,11 @@
   - `proxy-studio safe-start-status`
 - Reason: live TraffMonetizer scaling showed Surfshark nodes can hit `AUTH_FAILED` / restart instability when many OpenVPN containers connect together.
 - Added 1000-node design notes in `docs/plans/2026-05-09-safe-start-1000-node-design.md`.
+
+## 2026-05-10 safe-start auth-loop fixes
+
+- Fixed safe-start `AUTH_FAILED` detection to read Docker logs only from the current container start attempt via `docker logs --since <StartedAt>`, preventing stale `AUTH_FAILED` lines from poisoning later attempts and causing premature hard stops.
+- Changed safe-start to set node restart policy to `no` before a managed connect attempt, then back to `unless-stopped` only after the proxy is actually verified connected. This prevents Docker restart policy from hammering Surfshark on provider-side auth rejection while preserving auto-restart for healthy connected nodes.
+- Updated raw Grass node creation/start helpers to create future node containers with `AUTO_RECONNECT=1` and `restart=unless-stopped`; safe-start now temporarily overrides restart policy during connect attempts.
+- Updated the node entrypoint so startup-phase `AUTH_FAILED` exits cleanly instead of being treated as a crash. Live evidence showed failed auth attempts were otherwise auto-restarted immediately and created extra auth bursts.
+- Live investigation note: the 60-node push exposed real Surfshark `AUTH_FAILED` responses after TLS/PUSH_REQUEST, not only local port failures. Phone success is not a matching test because it is a single connection, while the VPS pool keeps many active sessions and was also retrying too aggressively before these fixes.
