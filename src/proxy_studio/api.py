@@ -11,6 +11,8 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from proxy_studio.config import load_config
 from proxy_studio.public_proxy import curl_test, load_public_proxies, static_proxy_line
 from proxy_studio.services.nodes import restart_node, rotate_node, set_node_enabled
+from proxy_studio.services.safe_start import read_state as read_safe_start_state
+from proxy_studio.services.safe_start import start_safe_start_job
 from proxy_studio.services.query import export_txt, list_proxies
 from proxy_studio.services.scanner import scan_node
 
@@ -196,6 +198,30 @@ def create_app(
         except ValueError as exc:
             raise _service_error(exc, node_id) from exc
 
+    @app.get("/safe-start/status")
+    def safe_start_status() -> dict:
+        return read_safe_start_state()
+
+    @app.post("/safe-start/run")
+    def safe_start_run(
+        start: int = 1,
+        end: int = 57,
+        wait_timeout_seconds: int = 180,
+        poll_seconds: int = 5,
+        cooldown_seconds: int = 12,
+        retries: int = 1,
+        dry_run: bool = False,
+    ) -> dict:
+        return start_safe_start_job(
+            start=start,
+            end=end,
+            wait_timeout_seconds=wait_timeout_seconds,
+            poll_seconds=poll_seconds,
+            cooldown_seconds=cooldown_seconds,
+            retries=retries,
+            dry_run=dry_run,
+        )
+
     @app.post("/nodes/{node_id}/disable")
     def disable(node_id: str) -> dict[str, str | bool]:
         try:
@@ -294,7 +320,7 @@ STUDIO_HTML = """
       <section class="hero">
         <div class="tag">Surfshark Proxy Studio</div>
         <h1>Proxy pool control room.</h1>
-        <div class="sub">Private Surfshark proxy control room for future automation work. Indonesia rotating is live by default; every Surfshark location is cataloged but off until promoted into an active node.</div>
+        <div class="sub">Private Surfshark proxy control room for automation work. Safe start mode brings Surfshark nodes up one by one, waits for a real proxy IP, then unlocks the next node to avoid auth bursts.</div>
       </section>
       <section class="card status">
         <div class="signal"><span class="pill"><i class="dot"></i><span id="health">checking</span></span><button onclick="refreshAll()">Refresh</button></div>
@@ -327,6 +353,19 @@ STUDIO_HTML = """
       <pre id="publicBox">loading public proxy URLs...</pre>
     </section>
     <section class="card" style="padding:18px; margin-bottom:16px;">
+      <h3 style="margin-top:0">Safe Surfshark starter</h3>
+      <div class="sub">Starts containers sequentially. It waits until the local HTTP proxy returns an IP before starting the next node.</div>
+      <div class="toolbar">
+        <input id="safeStartFrom" type="number" min="1" value="1" style="width:92px" />
+        <input id="safeStartTo" type="number" min="1" value="57" style="width:92px" />
+        <input id="safeCooldown" type="number" min="0" value="12" style="width:104px" title="cooldown seconds" />
+        <button onclick="runSafeStart(false)">Safe start range</button>
+        <button onclick="runSafeStart(true)">Dry run</button>
+        <button onclick="loadSafeStart()">Refresh safe state</button>
+      </div>
+      <pre id="safeStartBox">loading safe-start state...</pre>
+    </section>
+    <section class="card" style="padding:18px; margin-bottom:16px;">
       <div class="toolbar">
         <button onclick="copyAvailableLocations()">Copy available locations</button>
       </div>
@@ -340,7 +379,7 @@ STUDIO_HTML = """
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     async function j(url, opts) { const r = await fetch(url, opts); if (!r.ok) throw new Error(await r.text()); return r.json(); }
     function gradeClass(g) { return String(g || '').includes('✅') ? 'good' : String(g || '').includes('⛔') ? 'bad' : 'grade'; }
-    async function refreshAll() { await Promise.all([loadCatalog(), loadNodes()]); }
+    async function refreshAll() { await Promise.all([loadCatalog(), loadNodes(), loadSafeStart()]); }
     async function loadCatalog() {
       try {
         const health = await j('/health');
@@ -387,6 +426,33 @@ STUDIO_HTML = """
         </article>`).join('') || '<div class="card node">No proxies match this filter.</div>';
       const exportText = await fetch('/export.txt?' + qs.toString()).then(r => r.text());
       $('exportBox').textContent = exportText || 'empty';
+    }
+    async function loadSafeStart() {
+      try {
+        const s = await j('/safe-start/status');
+        const last = (s.results || []).slice(-10).map(r => `${String(r.node_num).padStart(3,'0')} ${r.status}${r.ip ? ' ip=' + r.ip : ''}${r.error ? ' err=' + r.error : ''}`).join('\n');
+        $('safeStartBox').textContent = [
+          `running=${s.running} target=${s.target_start}-${s.target_end} total=${s.total_targets}`,
+          `current=${s.current_container || '-'}`,
+          `summary=${JSON.stringify(s.summary || {})}`,
+          s.last_error ? `last_error=${s.last_error}` : '',
+          '',
+          'last results:',
+          last || '-'
+        ].filter(Boolean).join('\n');
+      } catch (e) {
+        $('safeStartBox').textContent = 'safe-start state error: ' + e.message;
+      }
+    }
+    async function runSafeStart(dryRun) {
+      const start = Number($('safeStartFrom').value || 1);
+      const end = Number($('safeStartTo').value || 57);
+      const cooldown = Number($('safeCooldown').value || 12);
+      if (!dryRun && !confirm(`Safe start Surfshark nodes ${start}-${end}? This intentionally runs one by one and can take a while.`)) return;
+      const qs = new URLSearchParams({start, end, cooldown_seconds: cooldown, dry_run: dryRun});
+      const res = await j('/safe-start/run?' + qs.toString(), { method: 'POST' });
+      if (!res.accepted) alert(res.reason || 'safe-start was not accepted');
+      await loadSafeStart();
     }
     async function nodeAction(id, action) {
       if (!confirm(`${action} ${id}? This can take around 15-30 seconds because it reconnects and rescans.`)) return;

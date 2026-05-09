@@ -20,3 +20,16 @@
 
 - Added experimental duplicate Taiwan Surfshark node `surfshark-node-17` on local ports `31017`/`32017`, using the Taiwan OpenVPN profile lane for Grass score testing.
 - Runtime test: node-17 started successfully and returned Taiwan egresses different from node-10. Grass WSS connected, but Grass score stayed `None` across tested rotations, so it is not yet a usable Grass runner node.
+
+## 2026-05-09 safe sequential starter
+
+- Added safe-start service for Surfshark node containers.
+- The starter launches one node at a time, waits until the node's local HTTP proxy returns an external IP, then applies a cooldown before starting the next node.
+- Added dashboard controls and API endpoints:
+  - `GET /safe-start/status`
+  - `POST /safe-start/run`
+- Added CLI commands:
+  - `proxy-studio safe-start`
+  - `proxy-studio safe-start-status`
+- Reason: live TraffMonetizer scaling showed Surfshark nodes can hit `AUTH_FAILED` / restart instability when many OpenVPN containers connect together.
+- Added 1000-node design notes in `docs/plans/2026-05-09-safe-start-1000-node-design.md`.

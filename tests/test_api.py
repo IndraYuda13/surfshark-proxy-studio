@@ -125,6 +125,30 @@ def test_restart_docker_failure_returns_503(tmp_path, monkeypatch):
     assert response.json() == {"detail": "docker compose restart failed for n1"}
 
 
+def test_safe_start_endpoints(monkeypatch):
+    monkeypatch.setattr("proxy_studio.api.read_safe_start_state", lambda: {"running": False, "summary": {}})
+    calls = []
+
+    def fake_start(**kwargs):
+        calls.append(kwargs)
+        return {"accepted": True, "state": {"running": True}}
+
+    monkeypatch.setattr("proxy_studio.api.start_safe_start_job", fake_start)
+    client = TestClient(create_app("sqlite:///:memory:"))
+
+    status = client.get("/safe-start/status")
+    run = client.post("/safe-start/run?start=2&end=5&cooldown_seconds=9&dry_run=true")
+
+    assert status.status_code == 200
+    assert status.json() == {"running": False, "summary": {}}
+    assert run.status_code == 200
+    assert run.json()["accepted"] is True
+    assert calls[0]["start"] == 2
+    assert calls[0]["end"] == 5
+    assert calls[0]["cooldown_seconds"] == 9
+    assert calls[0]["dry_run"] is True
+
+
 def test_restart_uses_app_compose_cwd(tmp_path, monkeypatch):
     database_url = f"sqlite:///{tmp_path / 'proxy_studio.db'}"
     compose_cwd = tmp_path / "project-root"

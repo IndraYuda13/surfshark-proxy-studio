@@ -9,6 +9,8 @@ from proxy_studio.db import init_db
 from proxy_studio.services.nodes import restart_node, rotate_node
 from proxy_studio.services.query import export_txt, list_proxies
 from proxy_studio.services.scanner import scan_all, upsert_nodes
+from proxy_studio.services.safe_start import read_state as read_safe_start_state
+from proxy_studio.services.safe_start import start_safe_start_job
 
 app = typer.Typer(
     name="proxy-studio",
@@ -103,6 +105,33 @@ def rotate(node_id: str, config: Path = Path("configs/nodes.yaml")) -> None:
             compose_cwd=_compose_cwd_for_config(config),
         )
     )
+
+
+@app.command("safe-start")
+def safe_start(
+    start: int = 1,
+    end: int = 57,
+    wait_timeout_seconds: int = 180,
+    poll_seconds: int = 5,
+    cooldown_seconds: int = 12,
+    retries: int = 1,
+    dry_run: bool = False,
+) -> None:
+    result = start_safe_start_job(
+        start=start,
+        end=end,
+        wait_timeout_seconds=wait_timeout_seconds,
+        poll_seconds=poll_seconds,
+        cooldown_seconds=cooldown_seconds,
+        retries=retries,
+        dry_run=dry_run,
+    )
+    typer.echo(result)
+
+
+@app.command("safe-start-status")
+def safe_start_status() -> None:
+    typer.echo(read_safe_start_state())
 
 
 @app.command()

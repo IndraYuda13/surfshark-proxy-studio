@@ -12,3 +12,5 @@ secrets/*
 !secrets/.gitkeep
 logs/
 .env
+
+state/
