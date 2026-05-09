@@ -86,3 +86,18 @@ Current implementation starts Surfshark nodes safely. Worker auto-coupling can b
   - After reconcile + TM guard, live TM farm stabilized at `29/29` running, `29` unique IPs, `0` warnings.
   - Surfshark live count after test: `30` up within `1-60`; node `39` is up but excluded from TM by `state/pruned_nodes.json`, leaving 29 TM workers.
 - Practical conclusion: serialized connect is now the canonical method. The remaining blocker to 60 is not startup burst anymore; it is per-profile/server auth acceptance and session stability. Next expansion should rotate failed profile countries/servers and re-run through this scheduler.
+
+## 2026-05-09 adaptive random profile rotation
+
+- Added adaptive random profile rotation for Surfshark safe-start.
+- Behavior now matches the requested operator lane:
+  - before a start attempt, the node OVPN file can be rewritten to a random Surfshark catalog profile from all countries
+  - if OpenVPN logs show `AUTH_FAILED`, the starter waits `auth_retry_seconds` (default 30s), rotates to another random profile, and retries
+  - after `max_auth_failures` (default 3), the node is marked `deferred_auth_failed` and moved to the back of the queue once
+  - after the deferred retry, persistent auth failures become final `auth_failed` and the queue continues
+  - connect attempts remain protected by the global file lock and `min_start_gap_seconds`
+- Added bounded JSONL event logging at `logs/safe-start-events.jsonl`, trimmed to 5MB / last 3000 lines.
+- Added `/safe-start/status?events=N` to include recent adaptive events for dashboards.
+- Live adaptive test on range `1-60` finished with safe-start summary approximately: `already_connected=23`, `connected=11`, `deferred_auth_failed=22`, `auth_failed=12`, `failed=14`. This means 34 total successful connect observations during the run, but several nodes later exited before TM reconcile.
+- After reconcile + TM guard, live TM was `29/29` running, `29` unique IP, `0` warnings. Live Surfshark within 1-60 was still below target 60 because many profiles continue to exit or AUTH_FAIL even after random rotation.
+- Important operational note: random rotation improves discovery but some profiles are short-lived; a future stabilizer should track successful profile per node and pin it until it degrades instead of rotating that node again.

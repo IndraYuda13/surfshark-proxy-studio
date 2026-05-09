@@ -11,6 +11,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from proxy_studio.config import load_config
 from proxy_studio.public_proxy import curl_test, load_public_proxies, static_proxy_line
 from proxy_studio.services.nodes import restart_node, rotate_node, set_node_enabled
+from proxy_studio.services.safe_start import read_recent_events as read_safe_start_events
 from proxy_studio.services.safe_start import read_state as read_safe_start_state
 from proxy_studio.services.safe_start import start_safe_start_job
 from proxy_studio.services.query import export_txt, list_proxies
@@ -199,8 +200,10 @@ def create_app(
             raise _service_error(exc, node_id) from exc
 
     @app.get("/safe-start/status")
-    def safe_start_status() -> dict:
-        return read_safe_start_state()
+    def safe_start_status(events: int = 50) -> dict:
+        state = read_safe_start_state()
+        state["recent_events"] = read_safe_start_events(limit=max(0, min(events, 300)))
+        return state
 
     @app.post("/safe-start/run")
     def safe_start_run(
@@ -212,6 +215,9 @@ def create_app(
         retries: int = 1,
         dry_run: bool = False,
         min_start_gap_seconds: int = 10,
+        auth_retry_seconds: int = 30,
+        max_auth_failures: int = 3,
+        rotate_profiles: bool = True,
     ) -> dict:
         return start_safe_start_job(
             start=start,
@@ -222,6 +228,9 @@ def create_app(
             retries=retries,
             dry_run=dry_run,
             min_start_gap_seconds=min_start_gap_seconds,
+            auth_retry_seconds=auth_retry_seconds,
+            max_auth_failures=max_auth_failures,
+            rotate_profiles=rotate_profiles,
         )
 
     @app.post("/nodes/{node_id}/disable")

@@ -117,6 +117,9 @@ def safe_start(
     retries: int = 1,
     dry_run: bool = False,
     min_start_gap_seconds: int = 10,
+    auth_retry_seconds: int = 30,
+    max_auth_failures: int = 3,
+    rotate_profiles: bool = True,
 ) -> None:
     result = start_safe_start_job(
         start=start,
@@ -127,6 +130,9 @@ def safe_start(
         retries=retries,
         dry_run=dry_run,
         min_start_gap_seconds=min_start_gap_seconds,
+        auth_retry_seconds=auth_retry_seconds,
+        max_auth_failures=max_auth_failures,
+        rotate_profiles=rotate_profiles,
     )
     typer.echo(result)
 

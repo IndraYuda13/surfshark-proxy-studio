@@ -127,6 +127,7 @@ def test_restart_docker_failure_returns_503(tmp_path, monkeypatch):
 
 def test_safe_start_endpoints(monkeypatch):
     monkeypatch.setattr("proxy_studio.api.read_safe_start_state", lambda: {"running": False, "summary": {}})
+    monkeypatch.setattr("proxy_studio.api.read_safe_start_events", lambda limit=50: [{"event": "x"}])
     calls = []
 
     def fake_start(**kwargs):
@@ -137,10 +138,10 @@ def test_safe_start_endpoints(monkeypatch):
     client = TestClient(create_app("sqlite:///:memory:"))
 
     status = client.get("/safe-start/status")
-    run = client.post("/safe-start/run?start=2&end=5&cooldown_seconds=9&min_start_gap_seconds=10&dry_run=true")
+    run = client.post("/safe-start/run?start=2&end=5&cooldown_seconds=9&min_start_gap_seconds=10&auth_retry_seconds=30&max_auth_failures=3&rotate_profiles=true&dry_run=true")
 
     assert status.status_code == 200
-    assert status.json() == {"running": False, "summary": {}}
+    assert status.json() == {"running": False, "summary": {}, "recent_events": [{"event": "x"}]}
     assert run.status_code == 200
     assert run.json()["accepted"] is True
     assert calls[0]["start"] == 2
@@ -148,6 +149,9 @@ def test_safe_start_endpoints(monkeypatch):
     assert calls[0]["cooldown_seconds"] == 9
     assert calls[0]["dry_run"] is True
     assert calls[0]["min_start_gap_seconds"] == 10
+    assert calls[0]["auth_retry_seconds"] == 30
+    assert calls[0]["max_auth_failures"] == 3
+    assert calls[0]["rotate_profiles"] is True
 
 
 def test_restart_uses_app_compose_cwd(tmp_path, monkeypatch):
