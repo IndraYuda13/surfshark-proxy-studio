@@ -12,7 +12,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from proxy_studio.services.profile_rotation import rotate_node_profile
+from proxy_studio.services.profile_rotation import apply_pinned_profile, read_pins, record_pin_failure, rotate_node_profile, save_success_pin
 
 STATE_PATH = Path("state/safe-start-status.json")
 EVENT_LOG_PATH = Path("logs/safe-start-events.jsonl")
@@ -124,8 +124,13 @@ def _record_connect_start(node_num: int, container: str) -> None:
 
 def read_state() -> dict[str, Any]:
     if STATE_PATH.exists():
-        return json.loads(STATE_PATH.read_text())
-    return asdict(SafeStartState())
+        state = json.loads(STATE_PATH.read_text())
+    else:
+        state = asdict(SafeStartState())
+    pins = read_pins()
+    state["profile_pins"] = pins
+    state["profile_pin_count"] = len(pins.get("nodes", {}))
+    return state
 
 
 def read_recent_events(limit: int = 200) -> list[dict[str, Any]]:
@@ -210,13 +215,22 @@ def wait_connected(node_num: int, container: str, timeout_seconds: int = 180, po
     return "timeout", None, last_error or "connect timeout"
 
 
-def _rotate_profile(node_num: int, exclude_ids: set[str]) -> tuple[str | None, str | None]:
+def _apply_pinned_profile(node_num: int, exclude_ids: set[str]) -> tuple[str | None, str | None, Any | None]:
+    choice = apply_pinned_profile(node_num)
+    if not choice:
+        return None, None, None
+    exclude_ids.add(choice.catalog_id)
+    log_event(event="profile_pinned_applied", node=node_num, profile=choice.catalog_id, country=choice.country_code, ovpn=choice.ovpn_path)
+    return choice.catalog_id, choice.country_code, choice
+
+
+def _rotate_profile(node_num: int, exclude_ids: set[str]) -> tuple[str | None, str | None, Any | None]:
     choice = rotate_node_profile(node_num, exclude_ids=exclude_ids)
     if not choice:
-        return None, None
+        return None, None, None
     exclude_ids.add(choice.catalog_id)
     log_event(event="profile_rotated", node=node_num, profile=choice.catalog_id, country=choice.country_code, ovpn=choice.ovpn_path)
-    return choice.catalog_id, choice.country_code
+    return choice.catalog_id, choice.country_code, choice
 
 
 def _start_one(
@@ -232,6 +246,7 @@ def _start_one(
     max_auth_failures: int,
     rotate_profiles: bool,
     used_profiles: set[str],
+    prefer_pinned_profiles: bool,
 ) -> NodeStartResult:
     started = time.time()
     if dry_run:
@@ -247,14 +262,21 @@ def _start_one(
     last_status = "failed"
     last_profile: str | None = None
     last_country: str | None = None
+    last_choice = None
     attempt = 0
     max_attempts = max(retries + 1, max_auth_failures)
     while attempt < max_attempts:
         attempt += 1
         if rotate_profiles:
-            profile, country = _rotate_profile(node_num, used_profiles)
+            if attempt == 1 and prefer_pinned_profiles:
+                profile, country, choice = _apply_pinned_profile(node_num, used_profiles)
+                if not profile:
+                    profile, country, choice = _rotate_profile(node_num, used_profiles)
+            else:
+                profile, country, choice = _rotate_profile(node_num, used_profiles)
             last_profile = profile or last_profile
             last_country = country or last_country
+            last_choice = choice or last_choice
         _respect_min_start_gap(min_start_gap_seconds)
         log_event(event="node_start", node=node_num, container=container, attempt=attempt, profile=last_profile, country=last_country)
         p = _run(["docker", "start", container], timeout=60)
@@ -265,12 +287,15 @@ def _start_one(
         else:
             last_status, ip, err = wait_connected(node_num, container, wait_timeout_seconds, poll_seconds)
             if last_status == "connected":
-                log_event(event="node_connected", node=node_num, container=container, ip=ip, attempt=attempt, profile=last_profile, country=last_country)
+                if last_choice is not None:
+                    save_success_pin(node_num, last_choice, ip=ip)
+                log_event(event="node_connected", node=node_num, container=container, ip=ip, attempt=attempt, profile=last_profile, country=last_country, pinned=last_choice is not None)
                 return NodeStartResult(node_num=node_num, container=container, status="connected", ip=ip, attempts=attempt, elapsed_seconds=round(time.time() - started, 2), auth_failures=auth_failures, profile_id=last_profile, country_code=last_country)
             last_error = err
         if last_status == "auth_failed":
             auth_failures += 1
             log_event(event="auth_failed", node=node_num, container=container, attempt=attempt, auth_failures=auth_failures, profile=last_profile, country=last_country)
+            record_pin_failure(node_num)
             _run(["docker", "stop", "--time", "8", container], timeout=30)
             if auth_failures >= max_auth_failures:
                 break
@@ -309,6 +334,7 @@ def _run_safe_start(
     auth_retry_seconds: int,
     max_auth_failures: int,
     rotate_profiles: bool,
+    prefer_pinned_profiles: bool,
 ) -> None:
     state = SafeStartState(running=True, started_at=time.time(), target_start=start, target_end=end, summary={"already_connected": 0, "connected": 0, "deferred_auth_failed": 0, "auth_failed": 0, "failed": 0, "dry_run": 0})
     try:
@@ -322,7 +348,7 @@ def _run_safe_start(
             node_num, container, deferred_once = queue.popleft()
             state.current_container = container
             _write_state(state)
-            result = _start_one(node_num, container, wait_timeout_seconds=wait_timeout_seconds, poll_seconds=poll_seconds, retries=retries, dry_run=dry_run, min_start_gap_seconds=min_start_gap_seconds, auth_retry_seconds=auth_retry_seconds, max_auth_failures=max_auth_failures, rotate_profiles=rotate_profiles, used_profiles=used_profiles)
+            result = _start_one(node_num, container, wait_timeout_seconds=wait_timeout_seconds, poll_seconds=poll_seconds, retries=retries, dry_run=dry_run, min_start_gap_seconds=min_start_gap_seconds, auth_retry_seconds=auth_retry_seconds, max_auth_failures=max_auth_failures, rotate_profiles=rotate_profiles, used_profiles=used_profiles, prefer_pinned_profiles=prefer_pinned_profiles)
             if result.status == "auth_failed" and not deferred_once:
                 result.status = "deferred_auth_failed"
                 result.deferred = True
@@ -357,6 +383,7 @@ def start_safe_start_job(
     auth_retry_seconds: int = 30,
     max_auth_failures: int = 3,
     rotate_profiles: bool = True,
+    prefer_pinned_profiles: bool = True,
 ) -> dict[str, Any]:
     global _RUNNING_THREAD
     with _LOCK:
@@ -365,7 +392,7 @@ def start_safe_start_job(
 
         def locked_runner() -> None:
             with connect_lock():
-                _run_safe_start(start=start, end=end, wait_timeout_seconds=wait_timeout_seconds, poll_seconds=poll_seconds, cooldown_seconds=cooldown_seconds, retries=retries, dry_run=dry_run, min_start_gap_seconds=min_start_gap_seconds, auth_retry_seconds=auth_retry_seconds, max_auth_failures=max_auth_failures, rotate_profiles=rotate_profiles)
+                _run_safe_start(start=start, end=end, wait_timeout_seconds=wait_timeout_seconds, poll_seconds=poll_seconds, cooldown_seconds=cooldown_seconds, retries=retries, dry_run=dry_run, min_start_gap_seconds=min_start_gap_seconds, auth_retry_seconds=auth_retry_seconds, max_auth_failures=max_auth_failures, rotate_profiles=rotate_profiles, prefer_pinned_profiles=prefer_pinned_profiles)
 
         _RUNNING_THREAD = threading.Thread(target=locked_runner, daemon=True)
         _RUNNING_THREAD.start()

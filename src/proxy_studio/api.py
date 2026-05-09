@@ -218,6 +218,7 @@ def create_app(
         auth_retry_seconds: int = 30,
         max_auth_failures: int = 3,
         rotate_profiles: bool = True,
+        prefer_pinned_profiles: bool = True,
     ) -> dict:
         return start_safe_start_job(
             start=start,
@@ -231,6 +232,7 @@ def create_app(
             auth_retry_seconds=auth_retry_seconds,
             max_auth_failures=max_auth_failures,
             rotate_profiles=rotate_profiles,
+            prefer_pinned_profiles=prefer_pinned_profiles,
         )
 
     @app.post("/nodes/{node_id}/disable")

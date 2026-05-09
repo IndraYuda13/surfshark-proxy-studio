@@ -1,0 +1,12 @@
+[Unit]
+Description=Run adaptive TM Surfshark proxy pool stabilizer every 30 minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=30min
+AccuracySec=1min
+Persistent=true
+Unit=tm-pool-stabilizer.service
+
+[Install]
+WantedBy=timers.target

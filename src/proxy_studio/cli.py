@@ -120,6 +120,7 @@ def safe_start(
     auth_retry_seconds: int = 30,
     max_auth_failures: int = 3,
     rotate_profiles: bool = True,
+    prefer_pinned_profiles: bool = True,
 ) -> None:
     result = start_safe_start_job(
         start=start,
@@ -133,6 +134,7 @@ def safe_start(
         auth_retry_seconds=auth_retry_seconds,
         max_auth_failures=max_auth_failures,
         rotate_profiles=rotate_profiles,
+        prefer_pinned_profiles=prefer_pinned_profiles,
     )
     typer.echo(result)
 

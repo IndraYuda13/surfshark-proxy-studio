@@ -1,0 +1,10 @@
+[Unit]
+Description=Adaptive TM Surfshark proxy pool stabilizer
+Wants=docker.service proxy-studio.service
+After=docker.service proxy-studio.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/.openclaw/workspace/projects/surfshark-proxy-studio
+ExecStart=/root/.openclaw/workspace/projects/surfshark-proxy-studio/.venv/bin/python scripts/stabilize_tm_proxy_pool.py --start 1 --end 60 --cycles 1 --wait-timeout-seconds 120 --auth-retry-seconds 30 --max-auth-failures 3
+Nice=5

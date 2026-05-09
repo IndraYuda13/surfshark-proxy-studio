@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import random
 import re
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
@@ -11,6 +11,7 @@ import yaml
 
 ROOT = Path(".")
 CATALOG_PATH = Path("configs/surfshark-locations.json")
+PIN_PATH = Path("state/surfshark-profile-pins.json")
 CONFIG_GLOBS = ("configs/nodes*.yaml", "configs/nodes*.yml")
 TEMPLATE_CANDIDATES = (
     Path("configs/surfshark/node-10.ovpn"),
@@ -38,6 +39,74 @@ def load_catalog(root: Path = ROOT) -> list[dict[str, Any]]:
     data = json.loads(path.read_text())
     profiles = data.get("profiles", []) if isinstance(data, dict) else []
     return [p for p in profiles if p.get("remote") and p.get("id")]
+
+
+def catalog_by_id(root: Path = ROOT) -> dict[str, dict[str, Any]]:
+    return {str(p.get("id")): p for p in load_catalog(root)}
+
+
+def read_pins(root: Path = ROOT) -> dict[str, Any]:
+    path = root / PIN_PATH
+    if not path.exists():
+        return {"version": 1, "nodes": {}}
+    try:
+        data = json.loads(path.read_text())
+        if isinstance(data, dict):
+            data.setdefault("version", 1)
+            data.setdefault("nodes", {})
+            return data
+    except Exception:
+        pass
+    return {"version": 1, "nodes": {}}
+
+
+def write_pins(data: dict[str, Any], root: Path = ROOT) -> None:
+    path = root / PIN_PATH
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+
+
+def get_pinned_profile(node_num: int, root: Path = ROOT) -> dict[str, Any] | None:
+    pins = read_pins(root).get("nodes", {})
+    row = pins.get(str(node_num))
+    if not isinstance(row, dict):
+        return None
+    profile_id = row.get("catalog_id")
+    if not profile_id:
+        return None
+    profile = catalog_by_id(root).get(str(profile_id))
+    return profile
+
+
+def save_success_pin(node_num: int, choice: ProfileChoice, *, ip: str | None = None, root: Path = ROOT) -> None:
+    pins = read_pins(root)
+    nodes = pins.setdefault("nodes", {})
+    prev = nodes.get(str(node_num), {}) if isinstance(nodes.get(str(node_num)), dict) else {}
+    successes = int(prev.get("successes") or 0) + 1
+    nodes[str(node_num)] = {
+        **prev,
+        "node": node_num,
+        "catalog_id": choice.catalog_id,
+        "country_code": choice.country_code,
+        "city_code": choice.city_code,
+        "remote": choice.remote,
+        "ovpn_path": choice.ovpn_path,
+        "last_ip": ip,
+        "last_success_at": __import__("time").strftime("%Y-%m-%d %H:%M:%S"),
+        "successes": successes,
+        "consecutive_failures": 0,
+    }
+    write_pins(pins, root)
+
+
+def record_pin_failure(node_num: int, *, root: Path = ROOT) -> None:
+    pins = read_pins(root)
+    nodes = pins.setdefault("nodes", {})
+    prev = nodes.get(str(node_num), {}) if isinstance(nodes.get(str(node_num)), dict) else {"node": node_num}
+    prev["consecutive_failures"] = int(prev.get("consecutive_failures") or 0) + 1
+    prev["last_failure_at"] = __import__("time").strftime("%Y-%m-%d %H:%M:%S")
+    nodes[str(node_num)] = prev
+    write_pins(pins, root)
 
 
 def node_ovpn_path(node_num: int, root: Path = ROOT) -> Path | None:
@@ -79,6 +148,22 @@ def render_ovpn(template: str, remote: str) -> str:
     return remote + "\n" + template
 
 
+def apply_profile(node_num: int, profile: dict[str, Any], *, root: Path = ROOT) -> ProfileChoice | None:
+    path = node_ovpn_path(node_num, root=root)
+    if path is None:
+        return None
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rendered = render_ovpn(template_text(root), str(profile["remote"]))
+    path.write_text(rendered)
+    return ProfileChoice(
+        catalog_id=str(profile.get("id")),
+        country_code=profile.get("country_code"),
+        city_code=profile.get("city_code"),
+        remote=str(profile.get("remote")),
+        ovpn_path=str(path),
+    )
+
+
 def choose_profile(*, exclude_ids: set[str] | None = None, root: Path = ROOT, rng: random.Random | None = None) -> dict[str, Any] | None:
     rng = rng or random.Random()
     exclude_ids = exclude_ids or set()
@@ -98,16 +183,13 @@ def rotate_node_profile(
     rng: random.Random | None = None,
 ) -> ProfileChoice | None:
     profile = choose_profile(exclude_ids=exclude_ids, root=root, rng=rng)
-    path = node_ovpn_path(node_num, root=root)
-    if profile is None or path is None:
+    if profile is None:
         return None
-    path.parent.mkdir(parents=True, exist_ok=True)
-    rendered = render_ovpn(template_text(root), str(profile["remote"]))
-    path.write_text(rendered)
-    return ProfileChoice(
-        catalog_id=str(profile.get("id")),
-        country_code=profile.get("country_code"),
-        city_code=profile.get("city_code"),
-        remote=str(profile.get("remote")),
-        ovpn_path=str(path),
-    )
+    return apply_profile(node_num, profile, root=root)
+
+
+def apply_pinned_profile(node_num: int, *, root: Path = ROOT) -> ProfileChoice | None:
+    profile = get_pinned_profile(node_num, root=root)
+    if not profile:
+        return None
+    return apply_profile(node_num, profile, root=root)
