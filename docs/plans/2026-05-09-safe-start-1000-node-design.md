@@ -59,3 +59,12 @@ Implemented in:
 - Dashboard `/studio`
 
 Current implementation starts Surfshark nodes safely. Worker auto-coupling can be added next so each healthy Surfshark node automatically starts its matching TraffMonetizer worker.
+
+## 2026-05-09 TM expansion batch 43-57
+
+- Generated `configs/nodes.tm-extra-43-57.yaml` from Surfshark catalog with diverse country profiles for TraffMonetizer expansion.
+- Created corresponding OVPN profile files under `configs/surfshark/tm-node-043-*` through `tm-node-057-*`.
+- Started nodes 43-57 sequentially using the existing safe Docker starter lane, not a blast start.
+- Live result: only nodes `44`, `47`, `48`, and `51` reached usable proxy state. Most other new nodes exited with code `1`, matching the same Surfshark/OpenVPN auth/session failure pattern observed on existing failed nodes.
+- After TM reconcile + guard, TM farm reached `27/27` running, `27/27` connected, `0` warnings, and `27` unique egress IPs.
+- Operational lesson: adding compose entries alone does not increase usable pool. The hard bottleneck is Surfshark/OpenVPN accepting and sustaining additional simultaneous sessions.
