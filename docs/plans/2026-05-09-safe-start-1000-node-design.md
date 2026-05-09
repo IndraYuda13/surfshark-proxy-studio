@@ -101,3 +101,12 @@ Current implementation starts Surfshark nodes safely. Worker auto-coupling can b
 - Live adaptive test on range `1-60` finished with safe-start summary approximately: `already_connected=23`, `connected=11`, `deferred_auth_failed=22`, `auth_failed=12`, `failed=14`. This means 34 total successful connect observations during the run, but several nodes later exited before TM reconcile.
 - After reconcile + TM guard, live TM was `29/29` running, `29` unique IP, `0` warnings. Live Surfshark within 1-60 was still below target 60 because many profiles continue to exit or AUTH_FAIL even after random rotation.
 - Important operational note: random rotation improves discovery but some profiles are short-lived; a future stabilizer should track successful profile per node and pin it until it degrades instead of rotating that node again.
+
+## 2026-05-10 pinned-profile stabilizer result
+
+- Added successful-profile pin storage in `state/surfshark-profile-pins.json` and a TM pool stabilizer script/timer.
+- Stabilizer behavior: prefer pinned known-good profile per node first, then random-rotate all countries on failure, keep global single-flight lock, retry `AUTH_FAILED` with 30s delay, defer after 3 auth failures, then continue queue.
+- Added `deploy/tm-pool-stabilizer.service` and `.timer`, installed live with a 30-minute cadence.
+- Live 1-60 stabilizer cycle completed with safe-start summary: `already_connected=28`, `connected=8`, `deferred_auth_failed=28`, `auth_failed=20`, `failed=4`.
+- Post-reconcile live result: Surfshark up in 1-60 was 28, TM was `27/27` connected with 0 warnings and 27 unique IPs. This showed the stabilizer can discover additional temporary successes but many nodes still drop before/after reconcile.
+- Next improvement should separate "connect success" from "sustained stability": run shorter repeated cycles, pin only profiles that survive a hold window, and possibly blacklist profiles/nodes that repeatedly auth-fail or exit quickly.
