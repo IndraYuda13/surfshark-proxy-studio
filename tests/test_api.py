@@ -137,7 +137,7 @@ def test_safe_start_endpoints(monkeypatch):
     client = TestClient(create_app("sqlite:///:memory:"))
 
     status = client.get("/safe-start/status")
-    run = client.post("/safe-start/run?start=2&end=5&cooldown_seconds=9&dry_run=true")
+    run = client.post("/safe-start/run?start=2&end=5&cooldown_seconds=9&min_start_gap_seconds=10&dry_run=true")
 
     assert status.status_code == 200
     assert status.json() == {"running": False, "summary": {}}
@@ -147,6 +147,7 @@ def test_safe_start_endpoints(monkeypatch):
     assert calls[0]["end"] == 5
     assert calls[0]["cooldown_seconds"] == 9
     assert calls[0]["dry_run"] is True
+    assert calls[0]["min_start_gap_seconds"] == 10
 
 
 def test_restart_uses_app_compose_cwd(tmp_path, monkeypatch):

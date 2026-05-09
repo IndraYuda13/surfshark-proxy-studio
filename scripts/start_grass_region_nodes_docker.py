@@ -7,16 +7,20 @@ This helper bypasses compose for generated Grass nodes while preserving node 01.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import subprocess
 import time
 import urllib.request
+from contextlib import contextmanager
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 LOG_PATH = ROOT / "logs" / "grass-region-node-start.jsonl"
+LOCK_PATH = ROOT / "state" / "surfshark-connect.lock"
+CLOCK_PATH = ROOT / "state" / "surfshark-connect-clock.json"
 IMAGE = "surfshark-proxy-studio_surfshark-node-17:latest"
 PROJECT = "surfshark-proxy-studio"
 
@@ -37,6 +41,35 @@ def log_event(**event) -> None:
         handle.write(line + "\n")
 
 
+@contextmanager
+def connect_lock():
+    LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with LOCK_PATH.open("a+") as lock_file:
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+
+def respect_min_start_gap(seconds: int) -> None:
+    if seconds <= 0 or not CLOCK_PATH.exists():
+        return
+    try:
+        clock = json.loads(CLOCK_PATH.read_text())
+        last = float(clock.get("last_started_at") or 0)
+    except Exception:
+        return
+    wait_left = seconds - (time.time() - last)
+    if wait_left > 0:
+        time.sleep(wait_left)
+
+
+def record_connect_start(node_id: str) -> None:
+    CLOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    CLOCK_PATH.write_text(json.dumps({"last_started_at": time.time(), "last_container": f"{PROJECT}_{node_id}_1", "last_node": int(str(node_id).rsplit("-", 1)[-1])}, indent=2) + "\n")
+
+
 def curl_ip(port: int, timeout: int = 12) -> str | None:
     proxy = urllib.request.ProxyHandler({"http": f"http://127.0.0.1:{port}", "https": f"http://127.0.0.1:{port}"})
     opener = urllib.request.build_opener(proxy)
@@ -46,7 +79,7 @@ def curl_ip(port: int, timeout: int = 12) -> str | None:
         return None
 
 
-def start_node(node: dict, wait: int) -> bool:
+def start_node(node: dict, wait: int, min_start_gap: int) -> bool:
     node_id = node["id"]
     num = int(str(node_id).rsplit("-", 1)[-1])
     name = f"{PROJECT}_{node_id}_1"
@@ -82,7 +115,10 @@ def start_node(node: dict, wait: int) -> bool:
         "--label", f"com.docker.compose.service={node_id}",
         IMAGE,
     ]
-    proc = run(cmd, timeout=120)
+    with connect_lock():
+        respect_min_start_gap(min_start_gap)
+        proc = run(cmd, timeout=120)
+        record_connect_start(node_id)
     if proc.returncode != 0:
         log_event(event="docker_run_error", node_id=node_id, port=http_port, stderr=proc.stderr[-800:])
         return False
@@ -108,6 +144,7 @@ def main() -> int:
     parser.add_argument("--end", type=int, default=57)
     parser.add_argument("--delay", type=int, default=15)
     parser.add_argument("--wait", type=int, default=70)
+    parser.add_argument("--min-start-gap", type=int, default=10)
     args = parser.parse_args()
     cfg = yaml.safe_load((ROOT / args.nodes).read_text(encoding="utf-8"))
     nodes = []
@@ -117,7 +154,7 @@ def main() -> int:
             nodes.append(node)
     ok = failed = 0
     for node in nodes:
-        if start_node(node, args.wait): ok += 1
+        if start_node(node, args.wait, args.min_start_gap): ok += 1
         else: failed += 1
         time.sleep(args.delay)
     log_event(event="summary", total=len(nodes), ok=ok, failed=failed)

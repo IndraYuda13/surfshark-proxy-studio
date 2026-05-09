@@ -62,9 +62,27 @@ Current implementation starts Surfshark nodes safely. Worker auto-coupling can b
 
 ## 2026-05-09 TM expansion batch 43-57
 
-- Generated `configs/nodes.tm-extra-43-57.yaml` from Surfshark catalog with diverse country profiles for TraffMonetizer expansion.
+- Generated `configs/nodes.tm-extra-43-60.yaml` from Surfshark catalog with diverse country profiles for TraffMonetizer expansion.
 - Created corresponding OVPN profile files under `configs/surfshark/tm-node-043-*` through `tm-node-057-*`.
 - Started nodes 43-57 sequentially using the existing safe Docker starter lane, not a blast start.
 - Live result: only nodes `44`, `47`, `48`, and `51` reached usable proxy state. Most other new nodes exited with code `1`, matching the same Surfshark/OpenVPN auth/session failure pattern observed on existing failed nodes.
 - After TM reconcile + guard, TM farm reached `27/27` running, `27/27` connected, `0` warnings, and `27` unique egress IPs.
 - Operational lesson: adding compose entries alone does not increase usable pool. The hard bottleneck is Surfshark/OpenVPN accepting and sustaining additional simultaneous sessions.
+
+## 2026-05-09 global single-flight scheduler patch + 1-60 live test
+
+- Patched Proxy Studio safe-start into a true global single-flight Surfshark/OpenVPN connector:
+  - `state/surfshark-connect.lock` file lock serializes API, CLI, and raw Docker helper starts.
+  - `state/surfshark-connect-clock.json` records last connect start.
+  - `min_start_gap_seconds` defaults to 10 seconds and prevents more than one VPN connect phase per 10 seconds.
+  - Already-connected nodes are detected and skipped without restart, so full-range recovery does not churn healthy nodes.
+  - `/safe-start/run` and `proxy-studio safe-start` accept `min_start_gap_seconds`.
+  - `/nodes/{node_id}/restart` now uses stop + locked start instead of `docker-compose restart`, preventing UI/API restart bursts.
+  - Raw Docker region/TM expansion starter also respects the same lock/clock.
+- Generated TM expansion node definitions through node 60 and local OVPN profiles for 58-60.
+- Live test target range `1-60`:
+  - safe-start processed 60 targets with summary `already_connected=29`, `connected=6`, `failed=25`.
+  - This proves single-flight improves recovery, but does not eliminate real Surfshark server/account-side `AUTH_FAILED` exits.
+  - After reconcile + TM guard, live TM farm stabilized at `29/29` running, `29` unique IPs, `0` warnings.
+  - Surfshark live count after test: `30` up within `1-60`; node `39` is up but excluded from TM by `state/pruned_nodes.json`, leaving 29 TM workers.
+- Practical conclusion: serialized connect is now the canonical method. The remaining blocker to 60 is not startup burst anymore; it is per-profile/server auth acceptance and session stability. Next expansion should rotate failed profile countries/servers and re-run through this scheduler.

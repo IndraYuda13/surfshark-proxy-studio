@@ -51,7 +51,11 @@ def test_restart_uses_explicit_cwd_and_timeout(tmp_path, monkeypatch):
     assert result == {"node_id": "n1", "status": "restart_requested"}
     assert calls == [
         (
-            (["docker-compose", "restart", "n1"],),
+            (["docker-compose", "stop", "-t", "8", "n1"],),
+            {"cwd": tmp_path, "timeout": 60, "check": False},
+        ),
+        (
+            (["docker-compose", "start", "n1"],),
             {"cwd": tmp_path, "timeout": 60, "check": True},
-        )
+        ),
     ]

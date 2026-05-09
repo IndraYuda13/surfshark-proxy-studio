@@ -1,15 +1,19 @@
 from __future__ import annotations
 
+import fcntl
 import json
 import re
 import subprocess
 import threading
 import time
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
 STATE_PATH = Path("state/safe-start-status.json")
+FILE_LOCK_PATH = Path("state/surfshark-connect.lock")
+CONNECT_CLOCK_PATH = Path("state/surfshark-connect-clock.json")
 _NODE_RE = re.compile(r"surfshark-proxy-studio_surfshark-node-(0*\d+)_1$")
 _LOCK = threading.Lock()
 _RUNNING_THREAD: threading.Thread | None = None
@@ -39,8 +43,9 @@ class SafeStartState:
     results: list[dict[str, Any]] = field(default_factory=list)
     last_error: str | None = None
     design_note: str = (
-        "Sequential starter: start one Surfshark container, wait until its local proxy returns an IP, "
-        "then wait a cooldown before starting the next node. This avoids OpenVPN/Surfshark auth bursts."
+        "Global single-flight starter: only one Surfshark/OpenVPN container is allowed to enter the connect phase at a time. "
+        "The worker waits for proxy IP or failure, records the start clock, then cooldowns before the next node. "
+        "This avoids Surfshark/OpenVPN auth bursts and also coordinates API/CLI callers through a file lock."
     )
 
 
@@ -51,6 +56,45 @@ def _run(cmd: list[str], timeout: int = 30) -> subprocess.CompletedProcess[str]:
 def _write_state(state: SafeStartState) -> None:
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
     STATE_PATH.write_text(json.dumps(asdict(state), indent=2) + "\n")
+
+
+@contextmanager
+def connect_lock():
+    FILE_LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with FILE_LOCK_PATH.open("a+") as lock_file:
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+
+def _read_connect_clock() -> dict[str, Any]:
+    if not CONNECT_CLOCK_PATH.exists():
+        return {}
+    try:
+        return json.loads(CONNECT_CLOCK_PATH.read_text())
+    except Exception:
+        return {}
+
+
+def _write_connect_clock(data: dict[str, Any]) -> None:
+    CONNECT_CLOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    CONNECT_CLOCK_PATH.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+
+
+def _respect_min_start_gap(min_start_gap_seconds: int) -> None:
+    if min_start_gap_seconds <= 0:
+        return
+    clock = _read_connect_clock()
+    last_started_at = float(clock.get("last_started_at") or 0)
+    wait_left = min_start_gap_seconds - (time.time() - last_started_at)
+    if wait_left > 0:
+        time.sleep(wait_left)
+
+
+def _record_connect_start(node_num: int, container: str) -> None:
+    _write_connect_clock({"last_started_at": time.time(), "last_node": node_num, "last_container": container})
 
 
 def read_state() -> dict[str, Any]:
@@ -69,7 +113,7 @@ def _docker_names(all_containers: bool = True) -> list[str]:
     return [x.strip() for x in p.stdout.splitlines() if x.strip()]
 
 
-def discover_node_containers(start: int = 1, end: int = 57) -> list[tuple[int, str]]:
+def discover_node_containers(start: int = 1, end: int = 60) -> list[tuple[int, str]]:
     rows: list[tuple[int, str]] = []
     for name in _docker_names(all_containers=True):
         m = _NODE_RE.match(name)
@@ -125,13 +169,28 @@ def _start_one(
     poll_seconds: int,
     retries: int,
     dry_run: bool,
+    min_start_gap_seconds: int,
 ) -> NodeStartResult:
     started = time.time()
     if dry_run:
         return NodeStartResult(node_num=node_num, container=container, status="dry_run")
+    state = _inspect_state(container)
+    if state and state.get("Running") and not state.get("Restarting"):
+        existing_ip = _proxy_ip(node_num, timeout=5)
+        if existing_ip:
+            return NodeStartResult(
+                node_num=node_num,
+                container=container,
+                status="already_connected",
+                ip=existing_ip,
+                attempts=0,
+                elapsed_seconds=round(time.time() - started, 2),
+            )
     last_error: str | None = None
     for attempt in range(1, retries + 2):
+        _respect_min_start_gap(min_start_gap_seconds)
         p = _run(["docker", "start", container], timeout=60)
+        _record_connect_start(node_num, container)
         if p.returncode != 0:
             last_error = (p.stderr or p.stdout).strip()[-500:]
             status = "start_failed"
@@ -169,13 +228,14 @@ def _run_safe_start(
     cooldown_seconds: int,
     retries: int,
     dry_run: bool,
+    min_start_gap_seconds: int,
 ) -> None:
     state = SafeStartState(
         running=True,
         started_at=time.time(),
         target_start=start,
         target_end=end,
-        summary={"connected": 0, "failed": 0, "dry_run": 0},
+        summary={"already_connected": 0, "connected": 0, "failed": 0, "dry_run": 0},
     )
     try:
         nodes = discover_node_containers(start, end)
@@ -191,6 +251,7 @@ def _run_safe_start(
                 poll_seconds=poll_seconds,
                 retries=retries,
                 dry_run=dry_run,
+                min_start_gap_seconds=min_start_gap_seconds,
             )
             row = asdict(result)
             state.results.append(row)
@@ -221,23 +282,25 @@ def start_safe_start_job(
     cooldown_seconds: int = 12,
     retries: int = 1,
     dry_run: bool = False,
+    min_start_gap_seconds: int = 10,
 ) -> dict[str, Any]:
     global _RUNNING_THREAD
     with _LOCK:
         if _RUNNING_THREAD is not None and _RUNNING_THREAD.is_alive():
             return {"accepted": False, "reason": "safe-start already running", "state": read_state()}
-        _RUNNING_THREAD = threading.Thread(
-            target=_run_safe_start,
-            kwargs={
-                "start": start,
-                "end": end,
-                "wait_timeout_seconds": wait_timeout_seconds,
-                "poll_seconds": poll_seconds,
-                "cooldown_seconds": cooldown_seconds,
-                "retries": retries,
-                "dry_run": dry_run,
-            },
-            daemon=True,
-        )
+        def locked_runner() -> None:
+            with connect_lock():
+                _run_safe_start(
+                    start=start,
+                    end=end,
+                    wait_timeout_seconds=wait_timeout_seconds,
+                    poll_seconds=poll_seconds,
+                    cooldown_seconds=cooldown_seconds,
+                    retries=retries,
+                    dry_run=dry_run,
+                    min_start_gap_seconds=min_start_gap_seconds,
+                )
+
+        _RUNNING_THREAD = threading.Thread(target=locked_runner, daemon=True)
         _RUNNING_THREAD.start()
     return {"accepted": True, "state": read_state()}

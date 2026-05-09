@@ -211,6 +211,7 @@ def create_app(
         cooldown_seconds: int = 12,
         retries: int = 1,
         dry_run: bool = False,
+        min_start_gap_seconds: int = 10,
     ) -> dict:
         return start_safe_start_job(
             start=start,
@@ -220,6 +221,7 @@ def create_app(
             cooldown_seconds=cooldown_seconds,
             retries=retries,
             dry_run=dry_run,
+            min_start_gap_seconds=min_start_gap_seconds,
         )
 
     @app.post("/nodes/{node_id}/disable")

@@ -197,3 +197,42 @@ nodes:
   country_code: BR
   city_code: sao
   purpose: tm-expansion
+- id: surfshark-node-058
+  provider: surfshark
+  http_proxy_port: 31058
+  socks_proxy_port: 32058
+  ovpn_profile: configs/surfshark/tm-node-058-bs-nas-udp.ovpn
+  rotation_mode: reconnect_profile
+  rotation_range: country
+  rotation_interval_seconds: 300
+  enabled: true
+  catalog_id: bs-nas-udp
+  country_code: BS
+  city_code: nas
+  purpose: tm-expansion
+- id: surfshark-node-059
+  provider: surfshark
+  http_proxy_port: 31059
+  socks_proxy_port: 32059
+  ovpn_profile: configs/surfshark/tm-node-059-bt-pbh-udp.ovpn
+  rotation_mode: reconnect_profile
+  rotation_range: country
+  rotation_interval_seconds: 300
+  enabled: true
+  catalog_id: bt-pbh-udp
+  country_code: BT
+  city_code: pbh
+  purpose: tm-expansion
+- id: surfshark-node-060
+  provider: surfshark
+  http_proxy_port: 31060
+  socks_proxy_port: 32060
+  ovpn_profile: configs/surfshark/tm-node-060-bz-blp-udp.ovpn
+  rotation_mode: reconnect_profile
+  rotation_range: country
+  rotation_interval_seconds: 300
+  enabled: true
+  catalog_id: bz-blp-udp
+  country_code: BZ
+  city_code: blp
+  purpose: tm-expansion
