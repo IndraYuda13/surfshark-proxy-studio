@@ -1,0 +1,25 @@
+{
+  "accounts": [
+    {
+      "email": "lvtsundere@gmail.com",
+      "password": "Yuda&4321",
+      "active": true
+    }
+  ],
+  "proxy": {
+    "enabled": true,
+    "url": "http://127.0.0.1:31001",
+    "health_check_url": "https://api.ipify.org"
+  },
+  "turnstile": {
+    "solver_url": "http://127.0.0.1:5072",
+    "sitekey": "0x4AAAAAABqiRMe3mbyG5xKO",
+    "timeout_seconds": 30
+  },
+  "app": {
+    "base_url": "https://luckywatch.pro",
+    "signin_url": "https://luckywatch.pro/signin",
+    "watch_url": "https://luckywatch.pro/watch",
+    "headless": true
+  }
+}
