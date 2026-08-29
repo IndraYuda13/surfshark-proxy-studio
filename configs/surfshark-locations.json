@@ -1,2030 +1,3058 @@
 {
+  "clusters_url": "https://api.surfshark.com/v1/server/clusters",
   "countries": [
     {
-      "country": "AD",
+      "country": "Andorra",
       "country_code": "AD",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "AE",
+      "country": "United Arab Emirates",
       "country_code": "AE",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "AL",
+      "country": "Albania",
       "country_code": "AL",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "AM",
+      "country": "Armenia",
       "country_code": "AM",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "AR",
+      "country": "Argentina",
       "country_code": "AR",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "AT",
+      "country": "Austria",
       "country_code": "AT",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
       "country": "Australia",
       "country_code": "AU",
       "enabled_default": false,
-      "profile_count": 5
+      "physical_count": 5,
+      "profile_count": 5,
+      "virtual_count": 0
     },
     {
-      "country": "AZ",
+      "country": "Azerbaijan",
       "country_code": "AZ",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "BA",
+      "country": "Bosnia and Herzegovina",
       "country_code": "BA",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "BD",
+      "country": "Bangladesh",
       "country_code": "BD",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "BE",
+      "country": "Belgium",
       "country_code": "BE",
       "enabled_default": false,
-      "profile_count": 2
+      "physical_count": 2,
+      "profile_count": 2,
+      "virtual_count": 0
     },
     {
-      "country": "BG",
+      "country": "Bulgaria",
       "country_code": "BG",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "BN",
+      "country": "Brunei",
       "country_code": "BN",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "BO",
+      "country": "Bolivia",
       "country_code": "BO",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
       "country": "Brazil",
       "country_code": "BR",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "BS",
+      "country": "Bahamas",
       "country_code": "BS",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "BT",
+      "country": "Bhutan",
       "country_code": "BT",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "BZ",
+      "country": "Belize",
       "country_code": "BZ",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
       "country": "Canada",
       "country_code": "CA",
       "enabled_default": false,
-      "profile_count": 3
+      "physical_count": 3,
+      "profile_count": 3,
+      "virtual_count": 0
     },
     {
-      "country": "CH",
+      "country": "Switzerland",
       "country_code": "CH",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "CL",
+      "country": "Chile",
       "country_code": "CL",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "CO",
+      "country": "Colombia",
       "country_code": "CO",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "CR",
+      "country": "Costa Rica",
       "country_code": "CR",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "CY",
+      "country": "Cyprus",
       "country_code": "CY",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "CZ",
+      "country": "Czech Republic",
       "country_code": "CZ",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
       "country": "Germany",
       "country_code": "DE",
       "enabled_default": false,
-      "profile_count": 2
+      "physical_count": 2,
+      "profile_count": 2,
+      "virtual_count": 0
     },
     {
-      "country": "DK",
+      "country": "Denmark",
       "country_code": "DK",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "DZ",
+      "country": "Algeria",
       "country_code": "DZ",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "EC",
+      "country": "Ecuador",
       "country_code": "EC",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "EE",
+      "country": "Estonia",
       "country_code": "EE",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "EG",
+      "country": "Egypt",
       "country_code": "EG",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
       "country": "Spain",
       "country_code": "ES",
       "enabled_default": false,
-      "profile_count": 3
+      "physical_count": 3,
+      "profile_count": 3,
+      "virtual_count": 0
     },
     {
-      "country": "FI",
+      "country": "Finland",
       "country_code": "FI",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
       "country": "France",
       "country_code": "FR",
       "enabled_default": false,
-      "profile_count": 3
+      "physical_count": 3,
+      "profile_count": 3,
+      "virtual_count": 0
     },
     {
-      "country": "GE",
+      "country": "Georgia",
       "country_code": "GE",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "GH",
+      "country": "Ghana",
       "country_code": "GH",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "GL",
+      "country": "Greenland",
       "country_code": "GL",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "GR",
+      "country": "Greece",
       "country_code": "GR",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
       "country": "Hong Kong",
       "country_code": "HK",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "HR",
+      "country": "Croatia",
       "country_code": "HR",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "HU",
+      "country": "Hungary",
       "country_code": "HU",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
       "country": "Indonesia",
       "country_code": "ID",
       "enabled_default": true,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "IE",
+      "country": "Ireland",
       "country_code": "IE",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "IL",
+      "country": "Israel",
       "country_code": "IL",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "IM",
+      "country": "Isle of Man",
       "country_code": "IM",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
       "country": "India",
       "country_code": "IN",
       "enabled_default": false,
-      "profile_count": 2
+      "physical_count": 0,
+      "profile_count": 2,
+      "virtual_count": 2
     },
     {
-      "country": "IS",
+      "country": "Iceland",
       "country_code": "IS",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
       "country": "Italy",
       "country_code": "IT",
       "enabled_default": false,
-      "profile_count": 2
+      "physical_count": 2,
+      "profile_count": 2,
+      "virtual_count": 0
     },
     {
       "country": "Japan",
       "country_code": "JP",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "KH",
+      "country": "Cambodia",
       "country_code": "KH",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
       "country": "South Korea",
       "country_code": "KR",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "KZ",
+      "country": "Kazakhstan",
       "country_code": "KZ",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "LA",
+      "country": "Laos",
       "country_code": "LA",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "LI",
+      "country": "Liechtenstein",
       "country_code": "LI",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "LK",
+      "country": "Sri Lanka",
       "country_code": "LK",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "LT",
+      "country": "Lithuania",
       "country_code": "LT",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "LU",
+      "country": "Luxembourg",
       "country_code": "LU",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "LV",
+      "country": "Latvia",
       "country_code": "LV",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "MA",
+      "country": "Marocco",
       "country_code": "MA",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "MC",
+      "country": "Monaco",
       "country_code": "MC",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "MD",
+      "country": "Moldova",
       "country_code": "MD",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "ME",
+      "country": "Montenegro",
       "country_code": "ME",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "MK",
+      "country": "North Macedonia",
       "country_code": "MK",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "MM",
+      "country": "Myanmar",
       "country_code": "MM",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "MN",
+      "country": "Mongolia",
       "country_code": "MN",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "MO",
+      "country": "Macau",
       "country_code": "MO",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "MT",
+      "country": "Malta",
       "country_code": "MT",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "MX",
+      "country": "Mexico",
       "country_code": "MX",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
       "country": "Malaysia",
       "country_code": "MY",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "NG",
+      "country": "Nigeria",
       "country_code": "NG",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
       "country": "Netherlands",
       "country_code": "NL",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "NO",
+      "country": "Norway",
       "country_code": "NO",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "NP",
+      "country": "Nepal",
       "country_code": "NP",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "NZ",
+      "country": "New Zealand",
       "country_code": "NZ",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "PA",
+      "country": "Panama",
       "country_code": "PA",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "PE",
+      "country": "Peru",
       "country_code": "PE",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
       "country": "Philippines",
       "country_code": "PH",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "PK",
+      "country": "Pakistan",
       "country_code": "PK",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "PL",
+      "country": "Poland",
       "country_code": "PL",
       "enabled_default": false,
-      "profile_count": 2
+      "physical_count": 2,
+      "profile_count": 2,
+      "virtual_count": 0
     },
     {
-      "country": "PR",
+      "country": "Puerto Rico",
       "country_code": "PR",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "PT",
+      "country": "Portugal",
       "country_code": "PT",
       "enabled_default": false,
-      "profile_count": 2
+      "physical_count": 2,
+      "profile_count": 2,
+      "virtual_count": 0
     },
     {
-      "country": "PY",
+      "country": "Paraguay",
       "country_code": "PY",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "RO",
+      "country": "Romania",
       "country_code": "RO",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "RS",
+      "country": "Serbia",
       "country_code": "RS",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "SA",
+      "country": "Saudi Arabia",
       "country_code": "SA",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "SE",
+      "country": "Sweden",
       "country_code": "SE",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
       "country": "Singapore",
       "country_code": "SG",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "SI",
+      "country": "Slovenia",
       "country_code": "SI",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "SK",
+      "country": "Slovakia",
       "country_code": "SK",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
       "country": "Thailand",
       "country_code": "TH",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "TR",
+      "country": "Turkey",
       "country_code": "TR",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
       "country": "Taiwan",
       "country_code": "TW",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "UA",
+      "country": "Ukraine",
       "country_code": "UA",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     },
     {
-      "country": "UK",
+      "country": "United Kingdom",
       "country_code": "UK",
       "enabled_default": false,
-      "profile_count": 4
+      "physical_count": 4,
+      "profile_count": 4,
+      "virtual_count": 0
     },
     {
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
-      "profile_count": 24
+      "physical_count": 24,
+      "profile_count": 24,
+      "virtual_count": 0
     },
     {
-      "country": "UY",
+      "country": "Uruguay",
       "country_code": "UY",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "UZ",
+      "country": "Uzbekistan",
       "country_code": "UZ",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "VE",
+      "country": "Venezuela",
       "country_code": "VE",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
       "country": "Vietnam",
       "country_code": "VN",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 0,
+      "profile_count": 1,
+      "virtual_count": 1
     },
     {
-      "country": "ZA",
+      "country": "South Africa",
       "country_code": "ZA",
       "enabled_default": false,
-      "profile_count": 1
+      "physical_count": 1,
+      "profile_count": 1,
+      "virtual_count": 0
     }
   ],
   "country_count": 100,
   "default_enabled_country": "ID",
+  "physical_count": 95,
   "profile_count": 142,
   "profiles": [
     {
       "city_code": "leu",
-      "country": "AD",
+      "connection_name": "ad-leu.prod.surfshark.com",
+      "country": "Andorra",
       "country_code": "AD",
       "enabled_default": false,
       "filename": "ad-leu.prod.surfshark.com_udp.ovpn",
       "id": "ad-leu-udp",
+      "is_virtual": true,
+      "location": "Andorra la Vella",
       "protocol": "udp",
-      "remote": "remote ad-leu.prod.surfshark.com 1194"
+      "remote": "remote ad-leu.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "dub",
-      "country": "AE",
+      "connection_name": "ae-dub.prod.surfshark.com",
+      "country": "United Arab Emirates",
       "country_code": "AE",
       "enabled_default": false,
       "filename": "ae-dub.prod.surfshark.com_udp.ovpn",
       "id": "ae-dub-udp",
+      "is_virtual": false,
+      "location": "Dubai",
       "protocol": "udp",
-      "remote": "remote ae-dub.prod.surfshark.com 1194"
+      "remote": "remote ae-dub.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "tia",
-      "country": "AL",
+      "connection_name": "al-tia.prod.surfshark.com",
+      "country": "Albania",
       "country_code": "AL",
       "enabled_default": false,
       "filename": "al-tia.prod.surfshark.com_udp.ovpn",
       "id": "al-tia-udp",
+      "is_virtual": true,
+      "location": "Tirana",
       "protocol": "udp",
-      "remote": "remote al-tia.prod.surfshark.com 1194"
+      "remote": "remote al-tia.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "evn",
-      "country": "AM",
+      "connection_name": "am-evn.prod.surfshark.com",
+      "country": "Armenia",
       "country_code": "AM",
       "enabled_default": false,
       "filename": "am-evn.prod.surfshark.com_udp.ovpn",
       "id": "am-evn-udp",
+      "is_virtual": true,
+      "location": "Yerevan",
       "protocol": "udp",
-      "remote": "remote am-evn.prod.surfshark.com 1194"
+      "remote": "remote am-evn.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "bua",
-      "country": "AR",
+      "connection_name": "ar-bua.prod.surfshark.com",
+      "country": "Argentina",
       "country_code": "AR",
       "enabled_default": false,
       "filename": "ar-bua.prod.surfshark.com_udp.ovpn",
       "id": "ar-bua-udp",
+      "is_virtual": true,
+      "location": "Buenos Aires",
       "protocol": "udp",
-      "remote": "remote ar-bua.prod.surfshark.com 1194"
+      "remote": "remote ar-bua.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "vie",
-      "country": "AT",
+      "connection_name": "at-vie.prod.surfshark.com",
+      "country": "Austria",
       "country_code": "AT",
       "enabled_default": false,
       "filename": "at-vie.prod.surfshark.com_udp.ovpn",
       "id": "at-vie-udp",
+      "is_virtual": false,
+      "location": "Vienna",
       "protocol": "udp",
-      "remote": "remote at-vie.prod.surfshark.com 1194"
+      "remote": "remote at-vie.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "adl",
+      "connection_name": "au-adl.prod.surfshark.com",
       "country": "Australia",
       "country_code": "AU",
       "enabled_default": false,
       "filename": "au-adl.prod.surfshark.com_udp.ovpn",
       "id": "au-adl-udp",
+      "is_virtual": false,
+      "location": "Adelaide",
       "protocol": "udp",
-      "remote": "remote au-adl.prod.surfshark.com 1194"
+      "remote": "remote au-adl.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "bne",
+      "connection_name": "au-bne.prod.surfshark.com",
       "country": "Australia",
       "country_code": "AU",
       "enabled_default": false,
       "filename": "au-bne.prod.surfshark.com_udp.ovpn",
       "id": "au-bne-udp",
+      "is_virtual": false,
+      "location": "Brisbane",
       "protocol": "udp",
-      "remote": "remote au-bne.prod.surfshark.com 1194"
+      "remote": "remote au-bne.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "mel",
+      "connection_name": "au-mel.prod.surfshark.com",
       "country": "Australia",
       "country_code": "AU",
       "enabled_default": false,
       "filename": "au-mel.prod.surfshark.com_udp.ovpn",
       "id": "au-mel-udp",
+      "is_virtual": false,
+      "location": "Melbourne",
       "protocol": "udp",
-      "remote": "remote au-mel.prod.surfshark.com 1194"
+      "remote": "remote au-mel.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "per",
+      "connection_name": "au-per.prod.surfshark.com",
       "country": "Australia",
       "country_code": "AU",
       "enabled_default": false,
       "filename": "au-per.prod.surfshark.com_udp.ovpn",
       "id": "au-per-udp",
+      "is_virtual": false,
+      "location": "Perth",
       "protocol": "udp",
-      "remote": "remote au-per.prod.surfshark.com 1194"
+      "remote": "remote au-per.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "syd",
+      "connection_name": "au-syd.prod.surfshark.com",
       "country": "Australia",
       "country_code": "AU",
       "enabled_default": false,
       "filename": "au-syd.prod.surfshark.com_udp.ovpn",
       "id": "au-syd-udp",
+      "is_virtual": false,
+      "location": "Sydney",
       "protocol": "udp",
-      "remote": "remote au-syd.prod.surfshark.com 1194"
+      "remote": "remote au-syd.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "bak",
-      "country": "AZ",
+      "connection_name": "az-bak.prod.surfshark.com",
+      "country": "Azerbaijan",
       "country_code": "AZ",
       "enabled_default": false,
       "filename": "az-bak.prod.surfshark.com_udp.ovpn",
       "id": "az-bak-udp",
+      "is_virtual": true,
+      "location": "Baku",
       "protocol": "udp",
-      "remote": "remote az-bak.prod.surfshark.com 1194"
+      "remote": "remote az-bak.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "sjj",
-      "country": "BA",
+      "connection_name": "ba-sjj.prod.surfshark.com",
+      "country": "Bosnia and Herzegovina",
       "country_code": "BA",
       "enabled_default": false,
       "filename": "ba-sjj.prod.surfshark.com_udp.ovpn",
       "id": "ba-sjj-udp",
+      "is_virtual": true,
+      "location": "Sarajevo",
       "protocol": "udp",
-      "remote": "remote ba-sjj.prod.surfshark.com 1194"
+      "remote": "remote ba-sjj.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "dac",
-      "country": "BD",
+      "connection_name": "bd-dac.prod.surfshark.com",
+      "country": "Bangladesh",
       "country_code": "BD",
       "enabled_default": false,
       "filename": "bd-dac.prod.surfshark.com_udp.ovpn",
       "id": "bd-dac-udp",
+      "is_virtual": true,
+      "location": "Dhaka",
       "protocol": "udp",
-      "remote": "remote bd-dac.prod.surfshark.com 1194"
+      "remote": "remote bd-dac.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "anr",
-      "country": "BE",
+      "connection_name": "be-anr.prod.surfshark.com",
+      "country": "Belgium",
       "country_code": "BE",
       "enabled_default": false,
       "filename": "be-anr.prod.surfshark.com_udp.ovpn",
       "id": "be-anr-udp",
+      "is_virtual": false,
+      "location": "Antwerp",
       "protocol": "udp",
-      "remote": "remote be-anr.prod.surfshark.com 1194"
+      "remote": "remote be-anr.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "bru",
-      "country": "BE",
+      "connection_name": "be-bru.prod.surfshark.com",
+      "country": "Belgium",
       "country_code": "BE",
       "enabled_default": false,
       "filename": "be-bru.prod.surfshark.com_udp.ovpn",
       "id": "be-bru-udp",
+      "is_virtual": false,
+      "location": "Brussels",
       "protocol": "udp",
-      "remote": "remote be-bru.prod.surfshark.com 1194"
+      "remote": "remote be-bru.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "sof",
-      "country": "BG",
+      "connection_name": "bg-sof.prod.surfshark.com",
+      "country": "Bulgaria",
       "country_code": "BG",
       "enabled_default": false,
       "filename": "bg-sof.prod.surfshark.com_udp.ovpn",
       "id": "bg-sof-udp",
+      "is_virtual": false,
+      "location": "Sofia",
       "protocol": "udp",
-      "remote": "remote bg-sof.prod.surfshark.com 1194"
+      "remote": "remote bg-sof.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "bwn",
-      "country": "BN",
+      "connection_name": "bn-bwn.prod.surfshark.com",
+      "country": "Brunei",
       "country_code": "BN",
       "enabled_default": false,
       "filename": "bn-bwn.prod.surfshark.com_udp.ovpn",
       "id": "bn-bwn-udp",
+      "is_virtual": true,
+      "location": "Begawan",
       "protocol": "udp",
-      "remote": "remote bn-bwn.prod.surfshark.com 1194"
+      "remote": "remote bn-bwn.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "sre",
-      "country": "BO",
+      "connection_name": "bo-sre.prod.surfshark.com",
+      "country": "Bolivia",
       "country_code": "BO",
       "enabled_default": false,
       "filename": "bo-sre.prod.surfshark.com_udp.ovpn",
       "id": "bo-sre-udp",
+      "is_virtual": true,
+      "location": "Sucre",
       "protocol": "udp",
-      "remote": "remote bo-sre.prod.surfshark.com 1194"
+      "remote": "remote bo-sre.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "sao",
+      "connection_name": "br-sao.prod.surfshark.com",
       "country": "Brazil",
       "country_code": "BR",
       "enabled_default": false,
       "filename": "br-sao.prod.surfshark.com_udp.ovpn",
       "id": "br-sao-udp",
+      "is_virtual": false,
+      "location": "Sao Paulo",
       "protocol": "udp",
-      "remote": "remote br-sao.prod.surfshark.com 1194"
+      "remote": "remote br-sao.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "nas",
-      "country": "BS",
+      "connection_name": "bs-nas.prod.surfshark.com",
+      "country": "Bahamas",
       "country_code": "BS",
       "enabled_default": false,
       "filename": "bs-nas.prod.surfshark.com_udp.ovpn",
       "id": "bs-nas-udp",
+      "is_virtual": true,
+      "location": "Bahamas",
       "protocol": "udp",
-      "remote": "remote bs-nas.prod.surfshark.com 1194"
+      "remote": "remote bs-nas.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "pbh",
-      "country": "BT",
+      "connection_name": "bt-pbh.prod.surfshark.com",
+      "country": "Bhutan",
       "country_code": "BT",
       "enabled_default": false,
       "filename": "bt-pbh.prod.surfshark.com_udp.ovpn",
       "id": "bt-pbh-udp",
+      "is_virtual": true,
+      "location": "Thimphu",
       "protocol": "udp",
-      "remote": "remote bt-pbh.prod.surfshark.com 1194"
+      "remote": "remote bt-pbh.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "blp",
-      "country": "BZ",
+      "connection_name": "bz-blp.prod.surfshark.com",
+      "country": "Belize",
       "country_code": "BZ",
       "enabled_default": false,
       "filename": "bz-blp.prod.surfshark.com_udp.ovpn",
       "id": "bz-blp-udp",
+      "is_virtual": true,
+      "location": "Belmopan",
       "protocol": "udp",
-      "remote": "remote bz-blp.prod.surfshark.com 1194"
+      "remote": "remote bz-blp.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "mon",
+      "connection_name": "ca-mon.prod.surfshark.com",
       "country": "Canada",
       "country_code": "CA",
       "enabled_default": false,
       "filename": "ca-mon.prod.surfshark.com_udp.ovpn",
       "id": "ca-mon-udp",
+      "is_virtual": false,
+      "location": "Montreal",
       "protocol": "udp",
-      "remote": "remote ca-mon.prod.surfshark.com 1194"
+      "remote": "remote ca-mon.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "tor",
+      "connection_name": "ca-tor.prod.surfshark.com",
       "country": "Canada",
       "country_code": "CA",
       "enabled_default": false,
       "filename": "ca-tor.prod.surfshark.com_udp.ovpn",
       "id": "ca-tor-udp",
+      "is_virtual": false,
+      "location": "Toronto",
       "protocol": "udp",
-      "remote": "remote ca-tor.prod.surfshark.com 1194"
+      "remote": "remote ca-tor.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "van",
+      "connection_name": "ca-van.prod.surfshark.com",
       "country": "Canada",
       "country_code": "CA",
       "enabled_default": false,
       "filename": "ca-van.prod.surfshark.com_udp.ovpn",
       "id": "ca-van-udp",
+      "is_virtual": false,
+      "location": "Vancouver",
       "protocol": "udp",
-      "remote": "remote ca-van.prod.surfshark.com 1194"
+      "remote": "remote ca-van.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "zur",
-      "country": "CH",
+      "connection_name": "ch-zur.prod.surfshark.com",
+      "country": "Switzerland",
       "country_code": "CH",
       "enabled_default": false,
       "filename": "ch-zur.prod.surfshark.com_udp.ovpn",
       "id": "ch-zur-udp",
+      "is_virtual": false,
+      "location": "Zurich",
       "protocol": "udp",
-      "remote": "remote ch-zur.prod.surfshark.com 1194"
+      "remote": "remote ch-zur.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "san",
-      "country": "CL",
+      "connection_name": "cl-san.prod.surfshark.com",
+      "country": "Chile",
       "country_code": "CL",
       "enabled_default": false,
       "filename": "cl-san.prod.surfshark.com_udp.ovpn",
       "id": "cl-san-udp",
+      "is_virtual": false,
+      "location": "Santiago",
       "protocol": "udp",
-      "remote": "remote cl-san.prod.surfshark.com 1194"
+      "remote": "remote cl-san.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "bog",
-      "country": "CO",
+      "connection_name": "co-bog.prod.surfshark.com",
+      "country": "Colombia",
       "country_code": "CO",
       "enabled_default": false,
       "filename": "co-bog.prod.surfshark.com_udp.ovpn",
       "id": "co-bog-udp",
+      "is_virtual": false,
+      "location": "Bogota",
       "protocol": "udp",
-      "remote": "remote co-bog.prod.surfshark.com 1194"
+      "remote": "remote co-bog.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "sjn",
-      "country": "CR",
+      "connection_name": "cr-sjn.prod.surfshark.com",
+      "country": "Costa Rica",
       "country_code": "CR",
       "enabled_default": false,
       "filename": "cr-sjn.prod.surfshark.com_udp.ovpn",
       "id": "cr-sjn-udp",
+      "is_virtual": true,
+      "location": "San Jose",
       "protocol": "udp",
-      "remote": "remote cr-sjn.prod.surfshark.com 1194"
+      "remote": "remote cr-sjn.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "nic",
-      "country": "CY",
+      "connection_name": "cy-nic.prod.surfshark.com",
+      "country": "Cyprus",
       "country_code": "CY",
       "enabled_default": false,
       "filename": "cy-nic.prod.surfshark.com_udp.ovpn",
       "id": "cy-nic-udp",
+      "is_virtual": false,
+      "location": "Nicosia",
       "protocol": "udp",
-      "remote": "remote cy-nic.prod.surfshark.com 1194"
+      "remote": "remote cy-nic.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "prg",
-      "country": "CZ",
+      "connection_name": "cz-prg.prod.surfshark.com",
+      "country": "Czech Republic",
       "country_code": "CZ",
       "enabled_default": false,
       "filename": "cz-prg.prod.surfshark.com_udp.ovpn",
       "id": "cz-prg-udp",
+      "is_virtual": false,
+      "location": "Prague",
       "protocol": "udp",
-      "remote": "remote cz-prg.prod.surfshark.com 1194"
+      "remote": "remote cz-prg.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "ber",
+      "connection_name": "de-ber.prod.surfshark.com",
       "country": "Germany",
       "country_code": "DE",
       "enabled_default": false,
       "filename": "de-ber.prod.surfshark.com_udp.ovpn",
       "id": "de-ber-udp",
+      "is_virtual": false,
+      "location": "Berlin",
       "protocol": "udp",
-      "remote": "remote de-ber.prod.surfshark.com 1194"
+      "remote": "remote de-ber.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "fra",
+      "connection_name": "de-fra.prod.surfshark.com",
       "country": "Germany",
       "country_code": "DE",
       "enabled_default": false,
       "filename": "de-fra.prod.surfshark.com_udp.ovpn",
       "id": "de-fra-udp",
+      "is_virtual": false,
+      "location": "Frankfurt am Main",
       "protocol": "udp",
-      "remote": "remote de-fra.prod.surfshark.com 1194"
+      "remote": "remote de-fra.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "cph",
-      "country": "DK",
+      "connection_name": "dk-cph.prod.surfshark.com",
+      "country": "Denmark",
       "country_code": "DK",
       "enabled_default": false,
       "filename": "dk-cph.prod.surfshark.com_udp.ovpn",
       "id": "dk-cph-udp",
+      "is_virtual": false,
+      "location": "Copenhagen",
       "protocol": "udp",
-      "remote": "remote dk-cph.prod.surfshark.com 1194"
+      "remote": "remote dk-cph.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "alg",
-      "country": "DZ",
+      "connection_name": "dz-alg.prod.surfshark.com",
+      "country": "Algeria",
       "country_code": "DZ",
       "enabled_default": false,
       "filename": "dz-alg.prod.surfshark.com_udp.ovpn",
       "id": "dz-alg-udp",
+      "is_virtual": true,
+      "location": "Algiers",
       "protocol": "udp",
-      "remote": "remote dz-alg.prod.surfshark.com 1194"
+      "remote": "remote dz-alg.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "uio",
-      "country": "EC",
+      "connection_name": "ec-uio.prod.surfshark.com",
+      "country": "Ecuador",
       "country_code": "EC",
       "enabled_default": false,
       "filename": "ec-uio.prod.surfshark.com_udp.ovpn",
       "id": "ec-uio-udp",
+      "is_virtual": true,
+      "location": "Quito",
       "protocol": "udp",
-      "remote": "remote ec-uio.prod.surfshark.com 1194"
+      "remote": "remote ec-uio.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "tll",
-      "country": "EE",
+      "connection_name": "ee-tll.prod.surfshark.com",
+      "country": "Estonia",
       "country_code": "EE",
       "enabled_default": false,
       "filename": "ee-tll.prod.surfshark.com_udp.ovpn",
       "id": "ee-tll-udp",
+      "is_virtual": false,
+      "location": "Tallinn",
       "protocol": "udp",
-      "remote": "remote ee-tll.prod.surfshark.com 1194"
+      "remote": "remote ee-tll.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "cai",
-      "country": "EG",
+      "connection_name": "eg-cai.prod.surfshark.com",
+      "country": "Egypt",
       "country_code": "EG",
       "enabled_default": false,
       "filename": "eg-cai.prod.surfshark.com_udp.ovpn",
       "id": "eg-cai-udp",
+      "is_virtual": true,
+      "location": "Cairo",
       "protocol": "udp",
-      "remote": "remote eg-cai.prod.surfshark.com 1194"
+      "remote": "remote eg-cai.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "bcn",
+      "connection_name": "es-bcn.prod.surfshark.com",
       "country": "Spain",
       "country_code": "ES",
       "enabled_default": false,
       "filename": "es-bcn.prod.surfshark.com_udp.ovpn",
       "id": "es-bcn-udp",
+      "is_virtual": false,
+      "location": "Barcelona",
       "protocol": "udp",
-      "remote": "remote es-bcn.prod.surfshark.com 1194"
+      "remote": "remote es-bcn.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "mad",
+      "connection_name": "es-mad.prod.surfshark.com",
       "country": "Spain",
       "country_code": "ES",
       "enabled_default": false,
       "filename": "es-mad.prod.surfshark.com_udp.ovpn",
       "id": "es-mad-udp",
+      "is_virtual": false,
+      "location": "Madrid",
       "protocol": "udp",
-      "remote": "remote es-mad.prod.surfshark.com 1194"
+      "remote": "remote es-mad.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "vlc",
+      "connection_name": "es-vlc.prod.surfshark.com",
       "country": "Spain",
       "country_code": "ES",
       "enabled_default": false,
       "filename": "es-vlc.prod.surfshark.com_udp.ovpn",
       "id": "es-vlc-udp",
+      "is_virtual": false,
+      "location": "Valencia",
       "protocol": "udp",
-      "remote": "remote es-vlc.prod.surfshark.com 1194"
+      "remote": "remote es-vlc.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "hel",
-      "country": "FI",
+      "connection_name": "fi-hel.prod.surfshark.com",
+      "country": "Finland",
       "country_code": "FI",
       "enabled_default": false,
       "filename": "fi-hel.prod.surfshark.com_udp.ovpn",
       "id": "fi-hel-udp",
+      "is_virtual": false,
+      "location": "Helsinki",
       "protocol": "udp",
-      "remote": "remote fi-hel.prod.surfshark.com 1194"
+      "remote": "remote fi-hel.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "bod",
+      "connection_name": "fr-bod.prod.surfshark.com",
       "country": "France",
       "country_code": "FR",
       "enabled_default": false,
       "filename": "fr-bod.prod.surfshark.com_udp.ovpn",
       "id": "fr-bod-udp",
+      "is_virtual": false,
+      "location": "Bordeaux",
       "protocol": "udp",
-      "remote": "remote fr-bod.prod.surfshark.com 1194"
+      "remote": "remote fr-bod.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "mrs",
+      "connection_name": "fr-mrs.prod.surfshark.com",
       "country": "France",
       "country_code": "FR",
       "enabled_default": false,
       "filename": "fr-mrs.prod.surfshark.com_udp.ovpn",
       "id": "fr-mrs-udp",
+      "is_virtual": false,
+      "location": "Marseille",
       "protocol": "udp",
-      "remote": "remote fr-mrs.prod.surfshark.com 1194"
+      "remote": "remote fr-mrs.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "par",
+      "connection_name": "fr-par.prod.surfshark.com",
       "country": "France",
       "country_code": "FR",
       "enabled_default": false,
       "filename": "fr-par.prod.surfshark.com_udp.ovpn",
       "id": "fr-par-udp",
+      "is_virtual": false,
+      "location": "Paris",
       "protocol": "udp",
-      "remote": "remote fr-par.prod.surfshark.com 1194"
+      "remote": "remote fr-par.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "tbs",
-      "country": "GE",
+      "connection_name": "ge-tbs.prod.surfshark.com",
+      "country": "Georgia",
       "country_code": "GE",
       "enabled_default": false,
       "filename": "ge-tbs.prod.surfshark.com_udp.ovpn",
       "id": "ge-tbs-udp",
+      "is_virtual": true,
+      "location": "Tbilisi",
       "protocol": "udp",
-      "remote": "remote ge-tbs.prod.surfshark.com 1194"
+      "remote": "remote ge-tbs.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "acc",
-      "country": "GH",
+      "connection_name": "gh-acc.prod.surfshark.com",
+      "country": "Ghana",
       "country_code": "GH",
       "enabled_default": false,
       "filename": "gh-acc.prod.surfshark.com_udp.ovpn",
       "id": "gh-acc-udp",
+      "is_virtual": true,
+      "location": "Accra",
       "protocol": "udp",
-      "remote": "remote gh-acc.prod.surfshark.com 1194"
+      "remote": "remote gh-acc.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "goh",
-      "country": "GL",
+      "connection_name": "gl-goh.prod.surfshark.com",
+      "country": "Greenland",
       "country_code": "GL",
       "enabled_default": false,
       "filename": "gl-goh.prod.surfshark.com_udp.ovpn",
       "id": "gl-goh-udp",
+      "is_virtual": true,
+      "location": "Nuuk",
       "protocol": "udp",
-      "remote": "remote gl-goh.prod.surfshark.com 1194"
+      "remote": "remote gl-goh.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "ath",
-      "country": "GR",
+      "connection_name": "gr-ath.prod.surfshark.com",
+      "country": "Greece",
       "country_code": "GR",
       "enabled_default": false,
       "filename": "gr-ath.prod.surfshark.com_udp.ovpn",
       "id": "gr-ath-udp",
+      "is_virtual": false,
+      "location": "Athens",
       "protocol": "udp",
-      "remote": "remote gr-ath.prod.surfshark.com 1194"
+      "remote": "remote gr-ath.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "hkg",
+      "connection_name": "hk-hkg.prod.surfshark.com",
       "country": "Hong Kong",
       "country_code": "HK",
       "enabled_default": false,
       "filename": "hk-hkg.prod.surfshark.com_udp.ovpn",
       "id": "hk-hkg-udp",
+      "is_virtual": false,
+      "location": "Hong Kong",
       "protocol": "udp",
-      "remote": "remote hk-hkg.prod.surfshark.com 1194"
+      "remote": "remote hk-hkg.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "zag",
-      "country": "HR",
+      "connection_name": "hr-zag.prod.surfshark.com",
+      "country": "Croatia",
       "country_code": "HR",
       "enabled_default": false,
       "filename": "hr-zag.prod.surfshark.com_udp.ovpn",
       "id": "hr-zag-udp",
+      "is_virtual": false,
+      "location": "Zagreb",
       "protocol": "udp",
-      "remote": "remote hr-zag.prod.surfshark.com 1194"
+      "remote": "remote hr-zag.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "bud",
-      "country": "HU",
+      "connection_name": "hu-bud.prod.surfshark.com",
+      "country": "Hungary",
       "country_code": "HU",
       "enabled_default": false,
       "filename": "hu-bud.prod.surfshark.com_udp.ovpn",
       "id": "hu-bud-udp",
+      "is_virtual": false,
+      "location": "Budapest",
       "protocol": "udp",
-      "remote": "remote hu-bud.prod.surfshark.com 1194"
+      "remote": "remote hu-bud.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "jak",
+      "connection_name": "id-jak.prod.surfshark.com",
       "country": "Indonesia",
       "country_code": "ID",
       "enabled_default": true,
       "filename": "id-jak.prod.surfshark.com_udp.ovpn",
       "id": "id-jak-udp",
+      "is_virtual": false,
+      "location": "Jakarta",
       "protocol": "udp",
-      "remote": "remote id-jak.prod.surfshark.com 1194"
+      "remote": "remote id-jak.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "dub",
-      "country": "IE",
+      "connection_name": "ie-dub.prod.surfshark.com",
+      "country": "Ireland",
       "country_code": "IE",
       "enabled_default": false,
       "filename": "ie-dub.prod.surfshark.com_udp.ovpn",
       "id": "ie-dub-udp",
+      "is_virtual": false,
+      "location": "Dublin",
       "protocol": "udp",
-      "remote": "remote ie-dub.prod.surfshark.com 1194"
+      "remote": "remote ie-dub.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "tlv",
-      "country": "IL",
+      "connection_name": "il-tlv.prod.surfshark.com",
+      "country": "Israel",
       "country_code": "IL",
       "enabled_default": false,
       "filename": "il-tlv.prod.surfshark.com_udp.ovpn",
       "id": "il-tlv-udp",
+      "is_virtual": false,
+      "location": "Tel Aviv",
       "protocol": "udp",
-      "remote": "remote il-tlv.prod.surfshark.com 1194"
+      "remote": "remote il-tlv.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "iom",
-      "country": "IM",
+      "connection_name": "im-iom.prod.surfshark.com",
+      "country": "Isle of Man",
       "country_code": "IM",
       "enabled_default": false,
       "filename": "im-iom.prod.surfshark.com_udp.ovpn",
       "id": "im-iom-udp",
+      "is_virtual": true,
+      "location": "Douglas",
       "protocol": "udp",
-      "remote": "remote im-iom.prod.surfshark.com 1194"
+      "remote": "remote im-iom.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "del",
+      "connection_name": "in-del.prod.surfshark.com",
       "country": "India",
       "country_code": "IN",
       "enabled_default": false,
       "filename": "in-del.prod.surfshark.com_udp.ovpn",
       "id": "in-del-udp",
+      "is_virtual": true,
+      "location": "Delhi",
       "protocol": "udp",
-      "remote": "remote in-del.prod.surfshark.com 1194"
+      "remote": "remote in-del.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "mum",
+      "connection_name": "in-mum.prod.surfshark.com",
       "country": "India",
       "country_code": "IN",
       "enabled_default": false,
       "filename": "in-mum.prod.surfshark.com_udp.ovpn",
       "id": "in-mum-udp",
+      "is_virtual": true,
+      "location": "Mumbai",
       "protocol": "udp",
-      "remote": "remote in-mum.prod.surfshark.com 1194"
+      "remote": "remote in-mum.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "rkv",
-      "country": "IS",
+      "connection_name": "is-rkv.prod.surfshark.com",
+      "country": "Iceland",
       "country_code": "IS",
       "enabled_default": false,
       "filename": "is-rkv.prod.surfshark.com_udp.ovpn",
       "id": "is-rkv-udp",
+      "is_virtual": false,
+      "location": "Reykjavik",
       "protocol": "udp",
-      "remote": "remote is-rkv.prod.surfshark.com 1194"
+      "remote": "remote is-rkv.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "mil",
+      "connection_name": "it-mil.prod.surfshark.com",
       "country": "Italy",
       "country_code": "IT",
       "enabled_default": false,
       "filename": "it-mil.prod.surfshark.com_udp.ovpn",
       "id": "it-mil-udp",
+      "is_virtual": false,
+      "location": "Milan",
       "protocol": "udp",
-      "remote": "remote it-mil.prod.surfshark.com 1194"
+      "remote": "remote it-mil.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "rom",
+      "connection_name": "it-rom.prod.surfshark.com",
       "country": "Italy",
       "country_code": "IT",
       "enabled_default": false,
       "filename": "it-rom.prod.surfshark.com_udp.ovpn",
       "id": "it-rom-udp",
+      "is_virtual": false,
+      "location": "Rome",
       "protocol": "udp",
-      "remote": "remote it-rom.prod.surfshark.com 1194"
+      "remote": "remote it-rom.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "tok",
+      "connection_name": "jp-tok.prod.surfshark.com",
       "country": "Japan",
       "country_code": "JP",
       "enabled_default": false,
       "filename": "jp-tok.prod.surfshark.com_udp.ovpn",
       "id": "jp-tok-udp",
+      "is_virtual": false,
+      "location": "Tokyo",
       "protocol": "udp",
-      "remote": "remote jp-tok.prod.surfshark.com 1194"
+      "remote": "remote jp-tok.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "pnh",
-      "country": "KH",
+      "connection_name": "kh-pnh.prod.surfshark.com",
+      "country": "Cambodia",
       "country_code": "KH",
       "enabled_default": false,
       "filename": "kh-pnh.prod.surfshark.com_udp.ovpn",
       "id": "kh-pnh-udp",
+      "is_virtual": true,
+      "location": "Phnom Penh",
       "protocol": "udp",
-      "remote": "remote kh-pnh.prod.surfshark.com 1194"
+      "remote": "remote kh-pnh.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "seo",
+      "connection_name": "kr-seo.prod.surfshark.com",
       "country": "South Korea",
       "country_code": "KR",
       "enabled_default": false,
       "filename": "kr-seo.prod.surfshark.com_udp.ovpn",
       "id": "kr-seo-udp",
+      "is_virtual": false,
+      "location": "Seoul",
       "protocol": "udp",
-      "remote": "remote kr-seo.prod.surfshark.com 1194"
+      "remote": "remote kr-seo.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "ura",
-      "country": "KZ",
+      "connection_name": "kz-ura.prod.surfshark.com",
+      "country": "Kazakhstan",
       "country_code": "KZ",
       "enabled_default": false,
       "filename": "kz-ura.prod.surfshark.com_udp.ovpn",
       "id": "kz-ura-udp",
+      "is_virtual": true,
+      "location": "Oral",
       "protocol": "udp",
-      "remote": "remote kz-ura.prod.surfshark.com 1194"
+      "remote": "remote kz-ura.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "vte",
-      "country": "LA",
+      "connection_name": "la-vte.prod.surfshark.com",
+      "country": "Laos",
       "country_code": "LA",
       "enabled_default": false,
       "filename": "la-vte.prod.surfshark.com_udp.ovpn",
       "id": "la-vte-udp",
+      "is_virtual": true,
+      "location": "Vientiane",
       "protocol": "udp",
-      "remote": "remote la-vte.prod.surfshark.com 1194"
+      "remote": "remote la-vte.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "qvu",
-      "country": "LI",
+      "connection_name": "li-qvu.prod.surfshark.com",
+      "country": "Liechtenstein",
       "country_code": "LI",
       "enabled_default": false,
       "filename": "li-qvu.prod.surfshark.com_udp.ovpn",
       "id": "li-qvu-udp",
+      "is_virtual": true,
+      "location": "Vaduz",
       "protocol": "udp",
-      "remote": "remote li-qvu.prod.surfshark.com 1194"
+      "remote": "remote li-qvu.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "cmb",
-      "country": "LK",
+      "connection_name": "lk-cmb.prod.surfshark.com",
+      "country": "Sri Lanka",
       "country_code": "LK",
       "enabled_default": false,
       "filename": "lk-cmb.prod.surfshark.com_udp.ovpn",
       "id": "lk-cmb-udp",
+      "is_virtual": true,
+      "location": "Colombo",
       "protocol": "udp",
-      "remote": "remote lk-cmb.prod.surfshark.com 1194"
+      "remote": "remote lk-cmb.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "vno",
-      "country": "LT",
+      "connection_name": "lt-vno.prod.surfshark.com",
+      "country": "Lithuania",
       "country_code": "LT",
       "enabled_default": false,
       "filename": "lt-vno.prod.surfshark.com_udp.ovpn",
       "id": "lt-vno-udp",
+      "is_virtual": false,
+      "location": "Vilnius",
       "protocol": "udp",
-      "remote": "remote lt-vno.prod.surfshark.com 1194"
+      "remote": "remote lt-vno.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "ste",
-      "country": "LU",
+      "connection_name": "lu-ste.prod.surfshark.com",
+      "country": "Luxembourg",
       "country_code": "LU",
       "enabled_default": false,
       "filename": "lu-ste.prod.surfshark.com_udp.ovpn",
       "id": "lu-ste-udp",
+      "is_virtual": false,
+      "location": "Luxembourg",
       "protocol": "udp",
-      "remote": "remote lu-ste.prod.surfshark.com 1194"
+      "remote": "remote lu-ste.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "rig",
-      "country": "LV",
+      "connection_name": "lv-rig.prod.surfshark.com",
+      "country": "Latvia",
       "country_code": "LV",
       "enabled_default": false,
       "filename": "lv-rig.prod.surfshark.com_udp.ovpn",
       "id": "lv-rig-udp",
+      "is_virtual": false,
+      "location": "Riga",
       "protocol": "udp",
-      "remote": "remote lv-rig.prod.surfshark.com 1194"
+      "remote": "remote lv-rig.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "rab",
-      "country": "MA",
+      "connection_name": "ma-rab.prod.surfshark.com",
+      "country": "Marocco",
       "country_code": "MA",
       "enabled_default": false,
       "filename": "ma-rab.prod.surfshark.com_udp.ovpn",
       "id": "ma-rab-udp",
+      "is_virtual": true,
+      "location": "Rabat",
       "protocol": "udp",
-      "remote": "remote ma-rab.prod.surfshark.com 1194"
+      "remote": "remote ma-rab.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "mcm",
-      "country": "MC",
+      "connection_name": "mc-mcm.prod.surfshark.com",
+      "country": "Monaco",
       "country_code": "MC",
       "enabled_default": false,
       "filename": "mc-mcm.prod.surfshark.com_udp.ovpn",
       "id": "mc-mcm-udp",
+      "is_virtual": true,
+      "location": "Monte Carlo",
       "protocol": "udp",
-      "remote": "remote mc-mcm.prod.surfshark.com 1194"
+      "remote": "remote mc-mcm.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "chi",
-      "country": "MD",
+      "connection_name": "md-chi.prod.surfshark.com",
+      "country": "Moldova",
       "country_code": "MD",
       "enabled_default": false,
       "filename": "md-chi.prod.surfshark.com_udp.ovpn",
       "id": "md-chi-udp",
+      "is_virtual": true,
+      "location": "Chisinau",
       "protocol": "udp",
-      "remote": "remote md-chi.prod.surfshark.com 1194"
+      "remote": "remote md-chi.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "tgd",
-      "country": "ME",
+      "connection_name": "me-tgd.prod.surfshark.com",
+      "country": "Montenegro",
       "country_code": "ME",
       "enabled_default": false,
       "filename": "me-tgd.prod.surfshark.com_udp.ovpn",
       "id": "me-tgd-udp",
+      "is_virtual": true,
+      "location": "Podgorica",
       "protocol": "udp",
-      "remote": "remote me-tgd.prod.surfshark.com 1194"
+      "remote": "remote me-tgd.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "skp",
-      "country": "MK",
+      "connection_name": "mk-skp.prod.surfshark.com",
+      "country": "North Macedonia",
       "country_code": "MK",
       "enabled_default": false,
       "filename": "mk-skp.prod.surfshark.com_udp.ovpn",
       "id": "mk-skp-udp",
+      "is_virtual": true,
+      "location": "Skopje",
       "protocol": "udp",
-      "remote": "remote mk-skp.prod.surfshark.com 1194"
+      "remote": "remote mk-skp.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "nyt",
-      "country": "MM",
+      "connection_name": "mm-nyt.prod.surfshark.com",
+      "country": "Myanmar",
       "country_code": "MM",
       "enabled_default": false,
       "filename": "mm-nyt.prod.surfshark.com_udp.ovpn",
       "id": "mm-nyt-udp",
+      "is_virtual": true,
+      "location": "Naypyidaw",
       "protocol": "udp",
-      "remote": "remote mm-nyt.prod.surfshark.com 1194"
+      "remote": "remote mm-nyt.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "uln",
-      "country": "MN",
+      "connection_name": "mn-uln.prod.surfshark.com",
+      "country": "Mongolia",
       "country_code": "MN",
       "enabled_default": false,
       "filename": "mn-uln.prod.surfshark.com_udp.ovpn",
       "id": "mn-uln-udp",
+      "is_virtual": true,
+      "location": "Ulaanbaatar",
       "protocol": "udp",
-      "remote": "remote mn-uln.prod.surfshark.com 1194"
+      "remote": "remote mn-uln.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "mfm",
-      "country": "MO",
+      "connection_name": "mo-mfm.prod.surfshark.com",
+      "country": "Macau",
       "country_code": "MO",
       "enabled_default": false,
       "filename": "mo-mfm.prod.surfshark.com_udp.ovpn",
       "id": "mo-mfm-udp",
+      "is_virtual": true,
+      "location": "Macao",
       "protocol": "udp",
-      "remote": "remote mo-mfm.prod.surfshark.com 1194"
+      "remote": "remote mo-mfm.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "mla",
-      "country": "MT",
+      "connection_name": "mt-mla.prod.surfshark.com",
+      "country": "Malta",
       "country_code": "MT",
       "enabled_default": false,
       "filename": "mt-mla.prod.surfshark.com_udp.ovpn",
       "id": "mt-mla-udp",
+      "is_virtual": true,
+      "location": "Valletta",
       "protocol": "udp",
-      "remote": "remote mt-mla.prod.surfshark.com 1194"
+      "remote": "remote mt-mla.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "qro",
-      "country": "MX",
+      "connection_name": "mx-qro.prod.surfshark.com",
+      "country": "Mexico",
       "country_code": "MX",
       "enabled_default": false,
       "filename": "mx-qro.prod.surfshark.com_udp.ovpn",
       "id": "mx-qro-udp",
+      "is_virtual": false,
+      "location": "Queretaro",
       "protocol": "udp",
-      "remote": "remote mx-qro.prod.surfshark.com 1194"
+      "remote": "remote mx-qro.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "kul",
+      "connection_name": "my-kul.prod.surfshark.com",
       "country": "Malaysia",
       "country_code": "MY",
       "enabled_default": false,
       "filename": "my-kul.prod.surfshark.com_udp.ovpn",
       "id": "my-kul-udp",
+      "is_virtual": false,
+      "location": "Kuala Lumpur",
       "protocol": "udp",
-      "remote": "remote my-kul.prod.surfshark.com 1194"
+      "remote": "remote my-kul.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "lag",
-      "country": "NG",
+      "connection_name": "ng-lag.prod.surfshark.com",
+      "country": "Nigeria",
       "country_code": "NG",
       "enabled_default": false,
       "filename": "ng-lag.prod.surfshark.com_udp.ovpn",
       "id": "ng-lag-udp",
+      "is_virtual": false,
+      "location": "Lagos",
       "protocol": "udp",
-      "remote": "remote ng-lag.prod.surfshark.com 1194"
+      "remote": "remote ng-lag.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "ams",
+      "connection_name": "nl-ams.prod.surfshark.com",
       "country": "Netherlands",
       "country_code": "NL",
       "enabled_default": false,
       "filename": "nl-ams.prod.surfshark.com_udp.ovpn",
       "id": "nl-ams-udp",
+      "is_virtual": false,
+      "location": "Amsterdam",
       "protocol": "udp",
-      "remote": "remote nl-ams.prod.surfshark.com 1194"
+      "remote": "remote nl-ams.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "osl",
-      "country": "NO",
+      "connection_name": "no-osl.prod.surfshark.com",
+      "country": "Norway",
       "country_code": "NO",
       "enabled_default": false,
       "filename": "no-osl.prod.surfshark.com_udp.ovpn",
       "id": "no-osl-udp",
+      "is_virtual": false,
+      "location": "Oslo",
       "protocol": "udp",
-      "remote": "remote no-osl.prod.surfshark.com 1194"
+      "remote": "remote no-osl.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "ktm",
-      "country": "NP",
+      "connection_name": "np-ktm.prod.surfshark.com",
+      "country": "Nepal",
       "country_code": "NP",
       "enabled_default": false,
       "filename": "np-ktm.prod.surfshark.com_udp.ovpn",
       "id": "np-ktm-udp",
+      "is_virtual": true,
+      "location": "Kathmandu",
       "protocol": "udp",
-      "remote": "remote np-ktm.prod.surfshark.com 1194"
+      "remote": "remote np-ktm.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "akl",
-      "country": "NZ",
+      "connection_name": "nz-akl.prod.surfshark.com",
+      "country": "New Zealand",
       "country_code": "NZ",
       "enabled_default": false,
       "filename": "nz-akl.prod.surfshark.com_udp.ovpn",
       "id": "nz-akl-udp",
+      "is_virtual": false,
+      "location": "Auckland",
       "protocol": "udp",
-      "remote": "remote nz-akl.prod.surfshark.com 1194"
+      "remote": "remote nz-akl.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "pac",
-      "country": "PA",
+      "connection_name": "pa-pac.prod.surfshark.com",
+      "country": "Panama",
       "country_code": "PA",
       "enabled_default": false,
       "filename": "pa-pac.prod.surfshark.com_udp.ovpn",
       "id": "pa-pac-udp",
+      "is_virtual": true,
+      "location": "Panama",
       "protocol": "udp",
-      "remote": "remote pa-pac.prod.surfshark.com 1194"
+      "remote": "remote pa-pac.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "lim",
-      "country": "PE",
+      "connection_name": "pe-lim.prod.surfshark.com",
+      "country": "Peru",
       "country_code": "PE",
       "enabled_default": false,
       "filename": "pe-lim.prod.surfshark.com_udp.ovpn",
       "id": "pe-lim-udp",
+      "is_virtual": false,
+      "location": "Lima",
       "protocol": "udp",
-      "remote": "remote pe-lim.prod.surfshark.com 1194"
+      "remote": "remote pe-lim.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "mnl",
+      "connection_name": "ph-mnl.prod.surfshark.com",
       "country": "Philippines",
       "country_code": "PH",
       "enabled_default": false,
       "filename": "ph-mnl.prod.surfshark.com_udp.ovpn",
       "id": "ph-mnl-udp",
+      "is_virtual": true,
+      "location": "Manila",
       "protocol": "udp",
-      "remote": "remote ph-mnl.prod.surfshark.com 1194"
+      "remote": "remote ph-mnl.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "khi",
-      "country": "PK",
+      "connection_name": "pk-khi.prod.surfshark.com",
+      "country": "Pakistan",
       "country_code": "PK",
       "enabled_default": false,
       "filename": "pk-khi.prod.surfshark.com_udp.ovpn",
       "id": "pk-khi-udp",
+      "is_virtual": true,
+      "location": "Karachi",
       "protocol": "udp",
-      "remote": "remote pk-khi.prod.surfshark.com 1194"
+      "remote": "remote pk-khi.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "gdn",
-      "country": "PL",
+      "connection_name": "pl-gdn.prod.surfshark.com",
+      "country": "Poland",
       "country_code": "PL",
       "enabled_default": false,
       "filename": "pl-gdn.prod.surfshark.com_udp.ovpn",
       "id": "pl-gdn-udp",
+      "is_virtual": false,
+      "location": "Gdansk",
       "protocol": "udp",
-      "remote": "remote pl-gdn.prod.surfshark.com 1194"
+      "remote": "remote pl-gdn.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "waw",
-      "country": "PL",
+      "connection_name": "pl-waw.prod.surfshark.com",
+      "country": "Poland",
       "country_code": "PL",
       "enabled_default": false,
       "filename": "pl-waw.prod.surfshark.com_udp.ovpn",
       "id": "pl-waw-udp",
+      "is_virtual": false,
+      "location": "Warsaw",
       "protocol": "udp",
-      "remote": "remote pl-waw.prod.surfshark.com 1194"
+      "remote": "remote pl-waw.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "sju",
-      "country": "PR",
+      "connection_name": "pr-sju.prod.surfshark.com",
+      "country": "Puerto Rico",
       "country_code": "PR",
       "enabled_default": false,
       "filename": "pr-sju.prod.surfshark.com_udp.ovpn",
       "id": "pr-sju-udp",
+      "is_virtual": true,
+      "location": "San Juan",
       "protocol": "udp",
-      "remote": "remote pr-sju.prod.surfshark.com 1194"
+      "remote": "remote pr-sju.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "lis",
-      "country": "PT",
+      "connection_name": "pt-lis.prod.surfshark.com",
+      "country": "Portugal",
       "country_code": "PT",
       "enabled_default": false,
       "filename": "pt-lis.prod.surfshark.com_udp.ovpn",
       "id": "pt-lis-udp",
+      "is_virtual": false,
+      "location": "Lisbon",
       "protocol": "udp",
-      "remote": "remote pt-lis.prod.surfshark.com 1194"
+      "remote": "remote pt-lis.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "opo",
-      "country": "PT",
+      "connection_name": "pt-opo.prod.surfshark.com",
+      "country": "Portugal",
       "country_code": "PT",
       "enabled_default": false,
       "filename": "pt-opo.prod.surfshark.com_udp.ovpn",
       "id": "pt-opo-udp",
+      "is_virtual": false,
+      "location": "Porto",
       "protocol": "udp",
-      "remote": "remote pt-opo.prod.surfshark.com 1194"
+      "remote": "remote pt-opo.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "asu",
-      "country": "PY",
+      "connection_name": "py-asu.prod.surfshark.com",
+      "country": "Paraguay",
       "country_code": "PY",
       "enabled_default": false,
       "filename": "py-asu.prod.surfshark.com_udp.ovpn",
       "id": "py-asu-udp",
+      "is_virtual": true,
+      "location": "Asunci\u00f3n",
       "protocol": "udp",
-      "remote": "remote py-asu.prod.surfshark.com 1194"
+      "remote": "remote py-asu.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "buc",
-      "country": "RO",
+      "connection_name": "ro-buc.prod.surfshark.com",
+      "country": "Romania",
       "country_code": "RO",
       "enabled_default": false,
       "filename": "ro-buc.prod.surfshark.com_udp.ovpn",
       "id": "ro-buc-udp",
+      "is_virtual": false,
+      "location": "Bucharest",
       "protocol": "udp",
-      "remote": "remote ro-buc.prod.surfshark.com 1194"
+      "remote": "remote ro-buc.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "beg",
-      "country": "RS",
+      "connection_name": "rs-beg.prod.surfshark.com",
+      "country": "Serbia",
       "country_code": "RS",
       "enabled_default": false,
       "filename": "rs-beg.prod.surfshark.com_udp.ovpn",
       "id": "rs-beg-udp",
+      "is_virtual": false,
+      "location": "Belgrade",
       "protocol": "udp",
-      "remote": "remote rs-beg.prod.surfshark.com 1194"
+      "remote": "remote rs-beg.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "ruh",
-      "country": "SA",
+      "connection_name": "sa-ruh.prod.surfshark.com",
+      "country": "Saudi Arabia",
       "country_code": "SA",
       "enabled_default": false,
       "filename": "sa-ruh.prod.surfshark.com_udp.ovpn",
       "id": "sa-ruh-udp",
+      "is_virtual": true,
+      "location": "Riyadh",
       "protocol": "udp",
-      "remote": "remote sa-ruh.prod.surfshark.com 1194"
+      "remote": "remote sa-ruh.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "sto",
-      "country": "SE",
+      "connection_name": "se-sto.prod.surfshark.com",
+      "country": "Sweden",
       "country_code": "SE",
       "enabled_default": false,
       "filename": "se-sto.prod.surfshark.com_udp.ovpn",
       "id": "se-sto-udp",
+      "is_virtual": false,
+      "location": "Stockholm",
       "protocol": "udp",
-      "remote": "remote se-sto.prod.surfshark.com 1194"
+      "remote": "remote se-sto.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "sng",
+      "connection_name": "sg-sng.prod.surfshark.com",
       "country": "Singapore",
       "country_code": "SG",
       "enabled_default": false,
       "filename": "sg-sng.prod.surfshark.com_udp.ovpn",
       "id": "sg-sng-udp",
+      "is_virtual": false,
+      "location": "Singapore",
       "protocol": "udp",
-      "remote": "remote sg-sng.prod.surfshark.com 1194"
+      "remote": "remote sg-sng.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "lju",
-      "country": "SI",
+      "connection_name": "si-lju.prod.surfshark.com",
+      "country": "Slovenia",
       "country_code": "SI",
       "enabled_default": false,
       "filename": "si-lju.prod.surfshark.com_udp.ovpn",
       "id": "si-lju-udp",
+      "is_virtual": false,
+      "location": "Ljubljana",
       "protocol": "udp",
-      "remote": "remote si-lju.prod.surfshark.com 1194"
+      "remote": "remote si-lju.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "bts",
-      "country": "SK",
+      "connection_name": "sk-bts.prod.surfshark.com",
+      "country": "Slovakia",
       "country_code": "SK",
       "enabled_default": false,
       "filename": "sk-bts.prod.surfshark.com_udp.ovpn",
       "id": "sk-bts-udp",
+      "is_virtual": false,
+      "location": "Bratislava",
       "protocol": "udp",
-      "remote": "remote sk-bts.prod.surfshark.com 1194"
+      "remote": "remote sk-bts.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "bkk",
+      "connection_name": "th-bkk.prod.surfshark.com",
       "country": "Thailand",
       "country_code": "TH",
       "enabled_default": false,
       "filename": "th-bkk.prod.surfshark.com_udp.ovpn",
       "id": "th-bkk-udp",
+      "is_virtual": false,
+      "location": "Bangkok",
       "protocol": "udp",
-      "remote": "remote th-bkk.prod.surfshark.com 1194"
+      "remote": "remote th-bkk.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "ist",
-      "country": "TR",
+      "connection_name": "tr-ist.prod.surfshark.com",
+      "country": "Turkey",
       "country_code": "TR",
       "enabled_default": false,
       "filename": "tr-ist.prod.surfshark.com_udp.ovpn",
       "id": "tr-ist-udp",
+      "is_virtual": false,
+      "location": "Istanbul",
       "protocol": "udp",
-      "remote": "remote tr-ist.prod.surfshark.com 1194"
+      "remote": "remote tr-ist.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "tai",
+      "connection_name": "tw-tai.prod.surfshark.com",
       "country": "Taiwan",
       "country_code": "TW",
       "enabled_default": false,
       "filename": "tw-tai.prod.surfshark.com_udp.ovpn",
       "id": "tw-tai-udp",
+      "is_virtual": false,
+      "location": "Taipei",
       "protocol": "udp",
-      "remote": "remote tw-tai.prod.surfshark.com 1194"
+      "remote": "remote tw-tai.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "iev",
-      "country": "UA",
+      "connection_name": "ua-iev.prod.surfshark.com",
+      "country": "Ukraine",
       "country_code": "UA",
       "enabled_default": false,
       "filename": "ua-iev.prod.surfshark.com_udp.ovpn",
       "id": "ua-iev-udp",
+      "is_virtual": false,
+      "location": "Kyiv",
       "protocol": "udp",
-      "remote": "remote ua-iev.prod.surfshark.com 1194"
+      "remote": "remote ua-iev.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "edi",
-      "country": "UK",
+      "connection_name": "uk-edi.prod.surfshark.com",
+      "country": "United Kingdom",
       "country_code": "UK",
       "enabled_default": false,
       "filename": "uk-edi.prod.surfshark.com_udp.ovpn",
       "id": "uk-edi-udp",
+      "is_virtual": false,
+      "location": "Edinburgh",
       "protocol": "udp",
-      "remote": "remote uk-edi.prod.surfshark.com 1194"
+      "remote": "remote uk-edi.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "gla",
-      "country": "UK",
+      "connection_name": "uk-gla.prod.surfshark.com",
+      "country": "United Kingdom",
       "country_code": "UK",
       "enabled_default": false,
       "filename": "uk-gla.prod.surfshark.com_udp.ovpn",
       "id": "uk-gla-udp",
+      "is_virtual": false,
+      "location": "Glasgow",
       "protocol": "udp",
-      "remote": "remote uk-gla.prod.surfshark.com 1194"
+      "remote": "remote uk-gla.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "lon",
-      "country": "UK",
+      "connection_name": "uk-lon.prod.surfshark.com",
+      "country": "United Kingdom",
       "country_code": "UK",
       "enabled_default": false,
       "filename": "uk-lon.prod.surfshark.com_udp.ovpn",
       "id": "uk-lon-udp",
+      "is_virtual": false,
+      "location": "London",
       "protocol": "udp",
-      "remote": "remote uk-lon.prod.surfshark.com 1194"
+      "remote": "remote uk-lon.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "man",
-      "country": "UK",
+      "connection_name": "uk-man.prod.surfshark.com",
+      "country": "United Kingdom",
       "country_code": "UK",
       "enabled_default": false,
       "filename": "uk-man.prod.surfshark.com_udp.ovpn",
       "id": "uk-man-udp",
+      "is_virtual": false,
+      "location": "Manchester",
       "protocol": "udp",
-      "remote": "remote uk-man.prod.surfshark.com 1194"
+      "remote": "remote uk-man.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "ash",
+      "connection_name": "us-ash.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-ash.prod.surfshark.com_udp.ovpn",
       "id": "us-ash-udp",
+      "is_virtual": false,
+      "location": "Ashburn",
       "protocol": "udp",
-      "remote": "remote us-ash.prod.surfshark.com 1194"
+      "remote": "remote us-ash.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "atl",
+      "connection_name": "us-atl.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-atl.prod.surfshark.com_udp.ovpn",
       "id": "us-atl-udp",
+      "is_virtual": false,
+      "location": "Atlanta",
       "protocol": "udp",
-      "remote": "remote us-atl.prod.surfshark.com 1194"
+      "remote": "remote us-atl.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "bdn",
+      "connection_name": "us-bdn.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-bdn.prod.surfshark.com_udp.ovpn",
       "id": "us-bdn-udp",
+      "is_virtual": false,
+      "location": "Bend",
       "protocol": "udp",
-      "remote": "remote us-bdn.prod.surfshark.com 1194"
+      "remote": "remote us-bdn.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "bna",
+      "connection_name": "us-bna.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-bna.prod.surfshark.com_udp.ovpn",
       "id": "us-bna-udp",
+      "is_virtual": false,
+      "location": "Nashville",
       "protocol": "udp",
-      "remote": "remote us-bna.prod.surfshark.com 1194"
+      "remote": "remote us-bna.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "bos",
+      "connection_name": "us-bos.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-bos.prod.surfshark.com_udp.ovpn",
       "id": "us-bos-udp",
+      "is_virtual": false,
+      "location": "Boston",
       "protocol": "udp",
-      "remote": "remote us-bos.prod.surfshark.com 1194"
+      "remote": "remote us-bos.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "buf",
+      "connection_name": "us-buf.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-buf.prod.surfshark.com_udp.ovpn",
       "id": "us-buf-udp",
+      "is_virtual": false,
+      "location": "Buffalo",
       "protocol": "udp",
-      "remote": "remote us-buf.prod.surfshark.com 1194"
+      "remote": "remote us-buf.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "chi",
+      "connection_name": "us-chi.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-chi.prod.surfshark.com_udp.ovpn",
       "id": "us-chi-udp",
+      "is_virtual": false,
+      "location": "Chicago",
       "protocol": "udp",
-      "remote": "remote us-chi.prod.surfshark.com 1194"
+      "remote": "remote us-chi.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "clt",
+      "connection_name": "us-clt.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-clt.prod.surfshark.com_udp.ovpn",
       "id": "us-clt-udp",
+      "is_virtual": false,
+      "location": "Charlotte",
       "protocol": "udp",
-      "remote": "remote us-clt.prod.surfshark.com 1194"
+      "remote": "remote us-clt.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "dal",
+      "connection_name": "us-dal.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-dal.prod.surfshark.com_udp.ovpn",
       "id": "us-dal-udp",
+      "is_virtual": false,
+      "location": "Dallas",
       "protocol": "udp",
-      "remote": "remote us-dal.prod.surfshark.com 1194"
+      "remote": "remote us-dal.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "den",
+      "connection_name": "us-den.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-den.prod.surfshark.com_udp.ovpn",
       "id": "us-den-udp",
+      "is_virtual": false,
+      "location": "Denver",
       "protocol": "udp",
-      "remote": "remote us-den.prod.surfshark.com 1194"
+      "remote": "remote us-den.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "dtw",
+      "connection_name": "us-dtw.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-dtw.prod.surfshark.com_udp.ovpn",
       "id": "us-dtw-udp",
+      "is_virtual": false,
+      "location": "Detroit",
       "protocol": "udp",
-      "remote": "remote us-dtw.prod.surfshark.com 1194"
+      "remote": "remote us-dtw.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "hou",
+      "connection_name": "us-hou.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-hou.prod.surfshark.com_udp.ovpn",
       "id": "us-hou-udp",
+      "is_virtual": false,
+      "location": "Houston",
       "protocol": "udp",
-      "remote": "remote us-hou.prod.surfshark.com 1194"
+      "remote": "remote us-hou.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "kan",
+      "connection_name": "us-kan.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-kan.prod.surfshark.com_udp.ovpn",
       "id": "us-kan-udp",
+      "is_virtual": false,
+      "location": "Kansas City",
       "protocol": "udp",
-      "remote": "remote us-kan.prod.surfshark.com 1194"
+      "remote": "remote us-kan.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "las",
+      "connection_name": "us-las.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-las.prod.surfshark.com_udp.ovpn",
       "id": "us-las-udp",
+      "is_virtual": false,
+      "location": "Las Vegas",
       "protocol": "udp",
-      "remote": "remote us-las.prod.surfshark.com 1194"
+      "remote": "remote us-las.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "lax",
+      "connection_name": "us-lax.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-lax.prod.surfshark.com_udp.ovpn",
       "id": "us-lax-udp",
+      "is_virtual": false,
+      "location": "Los Angeles",
       "protocol": "udp",
-      "remote": "remote us-lax.prod.surfshark.com 1194"
+      "remote": "remote us-lax.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "ltm",
+      "connection_name": "us-ltm.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-ltm.prod.surfshark.com_udp.ovpn",
       "id": "us-ltm-udp",
+      "is_virtual": false,
+      "location": "Latham",
       "protocol": "udp",
-      "remote": "remote us-ltm.prod.surfshark.com 1194"
+      "remote": "remote us-ltm.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "mia",
+      "connection_name": "us-mia.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-mia.prod.surfshark.com_udp.ovpn",
       "id": "us-mia-udp",
+      "is_virtual": false,
+      "location": "Miami",
       "protocol": "udp",
-      "remote": "remote us-mia.prod.surfshark.com 1194"
+      "remote": "remote us-mia.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "nyc",
+      "connection_name": "us-nyc.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-nyc.prod.surfshark.com_udp.ovpn",
       "id": "us-nyc-udp",
+      "is_virtual": false,
+      "location": "New York",
       "protocol": "udp",
-      "remote": "remote us-nyc.prod.surfshark.com 1194"
+      "remote": "remote us-nyc.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "oma",
+      "connection_name": "us-oma.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-oma.prod.surfshark.com_udp.ovpn",
       "id": "us-oma-udp",
+      "is_virtual": false,
+      "location": "Omaha",
       "protocol": "udp",
-      "remote": "remote us-oma.prod.surfshark.com 1194"
+      "remote": "remote us-oma.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "phx",
+      "connection_name": "us-phx.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-phx.prod.surfshark.com_udp.ovpn",
       "id": "us-phx-udp",
+      "is_virtual": false,
+      "location": "Phoenix",
       "protocol": "udp",
-      "remote": "remote us-phx.prod.surfshark.com 1194"
+      "remote": "remote us-phx.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "sea",
+      "connection_name": "us-sea.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-sea.prod.surfshark.com_udp.ovpn",
       "id": "us-sea-udp",
+      "is_virtual": false,
+      "location": "Seattle",
       "protocol": "udp",
-      "remote": "remote us-sea.prod.surfshark.com 1194"
+      "remote": "remote us-sea.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "sfo",
+      "connection_name": "us-sfo.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-sfo.prod.surfshark.com_udp.ovpn",
       "id": "us-sfo-udp",
+      "is_virtual": false,
+      "location": "San Francisco",
       "protocol": "udp",
-      "remote": "remote us-sfo.prod.surfshark.com 1194"
+      "remote": "remote us-sfo.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "sjc",
+      "connection_name": "us-sjc.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-sjc.prod.surfshark.com_udp.ovpn",
       "id": "us-sjc-udp",
+      "is_virtual": false,
+      "location": "San Jose",
       "protocol": "udp",
-      "remote": "remote us-sjc.prod.surfshark.com 1194"
+      "remote": "remote us-sjc.prod.surfshark.com 1194",
+      "tags": []
     },
     {
       "city_code": "slc",
+      "connection_name": "us-slc.prod.surfshark.com",
       "country": "United States",
       "country_code": "US",
       "enabled_default": false,
       "filename": "us-slc.prod.surfshark.com_udp.ovpn",
       "id": "us-slc-udp",
+      "is_virtual": false,
+      "location": "Salt Lake City",
       "protocol": "udp",
-      "remote": "remote us-slc.prod.surfshark.com 1194"
+      "remote": "remote us-slc.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     },
     {
       "city_code": "mvd",
-      "country": "UY",
+      "connection_name": "uy-mvd.prod.surfshark.com",
+      "country": "Uruguay",
       "country_code": "UY",
       "enabled_default": false,
       "filename": "uy-mvd.prod.surfshark.com_udp.ovpn",
       "id": "uy-mvd-udp",
+      "is_virtual": true,
+      "location": "Montevideo",
       "protocol": "udp",
-      "remote": "remote uy-mvd.prod.surfshark.com 1194"
+      "remote": "remote uy-mvd.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "tas",
-      "country": "UZ",
+      "connection_name": "uz-tas.prod.surfshark.com",
+      "country": "Uzbekistan",
       "country_code": "UZ",
       "enabled_default": false,
       "filename": "uz-tas.prod.surfshark.com_udp.ovpn",
       "id": "uz-tas-udp",
+      "is_virtual": true,
+      "location": "Tashkent",
       "protocol": "udp",
-      "remote": "remote uz-tas.prod.surfshark.com 1194"
+      "remote": "remote uz-tas.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "car",
-      "country": "VE",
+      "connection_name": "ve-car.prod.surfshark.com",
+      "country": "Venezuela",
       "country_code": "VE",
       "enabled_default": false,
       "filename": "ve-car.prod.surfshark.com_udp.ovpn",
       "id": "ve-car-udp",
+      "is_virtual": true,
+      "location": "Caracas",
       "protocol": "udp",
-      "remote": "remote ve-car.prod.surfshark.com 1194"
+      "remote": "remote ve-car.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "hcm",
+      "connection_name": "vn-hcm.prod.surfshark.com",
       "country": "Vietnam",
       "country_code": "VN",
       "enabled_default": false,
       "filename": "vn-hcm.prod.surfshark.com_udp.ovpn",
       "id": "vn-hcm-udp",
+      "is_virtual": true,
+      "location": "Ho Chi Minh City",
       "protocol": "udp",
-      "remote": "remote vn-hcm.prod.surfshark.com 1194"
+      "remote": "remote vn-hcm.prod.surfshark.com 1194",
+      "tags": [
+        "virtual",
+        "p2p"
+      ]
     },
     {
       "city_code": "jnb",
-      "country": "ZA",
+      "connection_name": "za-jnb.prod.surfshark.com",
+      "country": "South Africa",
       "country_code": "ZA",
       "enabled_default": false,
       "filename": "za-jnb.prod.surfshark.com_udp.ovpn",
       "id": "za-jnb-udp",
+      "is_virtual": false,
+      "location": "Johannesburg",
       "protocol": "udp",
-      "remote": "remote za-jnb.prod.surfshark.com 1194"
+      "remote": "remote za-jnb.prod.surfshark.com 1194",
+      "tags": [
+        "p2p"
+      ]
     }
   ],
-  "source_url": "https://my.surfshark.com/vpn/api/v1/server/configurations"
+  "source_url": "https://my.surfshark.com/vpn/api/v1/server/configurations",
+  "virtual_count": 47
 }

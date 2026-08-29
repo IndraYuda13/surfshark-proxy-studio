@@ -4,9 +4,9 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel
 
-
 RotationMode = Literal["none", "reconnect_same_profile", "reconnect_profile", "app_native"]
 RotationRange = Literal["city", "country", "region", "worldwide"]
+ServerType = Literal["any", "physical", "virtual"]
 
 
 class ManagerConfig(BaseModel):
@@ -28,6 +28,7 @@ class NodeConfig(BaseModel):
     rotation_range: RotationRange
     rotation_interval_seconds: int
     enabled: bool
+    server_type: ServerType = "any"
 
 
 class AppConfig(BaseModel):

@@ -1,0 +1,168 @@
+{
+  "console_errors": [],
+  "console_warnings": [],
+  "failed_requests": [],
+  "screenshots": [
+    "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/mobile_375_default.png",
+    "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/mobile_390_default.png",
+    "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/tablet_768_default.png",
+    "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/laptop_1024_default.png",
+    "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/desktop_1440_default.png",
+    "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/desktop_1920_default.png"
+  ],
+  "viewports_tested": {
+    "mobile_375": {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "scroll_width": 375,
+      "client_width": 375,
+      "has_horizontal_overflow": false,
+      "screenshot": "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/mobile_375_default.png"
+    },
+    "mobile_390": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scroll_width": 390,
+      "client_width": 390,
+      "has_horizontal_overflow": false,
+      "screenshot": "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/mobile_390_default.png"
+    },
+    "tablet_768": {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "scroll_width": 768,
+      "client_width": 768,
+      "has_horizontal_overflow": false,
+      "screenshot": "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/tablet_768_default.png"
+    },
+    "laptop_1024": {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "scroll_width": 1024,
+      "client_width": 1024,
+      "has_horizontal_overflow": false,
+      "screenshot": "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/laptop_1024_default.png"
+    },
+    "desktop_1440": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scroll_width": 1440,
+      "client_width": 1440,
+      "has_horizontal_overflow": false,
+      "screenshot": "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/desktop_1440_default.png"
+    },
+    "desktop_1920": {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "scroll_width": 1920,
+      "client_width": 1920,
+      "has_horizontal_overflow": false,
+      "screenshot": "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/desktop_1920_default.png"
+    }
+  },
+  "interactions_tested": {
+    "telemetry_ribbon": {
+      "total": "2",
+      "active": "2",
+      "physical": "1",
+      "virtual": "1",
+      "avg_latency": "26 ms",
+      "health_score": "91%",
+      "pool_state": "POOL ONLINE",
+      "safe_start": "IDLE"
+    },
+    "filter_physical": {
+      "card_count": 1,
+      "screenshot": "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/interaction_filter_physical.png"
+    },
+    "filter_virtual": {
+      "card_count": 1,
+      "screenshot": "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/interaction_filter_virtual.png"
+    },
+    "filter_all": {
+      "card_count": 2
+    },
+    "search_filter": {
+      "query": "node-01",
+      "matched_cards": 1,
+      "screenshot": "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/interaction_search_node01.png"
+    },
+    "risk_slider": {
+      "max_risk": 10,
+      "matched_cards": 1,
+      "screenshot": "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/interaction_risk_slider_10.png"
+    },
+    "view_table": {
+      "table_rows": 2,
+      "table_visible": true,
+      "cards_hidden": true,
+      "screenshot": "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/interaction_view_table.png"
+    },
+    "copy_button": {
+      "has_copied_class": true,
+      "screenshot": "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/interaction_copy_feedback.png"
+    },
+    "safe_start_modal": {
+      "opened": true,
+      "screenshot": "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/interaction_safestart_modal.png"
+    },
+    "empty_state": {
+      "visible": true,
+      "screenshot": "/root/.openclaw/workspace/projects/surfshark-proxy-studio/artifacts/visual_qa/interaction_empty_state.png"
+    }
+  },
+  "layout_metrics": {},
+  "badge_metrics": {
+    "physical": {
+      "color": "rgb(52, 211, 153)",
+      "backgroundColor": "rgba(16, 185, 129, 0.12)",
+      "borderColor": "rgba(16, 185, 129, 0.32)",
+      "borderRadius": "9999px",
+      "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", Inter, \"Segoe UI\", Roboto, sans-serif",
+      "fontSize": "10px",
+      "fontWeight": "700",
+      "letterSpacing": "0.4px",
+      "textTransform": "uppercase"
+    },
+    "virtual": {
+      "color": "rgb(56, 189, 248)",
+      "backgroundColor": "rgba(56, 189, 248, 0.12)",
+      "borderColor": "rgba(56, 189, 248, 0.32)",
+      "borderRadius": "9999px",
+      "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", Inter, \"Segoe UI\", Roboto, sans-serif",
+      "fontSize": "10px",
+      "fontWeight": "700",
+      "letterSpacing": "0.4px",
+      "textTransform": "uppercase"
+    }
+  },
+  "typography_metrics": {
+    "brand": {
+      "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", Inter, \"Segoe UI\", Roboto, sans-serif",
+      "fontSize": "13px",
+      "fontWeight": "700",
+      "fontVariantNumeric": "normal",
+      "letterSpacing": "-0.13px"
+    },
+    "telemetry_num": {
+      "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", Inter, \"Segoe UI\", Roboto, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "fontVariantNumeric": "tabular-nums",
+      "letterSpacing": "normal"
+    },
+    "card_title": null
+  }
+}

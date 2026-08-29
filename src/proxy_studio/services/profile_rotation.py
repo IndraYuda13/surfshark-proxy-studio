@@ -5,7 +5,7 @@ import random
 import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import yaml
 
@@ -18,6 +18,8 @@ TEMPLATE_CANDIDATES = (
     Path("configs/surfshark/node-01.ovpn"),
 )
 
+ServerType = Literal["any", "physical", "virtual"]
+
 
 @dataclass(frozen=True)
 class ProfileChoice:
@@ -26,6 +28,8 @@ class ProfileChoice:
     city_code: str | None
     remote: str
     ovpn_path: str
+    is_virtual: bool = False
+    tags: tuple[str, ...] = ()
 
 
 def _node_num(node_id: str) -> int:
@@ -43,6 +47,40 @@ def load_catalog(root: Path = ROOT) -> list[dict[str, Any]]:
 
 def catalog_by_id(root: Path = ROOT) -> dict[str, dict[str, Any]]:
     return {str(p.get("id")): p for p in load_catalog(root)}
+
+
+def filter_profiles(
+    profiles: list[dict[str, Any]],
+    *,
+    server_type: str = "any",
+    country: str | None = None,
+    exclude_ids: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Filter catalog profiles by server_type (any/physical/virtual), country, and excluded IDs."""
+    server_type_normalized = (server_type or "any").lower().strip()
+    country_normalized = country.lower().strip() if country else None
+    exclude_set = set(exclude_ids) if exclude_ids else set()
+
+    filtered: list[dict[str, Any]] = []
+    for p in profiles:
+        p_id = str(p.get("id"))
+        if p_id in exclude_set:
+            continue
+
+        if country_normalized:
+            c_code = str(p.get("country_code", "")).lower()
+            c_name = str(p.get("country", "")).lower()
+            if country_normalized not in (c_code, c_name):
+                continue
+
+        is_virt = bool(p.get("is_virtual", False))
+        if server_type_normalized == "physical" and is_virt:
+            continue
+        elif server_type_normalized == "virtual" and not is_virt:
+            continue
+
+        filtered.append(p)
+    return filtered
 
 
 def read_pins(root: Path = ROOT) -> dict[str, Any]:
@@ -78,7 +116,13 @@ def get_pinned_profile(node_num: int, root: Path = ROOT) -> dict[str, Any] | Non
     return profile
 
 
-def save_success_pin(node_num: int, choice: ProfileChoice, *, ip: str | None = None, root: Path = ROOT) -> None:
+def save_success_pin(
+    node_num: int,
+    choice: ProfileChoice,
+    *,
+    ip: str | None = None,
+    root: Path = ROOT,
+) -> None:
     pins = read_pins(root)
     nodes = pins.setdefault("nodes", {})
     prev = nodes.get(str(node_num), {}) if isinstance(nodes.get(str(node_num)), dict) else {}
@@ -91,6 +135,8 @@ def save_success_pin(node_num: int, choice: ProfileChoice, *, ip: str | None = N
         "city_code": choice.city_code,
         "remote": choice.remote,
         "ovpn_path": choice.ovpn_path,
+        "is_virtual": choice.is_virtual,
+        "tags": list(choice.tags),
         "last_ip": ip,
         "last_success_at": __import__("time").strftime("%Y-%m-%d %H:%M:%S"),
         "successes": successes,
@@ -153,36 +199,69 @@ def apply_profile(node_num: int, profile: dict[str, Any], *, root: Path = ROOT) 
     if path is None:
         return None
     path.parent.mkdir(parents=True, exist_ok=True)
-    rendered = render_ovpn(template_text(root), str(profile["remote"]))
-    path.write_text(rendered)
+    path.write_text(render_ovpn(template_text(root), str(profile["remote"])))
+    tags = tuple(profile.get("tags") or [])
     return ProfileChoice(
         catalog_id=str(profile.get("id")),
         country_code=profile.get("country_code"),
         city_code=profile.get("city_code"),
         remote=str(profile.get("remote")),
         ovpn_path=str(path),
+        is_virtual=bool(profile.get("is_virtual", False)),
+        tags=tags,
     )
 
 
-def choose_profile(*, exclude_ids: set[str] | None = None, root: Path = ROOT, rng: random.Random | None = None) -> dict[str, Any] | None:
+def choose_profile(
+    *,
+    server_type: str = "any",
+    country: str | None = None,
+    exclude_ids: set[str] | None = None,
+    root: Path = ROOT,
+    rng: random.Random | None = None,
+) -> dict[str, Any] | None:
     rng = rng or random.Random()
-    exclude_ids = exclude_ids or set()
-    profiles = [p for p in load_catalog(root) if p.get("id") not in exclude_ids]
-    if not profiles:
-        profiles = load_catalog(root)
-    if not profiles:
+    all_profiles = load_catalog(root)
+    if not all_profiles:
         return None
-    return rng.choice(profiles)
+
+    matching = filter_profiles(
+        all_profiles,
+        server_type=server_type,
+        country=country,
+        exclude_ids=exclude_ids,
+    )
+    if not matching:
+        # Fallback without exclude_ids if exclusions depleted all candidates
+        matching = filter_profiles(
+            all_profiles,
+            server_type=server_type,
+            country=country,
+            exclude_ids=None,
+        )
+    if not matching:
+        # If server_type/country produced 0 matches, fallback to all profiles
+        matching = all_profiles
+
+    return rng.choice(matching)
 
 
 def rotate_node_profile(
     node_num: int,
     *,
+    server_type: str = "any",
+    country: str | None = None,
     exclude_ids: set[str] | None = None,
     root: Path = ROOT,
     rng: random.Random | None = None,
 ) -> ProfileChoice | None:
-    profile = choose_profile(exclude_ids=exclude_ids, root=root, rng=rng)
+    profile = choose_profile(
+        server_type=server_type,
+        country=country,
+        exclude_ids=exclude_ids,
+        root=root,
+        rng=rng,
+    )
     if profile is None:
         return None
     return apply_profile(node_num, profile, root=root)

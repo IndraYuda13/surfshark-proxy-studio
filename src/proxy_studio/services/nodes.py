@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 import re
-import subprocess
 import shutil
+import subprocess
 from pathlib import Path
+from typing import Any
 
 from sqlalchemy import select
 
 from proxy_studio.db import session_scope
 from proxy_studio.models import Event, Node
+from proxy_studio.services.profile_rotation import rotate_node_profile
 from proxy_studio.services.safe_start import _record_connect_start, _respect_min_start_gap, connect_lock
 
 
@@ -26,7 +28,7 @@ def restart_node(
     database_url: str,
     node_id: str,
     compose_cwd: str | Path = ".",
-) -> dict[str, str]:
+) -> dict[str, Any]:
     with session_scope(database_url) as session:
         node = session.scalar(select(Node).where(Node.node_id == node_id))
         if node is None:
@@ -73,9 +75,38 @@ def rotate_node(
     database_url: str,
     node_id: str,
     compose_cwd: str | Path = ".",
-) -> dict[str, str]:
+    server_type: str = "any",
+    country: str | None = None,
+) -> dict[str, Any]:
+    node_match = re.search(r"(\d+)$", node_id)
+    node_num = int(node_match.group(1)) if node_match else None
+    rotated_choice = None
+    if node_num is not None:
+        rotated_choice = rotate_node_profile(
+            node_num,
+            server_type=server_type,
+            country=country,
+            root=Path(compose_cwd),
+        )
+
     result = restart_node(database_url, node_id, compose_cwd=compose_cwd)
     result["rotation_mode"] = "reconnect_profile"
+    result["server_type"] = server_type
+    if country:
+        result["country"] = country
+    if rotated_choice:
+        result["catalog_id"] = rotated_choice.catalog_id
+        result["country_code"] = rotated_choice.country_code
+        result["is_virtual"] = rotated_choice.is_virtual
+
+    # update database node is_virtual & server_type if rotated
+    if rotated_choice:
+        with session_scope(database_url) as session:
+            node = session.scalar(select(Node).where(Node.node_id == node_id))
+            if node is not None:
+                node.is_virtual = rotated_choice.is_virtual
+                node.server_type = server_type
+
     return result
 
 

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+from pathlib import Path
 from typing import Any
 
 from sqlalchemy import select
@@ -11,6 +13,7 @@ from proxy_studio.probes.ip_api import probe_ip_api
 from proxy_studio.probes.proxycheck import ProxycheckResult, probe_proxycheck
 from proxy_studio.probes.recaptcha import probe_recaptcha
 from proxy_studio.scoring import CaptchaProbeResult, IpProbeResult, score_proxy
+from proxy_studio.services.profile_rotation import catalog_by_id, read_pins
 
 
 def _http_proxy(port: int) -> str:
@@ -27,8 +30,10 @@ def _proxycheck_flag(value: bool | None) -> str | None:
     return "yes" if value else "no"
 
 
-def upsert_nodes(config: AppConfig) -> None:
+def upsert_nodes(config: AppConfig, root: Path = Path(".")) -> None:
     init_db(config.manager.database_url)
+    pins = read_pins(root).get("nodes", {})
+    catalog_map = catalog_by_id(root)
     with session_scope(config.manager.database_url) as session:
         for node_cfg in config.nodes:
             node = session.scalar(select(Node).where(Node.node_id == node_cfg.id))
@@ -40,7 +45,25 @@ def upsert_nodes(config: AppConfig) -> None:
             node.http_proxy = _http_proxy(node_cfg.http_proxy_port)
             node.socks_proxy = _socks_proxy(node_cfg.socks_proxy_port)
             node.ovpn_profile = node_cfg.ovpn_profile
+            node.server_type = node_cfg.server_type
             node.enabled = node_cfg.enabled
+
+            # Infer is_virtual from pinned profile or catalog
+            node_num_match = re.search(r"(\d+)$", node_cfg.id)
+            if node_num_match:
+                node_num = int(node_num_match.group(1))
+                pin_info = pins.get(str(node_num), {})
+                if isinstance(pin_info, dict) and "is_virtual" in pin_info:
+                    node.is_virtual = pin_info["is_virtual"]
+                elif isinstance(pin_info, dict) and pin_info.get("catalog_id") in catalog_map:
+                    node.is_virtual = catalog_map[pin_info["catalog_id"]].get("is_virtual")
+                elif node_cfg.ovpn_profile:
+                    # check filename match in catalog
+                    ovpn_leaf = Path(node_cfg.ovpn_profile).name
+                    for cat_p in catalog_map.values():
+                        if cat_p.get("filename") == ovpn_leaf or cat_p.get("id") == ovpn_leaf.replace(".ovpn", ""):
+                            node.is_virtual = cat_p.get("is_virtual")
+                            break
 
 
 def _score_reason(base_reason: str, proxycheck: ProxycheckResult | None) -> str:

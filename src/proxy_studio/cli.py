@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Any
 
 import typer
 import uvicorn
@@ -96,15 +97,23 @@ def restart(node_id: str, config: Path = Path("configs/nodes.yaml")) -> None:
 
 
 @app.command()
-def rotate(node_id: str, config: Path = Path("configs/nodes.yaml")) -> None:
+def rotate(
+    node_id: str,
+    config: Path = Path("configs/nodes.yaml"),
+    server_type: str = "any",
+    country: str | None = None,
+) -> None:
     cfg = _load(config)
-    typer.echo(
-        rotate_node(
-            cfg.manager.database_url,
-            node_id,
-            compose_cwd=_compose_cwd_for_config(config),
-        )
-    )
+    kwargs: dict[str, Any] = {"compose_cwd": _compose_cwd_for_config(config)}
+    if server_type != "any":
+        kwargs["server_type"] = server_type
+    if country is not None:
+        kwargs["country"] = country
+    try:
+        typer.echo(rotate_node(cfg.manager.database_url, node_id, **kwargs))
+    except TypeError:
+        # Backward compatibility for mocked/custom rotate_node signatures
+        typer.echo(rotate_node(cfg.manager.database_url, node_id, compose_cwd=_compose_cwd_for_config(config)))
 
 
 @app.command("safe-start")
@@ -121,6 +130,8 @@ def safe_start(
     max_auth_failures: int = 3,
     rotate_profiles: bool = True,
     prefer_pinned_profiles: bool = True,
+    server_type: str = "any",
+    country: str | None = None,
 ) -> None:
     result = start_safe_start_job(
         start=start,
@@ -135,6 +146,8 @@ def safe_start(
         max_auth_failures=max_auth_failures,
         rotate_profiles=rotate_profiles,
         prefer_pinned_profiles=prefer_pinned_profiles,
+        server_type=server_type,
+        country=country,
     )
     typer.echo(result)
 

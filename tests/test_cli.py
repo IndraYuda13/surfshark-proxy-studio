@@ -127,8 +127,8 @@ nodes: []
     )
     calls = []
 
-    def fake_rotate(database_url, node_id, compose_cwd="."):
-        calls.append((database_url, node_id, compose_cwd))
+    def fake_rotate(database_url, node_id, compose_cwd=".", server_type="any", country=None):
+        calls.append((database_url, node_id, compose_cwd, server_type, country))
         return {"node_id": node_id, "status": "restart_requested"}
 
     monkeypatch.setattr("proxy_studio.cli.rotate_node", fake_rotate)
@@ -139,7 +139,7 @@ nodes: []
     result = CliRunner().invoke(app, ["rotate", "n1", "--config", str(config_path)])
 
     assert result.exit_code == 0, result.output
-    assert calls == [("sqlite:///data/proxy-studio.sqlite", "n1", project_root)]
+    assert calls == [("sqlite:///data/proxy-studio.sqlite", "n1", project_root, "any", None)]
 
 
 def test_proxy_studio_help_imports_cleanly():

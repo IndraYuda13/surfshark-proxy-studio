@@ -21,6 +21,8 @@ class Node(Base):
     http_proxy: Mapped[str] = mapped_column(String)
     socks_proxy: Mapped[str | None] = mapped_column(String, nullable=True)
     ovpn_profile: Mapped[str | None] = mapped_column(String, nullable=True)
+    server_type: Mapped[str] = mapped_column(String, default="any")
+    is_virtual: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
     enabled: Mapped[bool] = mapped_column(Boolean, default=True)
     status: Mapped[str] = mapped_column(String, default="unknown")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

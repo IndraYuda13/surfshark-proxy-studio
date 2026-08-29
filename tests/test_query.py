@@ -73,6 +73,85 @@ def test_list_proxies_filters_risk(tmp_path):
     assert rows[0]["risk"] == 12
 
 
+def test_list_proxies_filters_server_type(tmp_path):
+    database_url = f"sqlite:///{tmp_path / 'proxy_studio.db'}"
+    init_db(database_url)
+    with session_scope(database_url) as session:
+        session.add_all(
+            [
+                Node(
+                    node_id="n1",
+                    provider="surfshark",
+                    http_proxy="http://127.0.0.1:31001",
+                    server_type="physical",
+                    is_virtual=False,
+                    enabled=True,
+                ),
+                Node(
+                    node_id="n2",
+                    provider="surfshark",
+                    http_proxy="http://127.0.0.1:31002",
+                    server_type="virtual",
+                    is_virtual=True,
+                    enabled=True,
+                ),
+                Observation(
+                    node_id="n1",
+                    ip="1.1.1.1",
+                    country="ID",
+                    country_code="ID",
+                    proxy_flag=False,
+                    hosting_flag=False,
+                    mobile_flag=False,
+                    proxycheck_risk=10,
+                ),
+                Observation(
+                    node_id="n2",
+                    ip="2.2.2.2",
+                    country="VN",
+                    country_code="VN",
+                    proxy_flag=False,
+                    hosting_flag=False,
+                    mobile_flag=False,
+                    proxycheck_risk=15,
+                ),
+                Score(
+                    node_id="n1",
+                    ip="1.1.1.1",
+                    ip_quality_score=80,
+                    captcha_readiness_score=90,
+                    overall_score=85,
+                    grade="✅ usable",
+                    reason="ok",
+                ),
+                Score(
+                    node_id="n2",
+                    ip="2.2.2.2",
+                    ip_quality_score=80,
+                    captcha_readiness_score=90,
+                    overall_score=85,
+                    grade="✅ usable",
+                    reason="ok",
+                ),
+            ]
+        )
+
+    # Filter physical
+    phys = list_proxies(database_url, server_type="physical")
+    assert [r["node_id"] for r in phys] == ["n1"]
+    assert phys[0]["is_virtual"] is False
+    assert phys[0]["server_type"] == "physical"
+
+    # Filter virtual
+    virt = list_proxies(database_url, server_type="virtual")
+    assert [r["node_id"] for r in virt] == ["n2"]
+    assert virt[0]["is_virtual"] is True
+
+    # Filter any
+    all_proxies = list_proxies(database_url, server_type="any")
+    assert len(all_proxies) == 2
+
+
 def test_export_txt_returns_proxy_lines(tmp_path):
     database_url = f"sqlite:///{tmp_path / 'proxy_studio.db'}"
     seed_proxy_rows(database_url)

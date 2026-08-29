@@ -40,7 +40,7 @@ def load_public_proxies() -> list[PublicProxy]:
         PublicProxy(
             node_id="rotating",
             listen_host=listen_host,
-            listen_port=33100,
+            listen_port=33105,
             upstream_host="127.0.0.1",
             upstream_port=0,
             username=f"{username_prefix}-rotate",
@@ -49,7 +49,7 @@ def load_public_proxies() -> list[PublicProxy]:
             rotating=True,
         )
     ]
-    for index in range(1, 6):
+    for index in range(1, 5):
         node_id = f"surfshark-node-{index:02d}"
         username = f"{username_prefix}-node{index:02d}"
         proxies.append(

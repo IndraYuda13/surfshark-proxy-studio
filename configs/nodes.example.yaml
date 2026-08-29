@@ -13,6 +13,7 @@ nodes:
     http_proxy_port: 31001
     socks_proxy_port: 32001
     ovpn_profile: configs/surfshark/node-01.ovpn
+    server_type: physical
     rotation_mode: reconnect_profile
     rotation_range: country
     rotation_interval_seconds: 300
@@ -22,6 +23,7 @@ nodes:
     http_proxy_port: 31002
     socks_proxy_port: 32002
     ovpn_profile: configs/surfshark/node-02.ovpn
+    server_type: physical
     rotation_mode: reconnect_profile
     rotation_range: country
     rotation_interval_seconds: 300
