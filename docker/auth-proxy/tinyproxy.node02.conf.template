@@ -1,0 +1,15 @@
+User nobody
+Group nogroup
+Port 8888
+Listen 0.0.0.0
+Timeout 600
+Allow 0.0.0.0/0
+BasicAuth indra __PROXY_PASS__
+# Teruskan SEMUA trafik (termasuk CONNECT HTTPS) ke upstream surfshark node-02
+Upstream http surfshark-node-02:8080
+ConnectPort 443
+ConnectPort 563
+ConnectPort 8443
+MaxClients 50
+LogLevel Info
+PidFile "/tmp/tinyproxy.pid"

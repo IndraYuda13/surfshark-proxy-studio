@@ -1,0 +1,31 @@
+services:
+  surfshark-auth-proxy:
+    build: ./docker/auth-proxy
+    # Basic Auth di depan surfshark-node-01, expose publik di 31000.
+    # Password dibaca entrypoint dari file secret (bukan dari env).
+    secrets:
+      - proxy_auth
+    volumes:
+      - ./docker/auth-proxy/tinyproxy.conf.template:/template/tinyproxy.conf.template:ro
+    ports:
+      - "0.0.0.0:31000:8888"
+    depends_on:
+      - surfshark-node-01
+    restart: unless-stopped
+
+  surfshark-auth-proxy-02:
+    build: ./docker/auth-proxy
+    # Basic Auth di depan surfshark-node-02 (Singapore), expose publik di 31020.
+    secrets:
+      - proxy_auth
+    volumes:
+      - ./docker/auth-proxy/tinyproxy.node02.conf.template:/template/tinyproxy.conf.template:ro
+    ports:
+      - "0.0.0.0:31020:8888"
+    depends_on:
+      - surfshark-node-02
+    restart: unless-stopped
+
+secrets:
+  proxy_auth:
+    file: ./secrets/proxy_auth
