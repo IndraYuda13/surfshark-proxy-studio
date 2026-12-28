@@ -54,6 +54,20 @@ services:
       - surfshark-node-01
     restart: unless-stopped
 
+  surfshark-auth-proxy-05:
+    build: ./docker/auth-proxy
+    # Basic Auth di depan surfshark-node-03 (Jakarta), expose publik di 31003.
+    # Node-03 di-pin ke id-jak-v035 supaya exit IP-nya beda dari node-01.
+    secrets:
+      - proxy_auth
+    volumes:
+      - ./docker/auth-proxy/tinyproxy.node03.conf.template:/template/tinyproxy.conf.template:ro
+    ports:
+      - "0.0.0.0:31003:8888"
+    depends_on:
+      - surfshark-node-03
+    restart: unless-stopped
+
 secrets:
   proxy_auth:
     file: ./secrets/proxy_auth
