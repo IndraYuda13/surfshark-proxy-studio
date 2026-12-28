@@ -26,6 +26,34 @@ services:
       - surfshark-node-02
     restart: unless-stopped
 
+  surfshark-auth-proxy-03:
+    build: ./docker/auth-proxy
+    # Port fallback ke node-02 (Singapore) yang sama, expose publik di 31030.
+    # Dipakai kalau 31020 diblok/filter di sisi jaringan klien.
+    secrets:
+      - proxy_auth
+    volumes:
+      - ./docker/auth-proxy/tinyproxy.node02.conf.template:/template/tinyproxy.conf.template:ro
+    ports:
+      - "0.0.0.0:31030:8888"
+    depends_on:
+      - surfshark-node-02
+    restart: unless-stopped
+
+  surfshark-auth-proxy-04:
+    build: ./docker/auth-proxy
+    # Basic Auth di depan surfshark-node-01 (Jakarta), expose publik di 31001.
+    # Diminta owner 27 Des 2026: endpoint publik kedua untuk node-01 dengan auth sama.
+    secrets:
+      - proxy_auth
+    volumes:
+      - ./docker/auth-proxy/tinyproxy.conf.template:/template/tinyproxy.conf.template:ro
+    ports:
+      - "0.0.0.0:31001:8888"
+    depends_on:
+      - surfshark-node-01
+    restart: unless-stopped
+
 secrets:
   proxy_auth:
     file: ./secrets/proxy_auth

@@ -37,7 +37,7 @@ services:
       HTTP_PORT: 8080
       SOCKS_PORT: 1080
     ports:
-      - "127.0.0.1:31001:8080"
+      - "127.0.0.1:31041:8080"
       - "127.0.0.1:32001:1080"
     restart: unless-stopped
 

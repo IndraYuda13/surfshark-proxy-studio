@@ -91,9 +91,14 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
+OPENVPN_AUTH_ARGS=()
+if ! grep -q '<auth-user-pass>' "${OVPN_PROFILE}"; then
+  OPENVPN_AUTH_ARGS=("--auth-user-pass" "${SURFSHARK_AUTH_FILE}")
+fi
+
 openvpn \
   --config "${OVPN_PROFILE}" \
-  --auth-user-pass "${SURFSHARK_AUTH_FILE}" \
+  "${OPENVPN_AUTH_ARGS[@]}" \
   --log "${OPENVPN_LOG_FILE}" &
 OPENVPN_PID="$!"
 
